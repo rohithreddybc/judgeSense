@@ -476,6 +476,18 @@ appeared first. Under that construction a position-anchored judge was
 indistinguishable from a perfect one, and most judges scored a degenerate
 $\mathrm{JSS}=1.000$ that reflected the layout rather than any judgment.
 
+The balance holds for the split as a whole, not for every subset of rows. In
+relevance, the correct passage is at A in every original-order row and at B in
+every swapped row. The repeat arm was issued only on original-order rows, so the
+relevance endpoint as computed here uses only rows with the correct passage at
+A, and the position of the answer is confounded with the measure. A public
+review pointed this out\ifblind\else\footnote{\url{https://prereview.org/reviews/25028760}}\fi.
+The corrected relevance figures are reported position-balanced in
+\texttt{ERRATA.md} (Section~9): for each item, the mean of its original-row and
+swapped-row paraphrase agreement, minus the original-row repeat ceiling. No
+repeat call was issued on swapped rows, so the ceiling at position B was not
+measured, and the balanced figures assume it equals the ceiling at A.
+
 \subsection{Shortcut controls}
 \label{sec:shortcuts}
 

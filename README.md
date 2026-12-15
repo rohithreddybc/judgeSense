@@ -48,12 +48,12 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Or install directly via pip (metrics only, minimal dependencies):
+Or install the package from GitHub (metrics only, minimal dependencies; it is not on PyPI):
 
 ```bash
-pip install judgesense
-# For full evaluation capabilities (API clients, datasets):
-pip install "judgesense[full]"
+pip install git+https://github.com/rohithreddybc/judgeSense.git
+# With the API clients and dataset loaders:
+pip install "judgesense[full] @ git+https://github.com/rohithreddybc/judgeSense.git"
 ```
 
 ## Quickstart
@@ -65,17 +65,21 @@ cp .env.example .env
 # Edit .env with your keys
 ```
 
-Run the full evaluation:
+Check the keys with one call per judge, then run a five-row smoke test:
 
 ```bash
-python src/evaluate.py --model gpt-4o-mini --task factuality --runs 3
+python src/run_v2.py --judges qwen3-32b --tasks coherence --preflight-only
+python src/run_v2.py --judges qwen3-32b --tasks coherence --repeat-baseline --limit 5
 ```
 
-Compute JSS from results:
+Regenerate every reported figure from the raw outputs in `data/results_v2/raw/`:
 
 ```bash
-python src/metrics.py --results data/results/raw_outputs/
+python scripts/regenerate_results.py
 ```
+
+The full pipeline, from building the dataset to scoring, is under
+[Running an evaluation](#running-an-evaluation).
 
 ## Dataset
 
@@ -158,8 +162,13 @@ regenerated from them by `scripts/regenerate_results.py`.
 Confirmatory contrasts cluster judges by the vendor that trained the checkpoint,
 since sibling checkpoints are not independent evidence; `scripts/cluster_by_vendor.py`
 computes them. Under that clustering, coherence and factuality clear the declared
-0.02 threshold and preference and relevance do not.
-confidence intervals at a declared unit of analysis, chance-corrected scores
+0.02 threshold by a wide margin, and preference (p = 0.042) and relevance
+(p = 0.014) clear it narrowly. The relevance result is fragile. The repeat arm
+was issued only on original-order rows, where the correct passage is always at
+position A, so relevance is reported position-balanced
+([ERRATA.md](ERRATA.md) §9). On original-order rows alone (p = 0.1055), or with
+unparseable answers dropped (p = 0.056), it does not clear. Figures are reported
+with confidence intervals at a declared unit of analysis, chance-corrected scores
 alongside raw JSS, and malformed-output rates reported rather than dropped.
 
 Results from the earlier v1 dataset are retained in repository history and
@@ -175,11 +184,14 @@ python src/dataset_builder_v2.py --output data/v2 --items-per-task 250
 # 2. Gate it: this must pass before any results are computed
 python scripts/data_audit.py --config data/audit_config_v2.json
 
-# 3. Run judges (requires API keys; see .env.example)
-python src/evaluate.py --model gpt-4o --task coherence
+# 3. Run judges (requires API keys; see .env.example). Prints the call count
+#    and waits for --yes before a full run; resumes if interrupted.
+python src/run_v2.py --judges qwen3-32b --tasks coherence --repeat-baseline
 
 # 4. Score with cluster-aware, chance-corrected metrics
-python -c "from src.metrics_v2 import compute_all_metrics_v2"
+python scripts/regenerate_results.py
+python scripts/cluster_by_vendor.py            # relevance on original-order rows
+python scripts/relevance_position_balanced.py  # relevance position-balanced (ERRATA.md §9)
 ```
 
 Judge configuration (families, parameter sizes, matched vs native token budgets, and which checkpoints are verified) lives in `src/judge_registry.py`.
@@ -190,27 +202,30 @@ Use `run_plan()` to state a sweep's call count before spending it.
 ```
 judgesense/
 ├── data/
-│   ├── prompt_pairs/          # 4 JSONL files, one per task type
-│   ├── results/               # Raw judge outputs + computed metrics
-│   └── validation/manual/     # Human annotation results (500 pairs, 4 tasks)
+│   ├── v2/                    # The v2.1 dataset, one JSONL per task
+│   ├── results_v2/            # Raw judge outputs (raw/) and every computed summary
+│   ├── validation/            # Paraphrase-equivalence checks (v2/); v1 annotation archive
+│   ├── counts.json            # Machine-checked dataset and roster counts (CI verifies it)
+│   └── prompt_pairs/, results/  # v1 dataset and outputs, retained for ERRATA.md
 ├── src/
-│   ├── dataset_builder.py     # Generates the prompt pair dataset
-│   ├── models.py              # API wrappers (OpenAI, Anthropic, Google, Alibaba Cloud, Novita AI, HuggingFace)
-│   ├── evaluate.py            # Main evaluation runner
-│   ├── metrics.py             # JSS + decision flip rate + Cohen's kappa
-│   └── utils.py               # Shared helpers
-├── notebooks/
-│   ├── 01_dataset_analysis.ipynb
-│   ├── 02_results_analysis.ipynb
-│   └── 03_figures.ipynb
-├── analysis/
-│   ├── factuality_jss_fixed.py    # Recompute JSS with T4 polarity correction
-│   ├── per_template_factuality.py # Per-template JSS breakdown
-│   ├── factuality_pair_overlap.py # Pair-level flip overlap analysis
-│   └── generate_figures.py        # Publication-ready PDF figures
-├── outputs/               # CSV results + publication-ready PDF figures
-├── figures/               # Paper-ready PDF/PNG figures
-├── tests/                 # Unit tests for metrics and dataset (443 test cases)
+│   ├── dataset_builder_v2.py  # Builds the dataset from upstream sources
+│   ├── data_sources.py        # Upstream loaders; fail loudly, no fallback
+│   ├── judge_registry.py      # Judges, vendors, sizes, token budgets
+│   ├── run_v2.py              # Resumable, pre-flighted judge runner
+│   ├── models.py              # API wrappers
+│   ├── metrics_v2.py          # JSS, kappa, ordinal and strict-mode variants
+│   ├── swap_harness.py, polarity.py, repeat_baseline.py, multiplicity.py
+│   └── evaluate.py, metrics.py  # v1 runner and metrics
+├── scripts/
+│   ├── regenerate_results.py  # Every reported figure, from the raw outputs
+│   ├── cluster_by_vendor.py   # Confirmatory vendor-clustered contrasts
+│   ├── relevance_position_balanced.py  # ERRATA.md §9
+│   ├── data_audit.py          # Dataset gate; must pass before scoring
+│   └── generate_counts.py     # Writes data/counts.json
+├── analysis/              # One-off analyses and audit notes
+├── tests/                 # Unit tests (35 files)
+├── ERRATA.md              # Corrections to earlier versions
+├── CITATION.cff
 ├── requirements.txt
 ├── .env.example
 └── README.md

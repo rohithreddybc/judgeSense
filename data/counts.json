@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/generate_counts.py",
-  "generated_at": "2026-08-22T04:50:27.702223+00:00",
+  "generated_at": "2026-12-12T22:05:07.113439+00:00",
   "dataset_v1": {
     "factuality": {
       "rows": 125,
@@ -171,29 +171,51 @@
     }
   },
   "evaluation_design": {
-    "judges_in_registry": 15,
+    "judges_in_registry": 37,
     "judge_names": [
       "claude-haiku",
       "claude-opus-4-7",
       "claude-sonnet",
       "deepseek",
+      "deepseek-r1-0528",
       "deepseek-v4-flash",
+      "deepseek-v4-flash-ds",
+      "deepseek-v4-pro",
+      "gemini-3.1-pro",
+      "gemini-3.7-flash",
       "gemini-flash",
+      "gemma-4-31b",
+      "glm-5.2",
       "gpt-4o",
       "gpt-4o-mini",
       "gpt-5.5",
+      "gpt-oss-120b",
+      "gpt-oss-20b",
+      "kimi-k3",
+      "llama-3.3-70b",
+      "llama-4-maverick",
+      "llama-4-scout",
       "llama3-70b",
       "llama3-8b",
+      "magistral-small",
       "mistral-7b",
+      "mistral-medium",
       "mistral-small",
       "qwen",
-      "qwen-3.6-flash"
+      "qwen-3.6-flash",
+      "qwen3-14b",
+      "qwen3-235b-thinking",
+      "qwen3-32b",
+      "qwen3-8b",
+      "qwen3.7-flash",
+      "qwen3.8-27b",
+      "qwen3.8-27b-hf"
     ],
     "runs_per_task_reported": 3,
     "api_calls_per_run_all_rows": 1000,
     "api_calls_3_runs_all_rows_1_judge": 3000,
-    "api_calls_3_runs_all_rows_all_judges": 45000,
+    "api_calls_3_runs_all_rows_all_judges": 111000,
     "rows_used_in_metrics_after_exclusions": 500,
-    "note": "The 494-vs-500 discrepancy is rows minus the 0 pairs in src.metrics.EXCLUDED_PAIRS. judges_in_registry counts src.models.SUPPORTED_MODELS entries as committed (15); documents citing a different judge count (9 or 13) must reconcile against this registry, which is the only machine-checkable roster in the repository."
+    "note": "The 494-vs-500 discrepancy is rows minus the 0 pairs in src.metrics.EXCLUDED_PAIRS. judges_in_registry counts src.models.SUPPORTED_MODELS entries as committed (37); documents citing a different judge count (9 or 13) must reconcile against this registry, which is the only machine-checkable roster in the repository."
   }
 }

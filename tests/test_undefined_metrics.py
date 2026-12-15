@@ -89,6 +89,10 @@ def test_one_broken_cell_does_not_void_the_other_cells(tmp_path, monkeypatch, ca
     # manuscript \input's this file, so Table 1 rendered a smoke-test row while
     # the surrounding prose discussed the real measurements.
     monkeypatch.setattr(regen, "OUT_TEX", tmp_path / "main_results_v2.tex")
+    # The table is also spliced into paper/main.tex, and that path was not
+    # redirected either, so the same fixture row reached the manuscript.
+    # Pointing MANUSCRIPT at a file that does not exist skips the splice.
+    monkeypatch.setattr(regen, "MANUSCRIPT", tmp_path / "no_manuscript.tex")
 
     regen.main([]) if regen.main.__code__.co_argcount else regen.main()
     summary = json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))

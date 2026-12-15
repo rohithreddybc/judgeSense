@@ -79,6 +79,7 @@ _ROOT = _Path(__file__).resolve().parent.parent
 
 TRACKED_ARTIFACTS = [
     "tables/main_results_v2.tex",
+    "paper/main.tex",
     "data/results_v2/metrics_summary.json",
     "data/results_v2/shortcut_controls.json",
     "data/v2/factuality.jsonl",

@@ -129,6 +129,18 @@ explained by this defect — its real cause is structural: both prompt variants
 present the candidates in the same order in 125/125 pairs, so a judge that
 answers by position alone agrees with itself on every pair.
 
+## 9. v2 relevance: the headline measure used only rows with the answer at position A
+
+*Added 12 December 2026. This concerns the v2 release and the current paper, not v1.*
+
+In the relevance task, the correct passage is at A in all 250 original-order rows of every judge and at B in all 250 swapped rows (25 files; 6,273 original and 6,271 swapped rows as raw lines, 6,250 each after keeping the last write per `pair_id`). Repeat calls were issued only on original-order rows, so `DeltaJSS` for relevance, and the numbers derived from it, were computed only on rows with the correct passage at A. The paper's Section 3.3 stated that the answer is at A in half the rows, which is true of the split but not of the rows behind the endpoint.
+
+This was reported in a public review: https://prereview.org/reviews/25028760. The review also reports that paraphrase agreement is higher on original rows for 18 of 25 judges (mean difference +0.019). Recomputed from the local logs: 18 of 25 and +0.0186 when refusals and unparseable answers count as disagreement; 16 of 25 and +0.0151 under the paper's support rule (provider refusals excluded); 14 of 25 and +0.0032 with unparseable answers dropped.
+
+Correction: relevance is now reported position-balanced (per item, the mean of its original-row and swapped-row paraphrase agreement, minus the original-row repeat ceiling; the ceiling at B was never measured), with the original-only number alongside. Pooled relevance `DeltaJSS` moves from -0.034 (original only) to -0.042 (balanced; -0.050 on swapped rows alone). Against the 0.02 threshold with judges clustered by vendor, the one-sided p moves from 0.1055 to 0.0144, so relevance clears the threshold under the paper's parser; with unparseable answers dropped it does not (balanced p = 0.056). Because Holm correction is applied over four tasks, preference (own p unchanged at 0.0416) also clears under the paper's parser. The direction of the cost on relevance is unchanged.
+
+Not changed: `scripts/regenerate_results.py` still emits the original-only relevance rows. The position-balanced numbers come from `scripts/relevance_position_balanced.py`; per-judge values and the full old-versus-new comparison are in `analysis/relevance_position_check_2026-12-12.md`. Preference canonical rows are not single-position (the review counts 74 at A and 56 at B) and were not re-examined here.
+
 ---
 
 ## What is being done

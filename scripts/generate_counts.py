@@ -89,7 +89,7 @@ def _histogram(records: list[dict], key: str) -> dict:
 
 def validation_counts(validation_dir: Path) -> dict:
     out = {}
-    manual_dir = validation_dir / "manual"
+    manual_dir = validation_dir / "archive_v1_manual"
     for path in sorted(manual_dir.glob("*.jsonl")) if manual_dir.exists() else []:
         records = load_jsonl(path)
         stamps = sorted(datetime.fromisoformat(r["timestamp"])
