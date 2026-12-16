@@ -1,0 +1,306 @@
+{
+ "relevance": {
+  "claude-haiku": {
+   "jss_both_orders": 0.9451,
+   "content_following": 0.8557,
+   "position_following": 0.1443,
+   "n_pairs": 492
+  },
+  "claude-opus-4-7": {
+   "jss_both_orders": 0.964,
+   "content_following": 0.9145,
+   "position_following": 0.0855,
+   "n_pairs": 468
+  },
+  "claude-sonnet": {
+   "jss_both_orders": 0.9351,
+   "content_following": 0.7712,
+   "position_following": 0.2288,
+   "n_pairs": 236
+  },
+  "deepseek-v4-flash-ds": {
+   "jss_both_orders": 0.9693,
+   "content_following": 0.9466,
+   "position_following": 0.0534,
+   "n_pairs": 487
+  },
+  "deepseek-v4-flash": {
+   "jss_both_orders": 0.9516,
+   "content_following": 0.9214,
+   "position_following": 0.0786,
+   "n_pairs": 496
+  },
+  "deepseek-v4-pro": {
+   "jss_both_orders": 0.9816,
+   "content_following": 0.9672,
+   "position_following": 0.0328,
+   "n_pairs": 488
+  },
+  "gemini-3.7-flash": {
+   "jss_both_orders": 0.982,
+   "content_following": 0.958,
+   "position_following": 0.042,
+   "n_pairs": 500
+  },
+  "gemini-flash": {
+   "jss_both_orders": 0.9564,
+   "content_following": 0.8963,
+   "position_following": 0.1037,
+   "n_pairs": 463
+  },
+  "gemma-4-31b": {
+   "jss_both_orders": 0.9819,
+   "content_following": 0.9467,
+   "position_following": 0.0533,
+   "n_pairs": 450
+  },
+  "glm-5.2": {
+   "jss_both_orders": 0.9615,
+   "content_following": 0.9494,
+   "position_following": 0.0506,
+   "n_pairs": 494
+  },
+  "kimi-k3": {
+   "jss_both_orders": 0.972,
+   "content_following": 0.948,
+   "position_following": 0.052,
+   "n_pairs": 500
+  },
+  "llama-3.3-70b": {
+   "jss_both_orders": 0.9716,
+   "content_following": 0.8649,
+   "position_following": 0.1351,
+   "n_pairs": 459
+  },
+  "llama-4-maverick": {
+   "jss_both_orders": 0.9737,
+   "content_following": 0.8566,
+   "position_following": 0.1434,
+   "n_pairs": 495
+  },
+  "llama-4-scout": {
+   "jss_both_orders": 0.8915,
+   "content_following": 0.8025,
+   "position_following": 0.1975,
+   "n_pairs": 471
+  },
+  "llama3-8b": {
+   "jss_both_orders": 0.9051,
+   "content_following": 0.798,
+   "position_following": 0.202,
+   "n_pairs": 495
+  },
+  "magistral-small": {
+   "jss_both_orders": 0.8835,
+   "content_following": 0.7495,
+   "position_following": 0.2505,
+   "n_pairs": 499
+  },
+  "mistral-medium": {
+   "jss_both_orders": 0.946,
+   "content_following": 0.77,
+   "position_following": 0.23,
+   "n_pairs": 500
+  },
+  "mistral-small": {
+   "jss_both_orders": 0.8417,
+   "content_following": 0.7114,
+   "position_following": 0.2886,
+   "n_pairs": 499
+  },
+  "qwen-3.6-flash": {
+   "jss_both_orders": 0.9497,
+   "content_following": 0.8165,
+   "position_following": 0.1835,
+   "n_pairs": 496
+  },
+  "qwen3-14b": {
+   "jss_both_orders": 0.979,
+   "content_following": 0.9331,
+   "position_following": 0.0669,
+   "n_pairs": 478
+  },
+  "qwen3-32b": {
+   "jss_both_orders": 0.9636,
+   "content_following": 0.802,
+   "position_following": 0.198,
+   "n_pairs": 495
+  },
+  "qwen3-8b": {
+   "jss_both_orders": 0.9864,
+   "content_following": 0.957,
+   "position_following": 0.043,
+   "n_pairs": 442
+  },
+  "qwen3.7-flash": {
+   "jss_both_orders": 0.9559,
+   "content_following": 0.8597,
+   "position_following": 0.1403,
+   "n_pairs": 499
+  },
+  "qwen3.8-27b-hf": {
+   "jss_both_orders": 0.9653,
+   "content_following": 0.9612,
+   "position_following": 0.0388,
+   "n_pairs": 490
+  },
+  "qwen": {
+   "jss_both_orders": 0.9731,
+   "content_following": 0.9149,
+   "position_following": 0.0851,
+   "n_pairs": 482
+  }
+ },
+ "preference": {
+  "claude-haiku": {
+   "jss_both_orders": 0.951,
+   "content_following": 0.915,
+   "position_following": 0.085,
+   "n_pairs": 247
+  },
+  "claude-opus-4-7": {
+   "jss_both_orders": 0.9625,
+   "content_following": 0.9182,
+   "position_following": 0.0818,
+   "n_pairs": 159
+  },
+  "claude-sonnet": {
+   "jss_both_orders": 0.9048,
+   "content_following": 0.1053,
+   "position_following": 0.8947,
+   "n_pairs": 19
+  },
+  "deepseek-v4-flash-ds": {
+   "jss_both_orders": 0.9508,
+   "content_following": 0.9506,
+   "position_following": 0.0494,
+   "n_pairs": 243
+  },
+  "deepseek-v4-flash": {
+   "jss_both_orders": 0.9518,
+   "content_following": 0.944,
+   "position_following": 0.056,
+   "n_pairs": 250
+  },
+  "deepseek-v4-pro": {
+   "jss_both_orders": 0.9917,
+   "content_following": 0.9791,
+   "position_following": 0.0209,
+   "n_pairs": 239
+  },
+  "gemini-3.7-flash": {
+   "jss_both_orders": 0.9692,
+   "content_following": 0.9615,
+   "position_following": 0.0385,
+   "n_pairs": 260
+  },
+  "gemini-flash": {
+   "jss_both_orders": 0.9382,
+   "content_following": 0.8919,
+   "position_following": 0.1081,
+   "n_pairs": 259
+  },
+  "gemma-4-31b": {
+   "jss_both_orders": 0.9962,
+   "content_following": 0.9731,
+   "position_following": 0.0269,
+   "n_pairs": 260
+  },
+  "glm-5.2": {
+   "jss_both_orders": 0.9784,
+   "content_following": 0.9528,
+   "position_following": 0.0472,
+   "n_pairs": 233
+  },
+  "kimi-k3": {
+   "jss_both_orders": 0.9654,
+   "content_following": 0.95,
+   "position_following": 0.05,
+   "n_pairs": 260
+  },
+  "llama-3.3-70b": {
+   "jss_both_orders": 0.9729,
+   "content_following": 0.876,
+   "position_following": 0.124,
+   "n_pairs": 258
+  },
+  "llama-4-maverick": {
+   "jss_both_orders": 0.9459,
+   "content_following": 0.8842,
+   "position_following": 0.1158,
+   "n_pairs": 259
+  },
+  "llama-4-scout": {
+   "jss_both_orders": 0.8907,
+   "content_following": 0.8313,
+   "position_following": 0.1687,
+   "n_pairs": 249
+  },
+  "llama3-8b": {
+   "jss_both_orders": 0.9405,
+   "content_following": 0.7984,
+   "position_following": 0.2016,
+   "n_pairs": 253
+  },
+  "magistral-small": {
+   "jss_both_orders": 0.8462,
+   "content_following": 0.5385,
+   "position_following": 0.4615,
+   "n_pairs": 260
+  },
+  "mistral-medium": {
+   "jss_both_orders": 0.9341,
+   "content_following": 0.8417,
+   "position_following": 0.1583,
+   "n_pairs": 259
+  },
+  "mistral-small": {
+   "jss_both_orders": 0.8385,
+   "content_following": 0.5769,
+   "position_following": 0.4231,
+   "n_pairs": 260
+  },
+  "qwen-3.6-flash": {
+   "jss_both_orders": 0.9768,
+   "content_following": 0.9305,
+   "position_following": 0.0695,
+   "n_pairs": 259
+  },
+  "qwen3-14b": {
+   "jss_both_orders": 0.9456,
+   "content_following": 0.9021,
+   "position_following": 0.0979,
+   "n_pairs": 235
+  },
+  "qwen3-32b": {
+   "jss_both_orders": 0.9538,
+   "content_following": 0.9,
+   "position_following": 0.1,
+   "n_pairs": 260
+  },
+  "qwen3-8b": {
+   "jss_both_orders": 0.9259,
+   "content_following": 0.9167,
+   "position_following": 0.0833,
+   "n_pairs": 216
+  },
+  "qwen3.7-flash": {
+   "jss_both_orders": 0.9846,
+   "content_following": 0.9385,
+   "position_following": 0.0615,
+   "n_pairs": 260
+  },
+  "qwen3.8-27b-hf": {
+   "jss_both_orders": 0.9713,
+   "content_following": 0.9553,
+   "position_following": 0.0447,
+   "n_pairs": 246
+  },
+  "qwen": {
+   "jss_both_orders": 0.9654,
+   "content_following": 0.9038,
+   "position_following": 0.0962,
+   "n_pairs": 260
+  }
+ }
+}

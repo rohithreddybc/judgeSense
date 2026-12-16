@@ -141,6 +141,22 @@ Correction: relevance is now reported position-balanced (per item, the mean of i
 
 Not changed: `scripts/regenerate_results.py` still emits the original-only relevance rows. The position-balanced numbers come from `scripts/relevance_position_balanced.py`; per-judge values and the full old-versus-new comparison are in `analysis/relevance_position_check_2026-12-12.md`. Preference canonical rows are not single-position (the review counts 74 at A and 56 at B) and were not re-examined here.
 
+Independent check of the untested assumption (added 16 December 2026). Sunny Raghvendra Singh (@beartester34), who wrote the review, re-ran Qwen3-8B and Qwen3-14B with the repeat arm issued on both orders (vLLM, bf16, temperature 0, thinking off, the shipped prompts; 6,080 replies; script and replies at https://gist.github.com/beartester34/04dedad14a8359af822f2555136278ee). Re-scored here with the paper's parser (`normalize_decision` in `src/models.py`), the repeat ceiling is the same at both positions in relevance (Qwen3-8B 0.996 at A, 1.000 at B; Qwen3-14B 1.000 at both), and the original-minus-swapped `DeltaJSS` gap comes from paraphrase agreement, which falls when the correct passage is at B (0.836 to 0.664 and 0.960 to 0.868). The paired gaps are +0.176 [0.11, 0.24] and +0.092 [0.04, 0.14]; preference shows none. Two limits apply: at temperature 0 on a local server the repeat is close to deterministic, so the rerun cannot test the run-to-run variation seen through hosted APIs, and the paper's Qwen3 runs used thinking on through the Hugging Face inference API with a 1,024-token budget, so only the direction, not the level, is comparable.
+
+## 10. Swap design protects accuracy, not JSS
+
+*Added 16 December 2026, from the same review.*
+
+Section 3.3 states that a judge that always answers "A" scores 0.500 under the swap design. That is true of position-corrected accuracy, not of JSS: a judge that always answers "A" agrees with itself across templates and scores JSS = 1.0. The swap design makes position-following detectable only if it is measured. `scripts/swap_consistency.py` now reports, per judge, the share of item-arm pairs whose label changes letter when the candidates are swapped (content-following) rather than keeping the same letter (position-following); output in `data/results_v2/swap_consistency.json`.
+
+Content-following median across 25 judges: 0.896 in relevance (range 0.711 to 0.967) and 0.915 in preference (range 0.105 to 0.979; the 0.105 is claude-sonnet on 19 readable pairs). Of the 22 relevance cells with JSS of 0.90 or above, three follow content on fewer than 80% of pairs (claude-sonnet 0.771, mistral-medium 0.770, llama3-8b 0.798); in preference, two (claude-sonnet on 19 pairs, llama3-8b 0.798). High JSS in those cells partly reflects position stability rather than content stability.
+
+## 11. Pooled contrasts with claude-opus-4-7 excluded
+
+*Added 16 December 2026, from the same review.*
+
+claude-opus-4-7 ran at the provider's default temperature, while every other judge ran at temperature 0, and its readable cells enter the pooled contrasts. Re-running the pooled, vendor-clustered and threshold tests without it (all raw files and summary rows for that judge removed from a clean copy of the repository) changes no verdict. Factuality: mean `DeltaJSS` -0.0567 to -0.0578, vendor-clustered p against the 0.02 threshold 0.0076 to 0.0072. Coherence: -0.1809 to -0.1810, p 0.0008 to 0.0010. Preference: unchanged (-0.0448, p 0.0416; the judge has no readable preference cell). Relevance, position-balanced: -0.0419 to -0.0423, p 0.0144 to 0.0160. With Holm correction over the four tasks, all four still clear the threshold, as with the judge included.
+
 ---
 
 ## What is being done
