@@ -1,0 +1,5 @@
+task,harness_ceiling,harness_delta,api_ceiling,api_delta
+coherence,0.684000,-0.124000,0.998000,-0.206000
+factuality,0.910000,-0.010000,1.000000,-0.044000
+preference,0.881000,-0.012000,0.965385,-0.080769
+relevance,0.829000,-0.029000,0.990000,-0.058000

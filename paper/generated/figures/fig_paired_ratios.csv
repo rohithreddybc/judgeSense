@@ -1,0 +1,10 @@
+numerator,denominator,n_judges,ratio_of_means,ci_lo,ci_hi,median_judge_ratio,unpaired_ratio,n_unpaired_num,n_unpaired_den,n_num_larger
+coherence,factuality,16,2.601802,1.509653,3.587838,3.107647,3.193189,19,24,14
+coherence,preference,16,3.645049,1.968795,6.515918,4.420000,4.038310,19,20,16
+coherence,relevance_bal,16,3.513382,2.664286,4.269231,3.538690,4.316616,19,24,16
+preference,factuality,16,0.713791,0.532744,0.888970,0.666521,0.790724,20,24,3
+preference,relevance_bal,16,0.963878,0.636414,1.381852,0.818789,1.068916,20,24,6
+factuality,relevance_bal,16,1.350365,1.067055,1.780856,1.361111,1.351820,24,24,11
+coherence,relevance_orig,16,3.988950,2.072222,6.886029,4.748447,5.272140,19,24,16
+preference,relevance_orig,16,1.094348,0.813609,1.346154,1.126374,1.305531,20,24,10
+factuality,relevance_orig,16,1.533149,1.219101,2.073529,1.495238,1.651058,24,24,14

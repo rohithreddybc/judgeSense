@@ -1,0 +1,11 @@
+task,order,template,level,n_judges,n_items,n_ratings,alpha,ci_lo,ci_hi
+coherence,original,A,ordinal,25,250,6247,0.523557,0.468861,0.573566
+coherence,original,B,ordinal,25,250,6243,0.511970,0.457119,0.559075
+factuality,original,A,nominal,25,250,6195,0.602341,0.555166,0.648379
+factuality,original,B,nominal,25,250,6185,0.595793,0.550362,0.640616
+preference,original,A,nominal,25,130,3028,0.696017,0.631384,0.753429
+preference,original,B,nominal,25,130,3010,0.723635,0.663609,0.777862
+relevance,original,A,nominal,25,250,6009,0.496688,0.393516,0.570569
+relevance,original,B,nominal,25,250,6075,0.509883,0.413687,0.585140
+relevance,swapped,A,nominal,25,250,5944,0.552115,0.471048,0.616353
+relevance,swapped,B,nominal,25,250,6034,0.558047,0.480217,0.624750

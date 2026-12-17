@@ -1,0 +1,7 @@
+unparseable_policy,reading,n_judges,mean,vendor_se,topic_ci_lo,topic_ci_hi
+disagree,original_full,24,-0.034321,0.010403,-0.046539,-0.030512
+disagree,swapped,24,-0.049669,0.010428,-0.062249,-0.042493
+disagree,balanced,24,-0.041919,0.007993,-0.052962,-0.037766
+drop,original_full,24,-0.029857,0.010311,,
+drop,swapped,24,-0.037884,0.008368,,
+drop,balanced,24,-0.033846,0.007602,,

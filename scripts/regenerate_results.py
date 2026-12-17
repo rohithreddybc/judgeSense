@@ -719,6 +719,133 @@ def _repeat_delta(recs: List[dict], all_recs: Optional[List[dict]] = None) -> Di
     return out
 
 
+def render_main_table(summary: Dict, relevance_balanced: Optional[Dict] = None) -> str:
+    """The paper's main table as LaTeX.
+
+    relevance_balanced=None reproduces the original table byte for byte (this
+    is what the no-flag run writes). Given a mapping judge -> position-balanced
+    relevance endpoint (the dict `scripts/relevance_position_balanced.py`
+    computes), the relevance rows show that endpoint instead, and an extra
+    column keeps the original-order endpoint beside it so neither number is
+    hidden.
+    """
+    # It carries the PRE-REGISTERED ENDPOINT, not raw JSS: the earlier version
+    # emitted coherence-only agreement with no delta, no caption and no label,
+    # so \ref{tab:main} in the results section resolved to nothing and the
+    # table the paper cited was not the table the pipeline produced. Anything a
+    # reader sees here is regenerated from raw outputs.
+    balanced = relevance_balanced is not None
+
+    def _fmt(value, places=3):
+        return "---" if value is None else f"{value:.{places}f}"
+
+    # The paper prints this as a longtable: a hundred rows cross a page break,
+    # and a plain tabular silently overfull. The chip column draws the estimate
+    # beside it (\dvis, defined in the preamble) and the bands group the four
+    # tasks of one judge so the grouping survives a break.
+    ncol = 10 if balanced else 9
+    HEAD = (r"Judge & Task & $n$ & JSS & $\mathrm{JSS}_{\text{rep}}$ & "
+            r"\multicolumn{1}{c}{\footnotesize\itshape effect} & "
+            r"$\Delta\mathrm{JSS}$ [95\% CI] & "
+            + (r"$\Delta_{\text{orig}}$ & " if balanced else "")
+            + r"$r$ & $m$ \\")
+    # Appended to the caption only in the position-balanced rendering.
+    balanced_note = (
+        r" In the relevance rows $\Delta\mathrm{JSS}$ is position-balanced: "
+        r"the released relevance data carry the relevant passage at A on every "
+        r"original-order row and at B on every swapped row, so each item "
+        r"contributes the mean of its two orderings against the original-order "
+        r"repeat ceiling, and only items usable in both orderings are kept. "
+        r"The $\Delta_{\text{orig}}$ column keeps the original-order endpoint "
+        r"(answer at A only) that the earlier version of this table reported; "
+        r"it is filled for relevance rows only." if balanced else "")
+    lines = [
+        r"{\footnotesize",
+        r"\begin{longtable}{" + ("llrrrclrrr" if balanced else "llrrrclrr") + "}",
+        r"\caption{\textbf{Paraphrase sensitivity per judge and task.} "
+        r"$\Delta\mathrm{JSS} = \mathrm{JSS}_{\text{para}} - "
+        r"\mathrm{JSS}_{\text{rep}}$ is the pre-registered endpoint; a negative "
+        r"value means rewording costs more agreement than re-issuing the "
+        r"identical prompt does. Intervals are 95\% item-clustered bootstrap "
+        r"over 2{,}000 resamples. Cells below the declared support floor of 100 "
+        r"clusters report no endpoint rather than one computed from too few. "
+        r"$r$ is the provider-reported refusal rate and $m$ the "
+        r"malformed-output rate over the arms the judge attempted, so the two "
+        r"do not overlap. JSS is computed over all rows of a cell while "
+        r"$\mathrm{JSS}_{\text{rep}}$ and $\Delta\mathrm{JSS}$ use the canonical "
+        r"ordering only, so the two columns do not subtract to the printed "
+        r"delta wherever a cell carries refusals or a swapped-ordering "
+        r"imbalance. The bar beside each estimate draws it from a zero line, "
+        r"leftward for a cost and rightward for a gain, with the hairline "
+        r"marking the declared $0.02$ threshold; bands group the four tasks of "
+        r"one judge. Takeaway: rewording costs agreement almost everywhere, the "
+        r"coherence column is the largest loss for nearly every judge, and the "
+        r"judges disagree with each other most on that same column."
+        + balanced_note + "}"
+        r"\label{tab:main}\\",
+        r"\toprule",
+        r"\rowcolor{headBand}",
+        HEAD,
+        r"\midrule",
+        r"\endfirsthead",
+        rf"\multicolumn{{{ncol}}}{{l}}{{\footnotesize\itshape Table~\ref{{tab:main}}, "
+        r"continued from the previous page.}\\",
+        r"\toprule",
+        r"\rowcolor{headBand}",
+        HEAD,
+        r"\midrule",
+        r"\endhead",
+        r"\midrule",
+        rf"\multicolumn{{{ncol}}}{{r}}{{\footnotesize\itshape continued overleaf}}\\",
+        r"\endfoot",
+        r"\bottomrule",
+        r"\endlastfoot",
+    ]
+    band = False
+    for judge in sorted(summary):
+        first = True
+        for task in ("factuality", "coherence", "relevance", "preference"):
+            cell = summary[judge].get(task)
+            if not cell or "error" in cell:
+                continue
+            delta = cell.get("jss_repeat_delta") or {}
+            orig_txt = ""
+            if balanced and task == "relevance":
+                # Keep the original-order endpoint in its own column, then
+                # show the position-balanced one as the row's endpoint.
+                orig_txt = ("---" if delta.get("delta") is None
+                            else f"${delta['delta']:+.3f}$")
+                delta = relevance_balanced.get(judge) or {}
+            if delta.get("delta") is None:
+                # State WHY the endpoint is absent; a blank cell reads as an
+                # oversight, and the reason is itself a reportable result.
+                chip, d_txt = "", r"\emph{support below floor}"
+            else:
+                chip = f"\\dvis{{{delta['delta']:.3f}}}"
+                d_txt = (f"${delta['delta']:+.3f}$ "
+                         f"{{\\scriptsize[{delta['ci_lower']:.3f}, "
+                         f"{delta['ci_upper']:.3f}]}}")
+            row = (
+                f"{judge if first else ''} & {task} & {cell.get('n_rows', 0)} & "
+                f"{_fmt(cell.get('jss_strict'))} & {_fmt(delta.get('jss_rep'))} & "
+                f"{chip} & {d_txt} & "
+                + (f"{orig_txt} & " if balanced else "")
+                + f"{_fmt(cell.get('refusal_rate'))} & "
+                f"{_fmt(cell.get('malformed_rate'))} \\\\"
+            )
+            lines.append((r"\rowcolor{judgeBand}" + row) if band else row)
+            first = False
+        if not first:
+            lines.append(r"\addlinespace")
+            band = not band
+    if lines[-1] == r"\addlinespace":
+        lines.pop()
+    lines += [r"\end{longtable}}"]
+    return "\n".join(lines) + "\n"
+
+
+
+
 # The manuscript is a single self-contained file, so the generated table is
 # spliced INTO it between sentinels rather than \input from ../tables/. An
 # \input makes paper/main.tex unbuildable anywhere the tables directory is
@@ -761,7 +888,32 @@ def main(argv=None) -> int:
     ap.add_argument("--budget-policy", default="matched",
                     help="score only rows produced under this decoding budget "
                          "(default: matched; empty string disables the filter)")
+    # The one-command pipeline (V13/D8). Everything it does lives in
+    # scripts/regen_all.py; without these flags this script behaves exactly as
+    # before and splices the table into paper/main.tex.
+    ap.add_argument("--all", action="store_true",
+                    help="run every analysis script over the frozen raw files in "
+                         "dependency order and write paper/generated/ (tables, "
+                         "numbers.tex macros, figure CSVs). Never touches main.tex.")
+    ap.add_argument("--check", action="store_true",
+                    help="regenerate into a temporary directory and exit 1 with a "
+                         "diff if paper/generated differs (the CI regeneration diff)")
+    ap.add_argument("--out-dir", default=None,
+                    help="with --all: write here instead of paper/generated; "
+                         "with --check: compare against this directory")
+    ap.add_argument("--jobs", type=int, default=None,
+                    help="--all/--check: worker processes for the per-cell "
+                         "bootstrap (results do not depend on it)")
+    ap.add_argument("--snapshot", default=None,
+                    help="--all/--check: directory read by the scripts that "
+                         "read data/results_v2/_snapshot (default: that folder)")
+    ap.add_argument("--verbose", action="store_true",
+                    help="--all/--check: show the console output of each script")
     args = ap.parse_args(argv)
+    if args.all or args.check:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import regen_all
+        return regen_all.run(args)
     raw = Path(args.raw)
     files = sorted(raw.glob("*_*.jsonl"))
     if not files:
@@ -786,94 +938,10 @@ def main(argv=None) -> int:
     OUT_JSON.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     # The paper's main table. It carries the PRE-REGISTERED ENDPOINT, not raw
-    # JSS: the earlier version emitted coherence-only agreement with no delta,
-    # no caption and no label, so \ref{tab:main} in the results section resolved
-    # to nothing and the table the paper cited was not the table the pipeline
-    # produced. Anything a reader sees here is regenerated from raw outputs.
-    def _fmt(value, places=3):
-        return "---" if value is None else f"{value:.{places}f}"
-
-    # The paper prints this as a longtable: a hundred rows cross a page break,
-    # and a plain tabular silently overfull. The chip column draws the estimate
-    # beside it (\dvis, defined in the preamble) and the bands group the four
-    # tasks of one judge so the grouping survives a break.
-    HEAD = (r"Judge & Task & $n$ & JSS & $\mathrm{JSS}_{\text{rep}}$ & "
-            r"\multicolumn{1}{c}{\footnotesize\itshape effect} & "
-            r"$\Delta\mathrm{JSS}$ [95\% CI] & $r$ & $m$ \\")
-    lines = [
-        r"{\footnotesize",
-        r"\begin{longtable}{llrrrclrr}",
-        r"\caption{\textbf{Paraphrase sensitivity per judge and task.} "
-        r"$\Delta\mathrm{JSS} = \mathrm{JSS}_{\text{para}} - "
-        r"\mathrm{JSS}_{\text{rep}}$ is the pre-registered endpoint; a negative "
-        r"value means rewording costs more agreement than re-issuing the "
-        r"identical prompt does. Intervals are 95\% item-clustered bootstrap "
-        r"over 2{,}000 resamples. Cells below the declared support floor of 100 "
-        r"clusters report no endpoint rather than one computed from too few. "
-        r"$r$ is the provider-reported refusal rate and $m$ the "
-        r"malformed-output rate over the arms the judge attempted, so the two "
-        r"do not overlap. JSS is computed over all rows of a cell while "
-        r"$\mathrm{JSS}_{\text{rep}}$ and $\Delta\mathrm{JSS}$ use the canonical "
-        r"ordering only, so the two columns do not subtract to the printed "
-        r"delta wherever a cell carries refusals or a swapped-ordering "
-        r"imbalance. The bar beside each estimate draws it from a zero line, "
-        r"leftward for a cost and rightward for a gain, with the hairline "
-        r"marking the declared $0.02$ threshold; bands group the four tasks of "
-        r"one judge. Takeaway: rewording costs agreement almost everywhere, the "
-        r"coherence column is the largest loss for nearly every judge, and the "
-        r"judges disagree with each other most on that same column.}"
-        r"\label{tab:main}\\",
-        r"\toprule",
-        r"\rowcolor{headBand}",
-        HEAD,
-        r"\midrule",
-        r"\endfirsthead",
-        r"\multicolumn{9}{l}{\footnotesize\itshape Table~\ref{tab:main}, "
-        r"continued from the previous page.}\\",
-        r"\toprule",
-        r"\rowcolor{headBand}",
-        HEAD,
-        r"\midrule",
-        r"\endhead",
-        r"\midrule",
-        r"\multicolumn{9}{r}{\footnotesize\itshape continued overleaf}\\",
-        r"\endfoot",
-        r"\bottomrule",
-        r"\endlastfoot",
-    ]
-    band = False
-    for judge in sorted(summary):
-        first = True
-        for task in ("factuality", "coherence", "relevance", "preference"):
-            cell = summary[judge].get(task)
-            if not cell or "error" in cell:
-                continue
-            delta = cell.get("jss_repeat_delta") or {}
-            if delta.get("delta") is None:
-                # State WHY the endpoint is absent; a blank cell reads as an
-                # oversight, and the reason is itself a reportable result.
-                chip, d_txt = "", r"\emph{support below floor}"
-            else:
-                chip = f"\\dvis{{{delta['delta']:.3f}}}"
-                d_txt = (f"${delta['delta']:+.3f}$ "
-                         f"{{\\scriptsize[{delta['ci_lower']:.3f}, "
-                         f"{delta['ci_upper']:.3f}]}}")
-            row = (
-                f"{judge if first else ''} & {task} & {cell.get('n_rows', 0)} & "
-                f"{_fmt(cell.get('jss_strict'))} & {_fmt(delta.get('jss_rep'))} & "
-                f"{chip} & {d_txt} & {_fmt(cell.get('refusal_rate'))} & "
-                f"{_fmt(cell.get('malformed_rate'))} \\\\"
-            )
-            lines.append((r"\rowcolor{judgeBand}" + row) if band else row)
-            first = False
-        if not first:
-            lines.append(r"\addlinespace")
-            band = not band
-    if lines[-1] == r"\addlinespace":
-        lines.pop()
-    lines += [r"\end{longtable}}"]
+    # JSS; built by render_main_table so the --all pipeline renders the same
+    # table with position-balanced relevance rows.
+    table_tex = render_main_table(summary)
     OUT_TEX.parent.mkdir(parents=True, exist_ok=True)
-    table_tex = "\n".join(lines) + "\n"
     OUT_TEX.write_text(table_tex, encoding="utf-8")
     _splice_into_manuscript(table_tex)
 
