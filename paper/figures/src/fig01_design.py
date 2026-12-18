@@ -32,9 +32,9 @@ def main():
     cA, cA2, cB, cB2 = (x + 1.15 for x in xs)
     for l, r in ((cA, cA2), (cB, cB2)):
         ax.plot([l, l, r, r], [1.75, 1.45, 1.45, 1.75], color=INK, lw=1.0, ls=(0, (3, 2)))
-        ax.text((l + r) / 2, 1.3, "repeat agreement", ha="center", va="top", fontsize=7)
+        ax.text((l + r) / 2, 1.3, "repeat ceiling", ha="center", va="top", fontsize=7)
     ax.plot([cA, cA, cB, cB], [1.75, 0.75, 0.75, 1.75], color=INK, lw=1.0)
     ax.text((cA + cB) / 2, 0.6, "paraphrase agreement", ha="center", va="top", fontsize=7)
-    ax.text(12.9, 0.35, "ΔJSS = paraphrase − mean repeat agreement", fontsize=7, fontweight="bold", ha="right", va="center")
+    ax.text(12.9, 0.35, "ΔJSS = paraphrase − mean repeat ceiling", fontsize=7, fontweight="bold", ha="right", va="center")
     save(fig, "Fig01_design")
 if __name__ == "__main__": main()

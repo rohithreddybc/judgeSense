@@ -11,7 +11,7 @@ def main():
             ax.plot([r["jss"]], [k + (i - (len(rs) - 1) / 2) * 0.05], "o", ms=3.4, mfc=INK2, mec=INK, mew=.4, zorder=3)
         ax.plot([rs[0]["ceiling"]] * 2, [k - .3, k + .3], color=INK, lw=1.6, zorder=4)
     ax.set_yticks(range(4)); ax.set_yticklabels([TASK_LABEL[t] for t in TASKS]); ax.set_ylim(3.6, -.6); ax.grid(axis="y", visible=False)
-    ax.set_xlabel("JSS"); h = [Line2D([0], [0], marker="o", ls="", mfc=INK2, mec=INK, ms=3.4, label="one template pair"), Line2D([0], [0], color=INK, lw=1.6, label="repeat agreement")]
+    ax.set_xlabel("JSS"); h = [Line2D([0], [0], marker="o", ls="", mfc=INK2, mec=INK, ms=3.4, label="one template pair"), Line2D([0], [0], color=INK, lw=1.6, label="repeat ceiling")]
     fig.legend(handles=h, ncol=1, loc="lower center", bbox_to_anchor=(0.55, -0.005))
     fig.subplots_adjust(left=0.27, right=0.97, top=0.97, bottom=0.36)
     save(fig, "FigA1_template_pairs", ph)

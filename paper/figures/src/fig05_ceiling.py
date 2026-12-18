@@ -16,7 +16,7 @@ def main():
         ax.text(READ_BAR - 0.005, 0.03, "0.90 bar", transform=ax.get_xaxis_transform(), ha="right", va="bottom", fontsize=7, color=INK2)
     ymin = min(r["delta_original_order"] for r in rows if r["delta_original_order"] is not None)
     axes[0, 0].set_ylim(ymin - 0.02, 0.04)
-    for ax in axes[1]: ax.set_xlabel("repeat agreement (ceiling)")
+    for ax in axes[1]: ax.set_xlabel("repeat ceiling")
     for ax in axes[:, 0]: ax.set_ylabel("ΔJSS")
     vendor_legend(fig, ncol=5, bbox=(0.5, -0.005), hollow="ceiling below 0.90 (not read)")
     fig.subplots_adjust(left=0.1, right=0.93, top=0.93, bottom=0.17, wspace=0.3, hspace=0.35)

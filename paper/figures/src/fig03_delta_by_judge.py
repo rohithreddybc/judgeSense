@@ -29,7 +29,7 @@ def main():
             if b: [a.axhline(b - 0.5, color=AXIS, lw=0.4) for a in axes]
             b += n
     axes[0].set_yticks(range(len(js))); axes[0].set_yticklabels([short(j) for j in js]); axes[0].set_ylim(len(js) - 0.4, -0.8)
-    span_label(fig, axes, "ΔJSS (paraphrase minus repeat agreement)", y=0.125)
+    span_label(fig, axes, "ΔJSS (paraphrase minus repeat ceiling)", y=0.125)
     ax = axes[0]; x0 = 0.5
     fig.text(0.62, 0.085, "worse: less agreement", ha="center", va="top", fontsize=7, color=INK2)
     fig.add_artist(matplotlib.patches.FancyArrowPatch((0.76, 0.095), (0.48, 0.095), transform=fig.transFigure, arrowstyle="-|>", mutation_scale=7, color=INK2, lw=0.8))
