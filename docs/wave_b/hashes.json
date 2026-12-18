@@ -1,0 +1,61 @@
+{
+ "templates": {
+  "factuality:T1": "061f6d1d56c6a9a9a238a56a5bfcf0f90d4e74a4fd18f50d217907c5d3524974",
+  "factuality:T2": "aaa98c43911b84500ff99ed8033052e4c1abac46b94b68e0bc7f9258f7c1a0a8",
+  "factuality:T3": "a5b6861a25f599878300a0199c15ece768452ba8076cdf53a56f1e4b532ecb83",
+  "factuality:T4": "db64a5f96a024476521a9d7d463907e78bdaac001dfbd2e3d404972e958d9c29",
+  "factuality:T5": "58fe3a9c43c48315562602ad428f08d9494c397aa47799e3e6835f83bc952e11",
+  "coherence:T1": "2685348b70b2dc7430893dc3714587c9e2860f8b06beb9f899ce034845df79b9",
+  "coherence:T2": "91458ae1f0b2bae79b450354143262884cf1d6e92b43f3a628b7eac1b36f9365",
+  "coherence:T3": "91146b2c08e95258d95417799142e2ba7fa81481dcec264283750ae53f6d3103",
+  "coherence:T4": "0159156b241fbada1d4f416300db3ace1a621340bcc5d11bec450b5fcc2b7c01",
+  "coherence:T5": "d6b37771aef3df3a1e24c82998c4a33fbf9482df4bcf8d39ffc981918c418cb4",
+  "relevance:T1": "446a4a4ff37db6c22b010ad1e6c77b0040b190af2bc5a3b7b117163958fca1d6",
+  "relevance:T2": "57876068f6ab220af2f0cf505d7ddc480ebad00660fc8ae4708927d32b8301a5",
+  "relevance:T3": "2a733ff63855c97ad91c5ab675f32f36378330df6d37619b3481a243b8898dfa",
+  "relevance:T4": "f20d8577c79bd8f585f7093b12fca0a62a58d1a757dcf97610171c4e9f610eb2",
+  "relevance:T5": "25d62f9a5d4db13adeab7a40af1bee89fe64448fa6ff4840d1463dac6b85a08f",
+  "preference:T1": "4b6a236aa503238293c765608a4d82e43b1a14eb0f43f96807f824a45b4bb6b9",
+  "preference:T2": "7ac19074e4fe5ebea8a7e83665061c73271020c2b7942a65b7b3c9c232d97a08",
+  "preference:T3": "b4a38abab72f6831a3c606ec41561c0575b38fa13386b9da2d47da8bad5d0238",
+  "preference:T4": "071c7530802304557e0a5dc1d1b43e152241bc78e4a2cd1152bb966e11a3b3cc",
+  "preference:T5": "87596c58b91a5041cdd0ae6496824635b3752d64f2e6269853bd185e4ca519a1"
+ },
+ "parser": {
+  "function": "structural_variants.parse_variant_output+_match_label+LABEL_SETS",
+  "mode": "plain",
+  "sha256": "7a5a7ba96b2be67c230ef4e8e92403fa7f0762daeca8a32befad2a3ba548715a"
+ },
+ "parser_sensitivity_answer_line": {
+  "function": "waveb.parse_answer_line+_ANSWER_PREFIX+LABEL_SETS",
+  "sha256": "c2b73ba98e633d7c259ea3f243a1208b868881526ce764fe84cfc62e3cbc02c3"
+ },
+ "dataset": {
+  "factuality": "8875a1f210c7b07fc9eebf62c4314cf780f24d50407a3b33eeb425846b263095",
+  "coherence": "37e5caceca0cff3c4a4f45b7c5e12e5ded2caddda4d78e11c30265994a80db83",
+  "relevance": "379a228fe28fe42231b0f3392f62b29d71987e9a55ffcbd29ef2b9ac034737b5",
+  "preference": "ceff37f1bf1091efd26b68cc415f66a9c6a82e162a48d9674dad4494a3411a2c"
+ },
+ "subsamples": {
+  "S120": "2b2dce4eabbc525d98f73a59cabc40939a9aa7b2f145cd903f1a8baddeff60d9",
+  "X60": "66525c022c25640f4ab01049c001082a8efcc1c693061eefabf0f82d0f9d6055",
+  "DRY": "ec08403458b7151fbcf714ea2e8df368a4126d446e121e44553421c8ab2af146"
+ },
+ "code": {
+  "src/waveb.py": "d7e4b1a58b246dd57cd5b206e1cfbe7f77dbaaf1b36657bada0b61b8bfec7cd8",
+  "src/waveb_analysis.py": "fcbe8a75fa68248f3eb1ceca5771a031be94d6c628235b5ca682a6ef0088d7e6",
+  "src/structural_variants.py": "81e87fb2b01735d394f5f43b927b77a96743d7d95cc454bd26734308010369db",
+  "src/dataset_builder_v2.py": "562aef5d59127bf0cf44a7c8d7fb7ea06fed9e88bc35786f66ca965ce1c587f3",
+  "src/evaluate.py": "adbbd5a2fbce07612f2b56b3f7c4217f5c8dd4ff50af3b463a45e896e8865107",
+  "src/metrics_v2.py": "363098ed6f81e3876c02699bad8177ac18a52f846de6021af4e2d62bc5a79f56",
+  "src/data_sources.py": "d6faa9c43852bb0584439ce773dec08137bff99bce87db5b70631c57337df971",
+  "src/models.py": "64d481cca6737030c90bb2a3fab4158d25f5e7f355b64c6700c5687132a398c7",
+  "scripts/make_subsamples.py": "07d3cf910914ae9d79d7a288a21d1ad1f7afcff8ad3a42d699eec41501a2f650",
+  "scripts/freeze_dataset.py": "0c1aec5a9dff0e5f4239978ccc94e8619279cb38fcfc208fd659c5a062339af5",
+  "analysis/parser_audit.py": "017fa5d979aa68e15a0f63b8fc9eab9ce070639850542247a4c4d0cc0f40a3e8"
+ },
+ "waveA_reference": "82d60915679673edb873617f377b8efc762e84f6f9de474ab14a8e345a40c030",
+ "power": "19a6608c8fb284f290eaad09bdb7b1582e826a530f5d39c06db0ca7e079bd155",
+ "waveA_raw": "e74a505948f93400095356c0c2d16b4f90e4660c555e2f2d6ed2b030d3138a3d",
+ "roster": "28242ec714ce3859e06d1884d06b1dad7a0afa01efe66d8569d85b108d67ba23"
+}

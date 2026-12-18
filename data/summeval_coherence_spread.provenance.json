@@ -1,0 +1,16 @@
+{
+  "source_url": "https://storage.googleapis.com/sfr-summarization-repo-research/model_annotations.aligned.jsonl",
+  "source_readme": "https://github.com/Yale-LILY/SummEval",
+  "source_file": "model_annotations.aligned.jsonl",
+  "source_bytes": 5839062,
+  "source_sha256": "f0d4166e0cdeb439b387c4449634b067b7e9f721b9ef4c2b722f6b7550d3d6ab",
+  "source_records": 1600,
+  "reference": "Fabbri et al. (2021), SummEval: Re-evaluating Summarization Evaluation, TACL 9",
+  "items": 250,
+  "items_matched_by_exact_text": 250,
+  "items_text_unique_record": 246,
+  "items_text_shared_by_systems_resolved_by_index": 4,
+  "expert_mean_equals_ground_truth_raw": 250,
+  "sd": "sample standard deviation (n - 1)",
+  "builder": "scripts/build_summeval_spread.py"
+}

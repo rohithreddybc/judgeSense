@@ -12,6 +12,13 @@ over the judges, and reports the interval beside the item-clustered one.
 
     python scripts/source_clustered_bootstrap.py
 
+NOT THE PAPER'S ESTIMATOR. This script keeps a simpler endpoint (template A's
+repeat as the ceiling, two UNCLEAR replies counted as agreement, the call log
+not de-duplicated, the mean of the draws as the estimate) so that the committed
+source_clustered.json stays reproducible. The paper's source-record table comes
+from scripts/small_cluster.py (source_interval), which recomputes the paper's
+own endpoint per judge and asserts that it reproduces the pipeline's.
+
 CORRECTION, and how the old version was wrong
 
 The first version of this script derived the cluster from the shape of

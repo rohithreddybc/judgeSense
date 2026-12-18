@@ -534,8 +534,17 @@ MAIN_AXIS_TOTAL_ITEMS = sum(
 )
 
 
+# Wave B (docs/WAVE_B_PREREGISTRATION.md): S120 keeps 120 items per task and all
+# 130 preference items; pairwise tasks keep both candidate orders.
+WAVEB_S120_ROWS_PER_TASK: Dict[str, int] = {
+    "factuality": 120, "coherence": 120, "relevance": 240, "preference": 260,
+}
+
+
 def main_axis_run_plan(judges: Optional[List[str]] = None, budget_policy: str = "native",
-                        include_repeat_baseline: bool = True) -> dict:
+                        include_repeat_baseline: bool = True,
+                        repeat_both_orders: bool = False,
+                        subsample: Optional[str] = None) -> dict:
     """
     Call-count plan for the main instruction axis (not the structural axis,
     which has its own budget in docs/V2_1_STRUCTURAL_AXIS.md §5).
@@ -549,14 +558,27 @@ def main_axis_run_plan(judges: Optional[List[str]] = None, budget_policy: str = 
     `MAIN_AXIS_TOTAL_ITEMS` (880) x `MAIN_AXIS_REPEAT_ARMS_PER_ITEM` (2)
     = 1,760 extra calls per judge.
     """
-    base_calls = MAIN_AXIS_TOTAL_ROWS * MAIN_AXIS_PROMPT_ARMS_PER_ROW
-    repeat_calls = (MAIN_AXIS_TOTAL_ITEMS * MAIN_AXIS_REPEAT_ARMS_PER_ITEM
-                    if include_repeat_baseline else 0)
+    if subsample not in (None, "S120"):
+        raise RegistryError(f"unknown subsample {subsample!r}; X60 is a crossed design "
+                            "with its own plan in src/waveb.py")
+    rows_per_task = WAVEB_S120_ROWS_PER_TASK if subsample == "S120" else MAIN_AXIS_ROWS_PER_TASK
+    total_rows = sum(rows_per_task.values())
+    total_items = sum(n // 2 if t in MAIN_AXIS_PAIRWISE_TASKS else n
+                      for t, n in rows_per_task.items())
+    base_calls = total_rows * MAIN_AXIS_PROMPT_ARMS_PER_ROW
+    if not include_repeat_baseline:
+        repeat_calls = 0
+    elif repeat_both_orders:
+        # Wave B: each arm of EVERY row is repeated, on both candidate orders.
+        repeat_calls = total_rows * MAIN_AXIS_PROMPT_ARMS_PER_ROW
+    else:
+        # Wave A: one repeat per arm per ITEM, original ordering only.
+        repeat_calls = total_items * MAIN_AXIS_REPEAT_ARMS_PER_ITEM
     plan = run_plan(base_calls, judges, budget_policy, repeat_calls_per_judge=repeat_calls)
     plan["dataset"] = {
-        "rows_per_task": dict(MAIN_AXIS_ROWS_PER_TASK),
-        "total_rows": MAIN_AXIS_TOTAL_ROWS,
-        "total_items": MAIN_AXIS_TOTAL_ITEMS,
+        "rows_per_task": dict(rows_per_task),
+        "total_rows": total_rows,
+        "total_items": total_items,
         "prompt_arms_per_row": MAIN_AXIS_PROMPT_ARMS_PER_ROW,
         "include_repeat_baseline": include_repeat_baseline,
     }

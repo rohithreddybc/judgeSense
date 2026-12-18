@@ -377,16 +377,20 @@ def _policy_worker(args):
     return out
 
 
-def parser_sensitivity(M, D, raw: Path, jobs: int, dl_primary):
+def parser_sensitivity(M, D, raw: Path, jobs: int, dl_primary, cells=None, exclude=()):
+    """`cells` (a previous result's "cells") skips the per-file workers;
+    `exclude` removes judges from the pools (used for the Opus-excluded tables)."""
     CV, holm = M.CV, M.MULT.holm
-    files = sorted(raw.glob("*_*.jsonl"))
-    work = [(str(f),) for f in files]
-    if jobs > 1:
-        with ProcessPoolExecutor(max_workers=jobs) as pool:
-            res = list(pool.map(_policy_worker, work))
-    else:
-        res = [_policy_worker(w) for w in work]
-    cells = {(r["judge"], r["task"]): r for r in res}
+    if cells is None:
+        files = sorted(raw.glob("*_*.jsonl"))
+        work = [(str(f),) for f in files]
+        if jobs > 1:
+            with ProcessPoolExecutor(max_workers=jobs) as pool:
+                res = list(pool.map(_policy_worker, work))
+        else:
+            res = [_policy_worker(w) for w in work]
+        cells = {(r["judge"], r["task"]): r for r in res}
+    cells = {k: v for k, v in cells.items() if k[0] not in exclude}
     mult = D["multiplicity"]["cells"]
     pools = {}
     for pol in ("primary", "answerline", "drop"):

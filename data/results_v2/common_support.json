@@ -20,6 +20,138 @@
         "jss_full_support": 0.828,
         "jss_common_support": 0.828,
         "shift": 0.0
+      },
+      "deepseek-v4-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.616,
+        "jss_common_support": 0.616,
+        "shift": 0.0
+      },
+      "deepseek-v4-flash-ds": {
+        "n_answered": 250,
+        "jss_full_support": 0.628,
+        "jss_common_support": 0.628,
+        "shift": 0.0
+      },
+      "deepseek-v4-pro": {
+        "n_answered": 250,
+        "jss_full_support": 0.72,
+        "jss_common_support": 0.72,
+        "shift": 0.0
+      },
+      "gemini-3.7-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.84,
+        "jss_common_support": 0.84,
+        "shift": 0.0
+      },
+      "gemini-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.688,
+        "jss_common_support": 0.688,
+        "shift": 0.0
+      },
+      "gemma-4-31b": {
+        "n_answered": 250,
+        "jss_full_support": 0.848,
+        "jss_common_support": 0.848,
+        "shift": 0.0
+      },
+      "glm-5.2": {
+        "n_answered": 250,
+        "jss_full_support": 0.616,
+        "jss_common_support": 0.616,
+        "shift": 0.0
+      },
+      "kimi-k3": {
+        "n_answered": 250,
+        "jss_full_support": 0.832,
+        "jss_common_support": 0.832,
+        "shift": 0.0
+      },
+      "llama-3.3-70b": {
+        "n_answered": 250,
+        "jss_full_support": 0.772,
+        "jss_common_support": 0.772,
+        "shift": 0.0
+      },
+      "llama-4-maverick": {
+        "n_answered": 250,
+        "jss_full_support": 0.764,
+        "jss_common_support": 0.764,
+        "shift": 0.0
+      },
+      "llama-4-scout": {
+        "n_answered": 250,
+        "jss_full_support": 0.644,
+        "jss_common_support": 0.644,
+        "shift": 0.0
+      },
+      "llama3-8b": {
+        "n_answered": 250,
+        "jss_full_support": 0.668,
+        "jss_common_support": 0.668,
+        "shift": 0.0
+      },
+      "magistral-small": {
+        "n_answered": 250,
+        "jss_full_support": 0.82,
+        "jss_common_support": 0.82,
+        "shift": 0.0
+      },
+      "mistral-medium": {
+        "n_answered": 250,
+        "jss_full_support": 0.892,
+        "jss_common_support": 0.892,
+        "shift": 0.0
+      },
+      "mistral-small": {
+        "n_answered": 250,
+        "jss_full_support": 0.804,
+        "jss_common_support": 0.804,
+        "shift": 0.0
+      },
+      "qwen": {
+        "n_answered": 250,
+        "jss_full_support": 0.86,
+        "jss_common_support": 0.86,
+        "shift": 0.0
+      },
+      "qwen-3.6-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.76,
+        "jss_common_support": 0.76,
+        "shift": 0.0
+      },
+      "qwen3-14b": {
+        "n_answered": 250,
+        "jss_full_support": 0.576,
+        "jss_common_support": 0.576,
+        "shift": 0.0
+      },
+      "qwen3-32b": {
+        "n_answered": 250,
+        "jss_full_support": 0.704,
+        "jss_common_support": 0.704,
+        "shift": 0.0
+      },
+      "qwen3-8b": {
+        "n_answered": 250,
+        "jss_full_support": 0.56,
+        "jss_common_support": 0.56,
+        "shift": 0.0
+      },
+      "qwen3.7-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.788,
+        "jss_common_support": 0.788,
+        "shift": 0.0
+      },
+      "qwen3.8-27b-hf": {
+        "n_answered": 250,
+        "jss_full_support": 0.76,
+        "jss_common_support": 0.76,
+        "shift": 0.0
       }
     }
   },
@@ -43,6 +175,138 @@
         "n_answered": 250,
         "jss_full_support": 0.952,
         "jss_common_support": 0.952,
+        "shift": 0.0
+      },
+      "deepseek-v4-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.888,
+        "jss_common_support": 0.888,
+        "shift": 0.0
+      },
+      "deepseek-v4-flash-ds": {
+        "n_answered": 250,
+        "jss_full_support": 0.888,
+        "jss_common_support": 0.888,
+        "shift": 0.0
+      },
+      "deepseek-v4-pro": {
+        "n_answered": 250,
+        "jss_full_support": 0.904,
+        "jss_common_support": 0.904,
+        "shift": 0.0
+      },
+      "gemini-3.7-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.976,
+        "jss_common_support": 0.976,
+        "shift": 0.0
+      },
+      "gemini-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.896,
+        "jss_common_support": 0.896,
+        "shift": 0.0
+      },
+      "gemma-4-31b": {
+        "n_answered": 250,
+        "jss_full_support": 0.98,
+        "jss_common_support": 0.98,
+        "shift": 0.0
+      },
+      "glm-5.2": {
+        "n_answered": 250,
+        "jss_full_support": 0.88,
+        "jss_common_support": 0.88,
+        "shift": 0.0
+      },
+      "kimi-k3": {
+        "n_answered": 250,
+        "jss_full_support": 0.948,
+        "jss_common_support": 0.948,
+        "shift": 0.0
+      },
+      "llama-3.3-70b": {
+        "n_answered": 250,
+        "jss_full_support": 0.952,
+        "jss_common_support": 0.952,
+        "shift": 0.0
+      },
+      "llama-4-maverick": {
+        "n_answered": 250,
+        "jss_full_support": 0.916,
+        "jss_common_support": 0.916,
+        "shift": 0.0
+      },
+      "llama-4-scout": {
+        "n_answered": 250,
+        "jss_full_support": 0.892,
+        "jss_common_support": 0.892,
+        "shift": 0.0
+      },
+      "llama3-8b": {
+        "n_answered": 250,
+        "jss_full_support": 0.884,
+        "jss_common_support": 0.884,
+        "shift": 0.0
+      },
+      "magistral-small": {
+        "n_answered": 250,
+        "jss_full_support": 0.804,
+        "jss_common_support": 0.804,
+        "shift": 0.0
+      },
+      "mistral-medium": {
+        "n_answered": 250,
+        "jss_full_support": 0.888,
+        "jss_common_support": 0.888,
+        "shift": 0.0
+      },
+      "mistral-small": {
+        "n_answered": 250,
+        "jss_full_support": 0.816,
+        "jss_common_support": 0.816,
+        "shift": 0.0
+      },
+      "qwen": {
+        "n_answered": 250,
+        "jss_full_support": 0.908,
+        "jss_common_support": 0.908,
+        "shift": 0.0
+      },
+      "qwen-3.6-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.932,
+        "jss_common_support": 0.932,
+        "shift": 0.0
+      },
+      "qwen3-14b": {
+        "n_answered": 250,
+        "jss_full_support": 0.888,
+        "jss_common_support": 0.888,
+        "shift": 0.0
+      },
+      "qwen3-32b": {
+        "n_answered": 250,
+        "jss_full_support": 0.952,
+        "jss_common_support": 0.952,
+        "shift": 0.0
+      },
+      "qwen3-8b": {
+        "n_answered": 250,
+        "jss_full_support": 0.852,
+        "jss_common_support": 0.852,
+        "shift": 0.0
+      },
+      "qwen3.7-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.96,
+        "jss_common_support": 0.96,
+        "shift": 0.0
+      },
+      "qwen3.8-27b-hf": {
+        "n_answered": 250,
+        "jss_full_support": 0.792,
+        "jss_common_support": 0.792,
         "shift": 0.0
       }
     }
@@ -68,6 +332,138 @@
         "jss_full_support": 0.5588,
         "jss_common_support": 0.5588,
         "shift": 0.0
+      },
+      "deepseek-v4-flash": {
+        "n_answered": 130,
+        "jss_full_support": 0.9115,
+        "jss_common_support": 0.8235,
+        "shift": -0.088
+      },
+      "deepseek-v4-flash-ds": {
+        "n_answered": 130,
+        "jss_full_support": 0.8923,
+        "jss_common_support": 0.7353,
+        "shift": -0.157
+      },
+      "deepseek-v4-pro": {
+        "n_answered": 130,
+        "jss_full_support": 0.9231,
+        "jss_common_support": 0.8235,
+        "shift": -0.0996
+      },
+      "gemini-3.7-flash": {
+        "n_answered": 130,
+        "jss_full_support": 0.9692,
+        "jss_common_support": 0.8824,
+        "shift": -0.0868
+      },
+      "gemini-flash": {
+        "n_answered": 130,
+        "jss_full_support": 0.9346,
+        "jss_common_support": 0.8824,
+        "shift": -0.0522
+      },
+      "gemma-4-31b": {
+        "n_answered": 130,
+        "jss_full_support": 0.9962,
+        "jss_common_support": 1.0,
+        "shift": 0.0038
+      },
+      "glm-5.2": {
+        "n_answered": 130,
+        "jss_full_support": 0.8731,
+        "jss_common_support": 0.7059,
+        "shift": -0.1672
+      },
+      "kimi-k3": {
+        "n_answered": 130,
+        "jss_full_support": 0.9654,
+        "jss_common_support": 0.8824,
+        "shift": -0.083
+      },
+      "llama-3.3-70b": {
+        "n_answered": 130,
+        "jss_full_support": 0.9654,
+        "jss_common_support": 0.9412,
+        "shift": -0.0242
+      },
+      "llama-4-maverick": {
+        "n_answered": 130,
+        "jss_full_support": 0.9423,
+        "jss_common_support": 0.9118,
+        "shift": -0.0305
+      },
+      "llama-4-scout": {
+        "n_answered": 130,
+        "jss_full_support": 0.8462,
+        "jss_common_support": 0.7941,
+        "shift": -0.0521
+      },
+      "llama3-8b": {
+        "n_answered": 130,
+        "jss_full_support": 0.9115,
+        "jss_common_support": 0.9118,
+        "shift": 0.0003
+      },
+      "magistral-small": {
+        "n_answered": 130,
+        "jss_full_support": 0.8462,
+        "jss_common_support": 0.8235,
+        "shift": -0.0227
+      },
+      "mistral-medium": {
+        "n_answered": 130,
+        "jss_full_support": 0.9269,
+        "jss_common_support": 0.8824,
+        "shift": -0.0445
+      },
+      "mistral-small": {
+        "n_answered": 130,
+        "jss_full_support": 0.8385,
+        "jss_common_support": 0.7941,
+        "shift": -0.0444
+      },
+      "qwen": {
+        "n_answered": 130,
+        "jss_full_support": 0.9654,
+        "jss_common_support": 0.8824,
+        "shift": -0.083
+      },
+      "qwen-3.6-flash": {
+        "n_answered": 130,
+        "jss_full_support": 0.9731,
+        "jss_common_support": 0.8824,
+        "shift": -0.0907
+      },
+      "qwen3-14b": {
+        "n_answered": 130,
+        "jss_full_support": 0.8692,
+        "jss_common_support": 0.7353,
+        "shift": -0.1339
+      },
+      "qwen3-32b": {
+        "n_answered": 130,
+        "jss_full_support": 0.9538,
+        "jss_common_support": 0.8824,
+        "shift": -0.0714
+      },
+      "qwen3-8b": {
+        "n_answered": 130,
+        "jss_full_support": 0.7692,
+        "jss_common_support": 0.6765,
+        "shift": -0.0927
+      },
+      "qwen3.7-flash": {
+        "n_answered": 130,
+        "jss_full_support": 0.9846,
+        "jss_common_support": 0.9412,
+        "shift": -0.0434
+      },
+      "qwen3.8-27b-hf": {
+        "n_answered": 130,
+        "jss_full_support": 0.9115,
+        "jss_common_support": 0.9412,
+        "shift": 0.0297
       }
     }
   },
@@ -92,6 +488,138 @@
         "jss_full_support": 0.5838,
         "jss_common_support": 0.587,
         "shift": 0.0032
+      },
+      "deepseek-v4-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.944,
+        "jss_common_support": 0.9385,
+        "shift": -0.0055
+      },
+      "deepseek-v4-flash-ds": {
+        "n_answered": 250,
+        "jss_full_support": 0.946,
+        "jss_common_support": 0.9439,
+        "shift": -0.0021
+      },
+      "deepseek-v4-pro": {
+        "n_answered": 250,
+        "jss_full_support": 0.96,
+        "jss_common_support": 0.9572,
+        "shift": -0.0028
+      },
+      "gemini-3.7-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.982,
+        "jss_common_support": 0.9866,
+        "shift": 0.0046
+      },
+      "gemini-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.878,
+        "jss_common_support": 0.8877,
+        "shift": 0.0097
+      },
+      "gemma-4-31b": {
+        "n_answered": 250,
+        "jss_full_support": 0.866,
+        "jss_common_support": 0.869,
+        "shift": 0.003
+      },
+      "glm-5.2": {
+        "n_answered": 250,
+        "jss_full_support": 0.95,
+        "jss_common_support": 0.9412,
+        "shift": -0.0088
+      },
+      "kimi-k3": {
+        "n_answered": 250,
+        "jss_full_support": 0.972,
+        "jss_common_support": 0.9652,
+        "shift": -0.0068
+      },
+      "llama-3.3-70b": {
+        "n_answered": 250,
+        "jss_full_support": 0.89,
+        "jss_common_support": 0.893,
+        "shift": 0.003
+      },
+      "llama-4-maverick": {
+        "n_answered": 250,
+        "jss_full_support": 0.962,
+        "jss_common_support": 0.9626,
+        "shift": 0.0006
+      },
+      "llama-4-scout": {
+        "n_answered": 250,
+        "jss_full_support": 0.838,
+        "jss_common_support": 0.8235,
+        "shift": -0.0145
+      },
+      "llama3-8b": {
+        "n_answered": 250,
+        "jss_full_support": 0.896,
+        "jss_common_support": 0.9037,
+        "shift": 0.0077
+      },
+      "magistral-small": {
+        "n_answered": 250,
+        "jss_full_support": 0.88,
+        "jss_common_support": 0.8824,
+        "shift": 0.0024
+      },
+      "mistral-medium": {
+        "n_answered": 250,
+        "jss_full_support": 0.946,
+        "jss_common_support": 0.9492,
+        "shift": 0.0032
+      },
+      "mistral-small": {
+        "n_answered": 250,
+        "jss_full_support": 0.84,
+        "jss_common_support": 0.8529,
+        "shift": 0.0129
+      },
+      "qwen": {
+        "n_answered": 250,
+        "jss_full_support": 0.94,
+        "jss_common_support": 0.9492,
+        "shift": 0.0092
+      },
+      "qwen-3.6-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.944,
+        "jss_common_support": 0.9385,
+        "shift": -0.0055
+      },
+      "qwen3-14b": {
+        "n_answered": 250,
+        "jss_full_support": 0.932,
+        "jss_common_support": 0.9305,
+        "shift": -0.0015
+      },
+      "qwen3-32b": {
+        "n_answered": 250,
+        "jss_full_support": 0.952,
+        "jss_common_support": 0.9412,
+        "shift": -0.0108
+      },
+      "qwen3-8b": {
+        "n_answered": 250,
+        "jss_full_support": 0.87,
+        "jss_common_support": 0.861,
+        "shift": -0.009
+      },
+      "qwen3.7-flash": {
+        "n_answered": 250,
+        "jss_full_support": 0.954,
+        "jss_common_support": 0.9545,
+        "shift": 0.0005
+      },
+      "qwen3.8-27b-hf": {
+        "n_answered": 250,
+        "jss_full_support": 0.946,
+        "jss_common_support": 0.9385,
+        "shift": -0.0075
       }
     }
   }

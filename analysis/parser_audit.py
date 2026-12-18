@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -208,10 +209,216 @@ def audit_raw_outputs() -> list[str]:
     return lines
 
 
+# ── Wave A raw outputs (data/results_v2/raw) ────────────────────────────────
+# The v2 runner parses with structural_variants.parse_variant_output(task, raw,
+# "plain"), not with src.models.normalize_decision (the v1 parser audited above).
+
+_WAVE_A_RAW = REPO / "data" / "results_v2" / "raw"
+_SLOTS = (("decision_a", "prompt_a_raw", "usage_a"), ("decision_b", "prompt_b_raw", "usage_b"),
+          ("decision_a_repeat", "prompt_a_repeat_raw", "usage_a_repeat"),
+          ("decision_b_repeat", "prompt_b_repeat_raw", "usage_b_repeat"))
+
+
+def classify_output(task: str, raw, decision, usage=None, error=None) -> str:
+    """Assign one Wave A output to exactly one named class.
+
+    Classes: LABEL, ERROR, EMPTY_CAP (empty at the token cap), EMPTY_OTHER,
+    TRUNCATED (cap hit, no label), BOTH_LABELS (names two labels), NO_LABEL
+    (completed prose with no label token), and UNEXPLAINED. UNEXPLAINED is any
+    output the parser rejected although it names exactly one label, or that the
+    parser accepted with a label the text does not contain. Zero is required.
+    """
+    import re
+    from src.structural_variants import LABEL_SETS, UNCLEAR, parse_variant_output
+    usage = usage or {}
+    if error or (isinstance(raw, str) and raw.startswith("ERROR:")):
+        return "ERROR"
+    text = (raw or "").strip()
+    cap = usage.get("finish_reason") in ("length", "max_tokens", "MAX_TOKENS")
+    if parse_variant_output(task, raw, "plain") != decision:
+        return "UNEXPLAINED"          # stored decision is not what the parser yields
+    if not text:
+        return "EMPTY_CAP" if cap else "EMPTY_OTHER"
+    labels = LABEL_SETS[task]
+    cleaned = re.sub(r"[*_`]", "", text)
+    single = all(len(l) == 1 for l in labels)
+    flags = 0 if single else re.IGNORECASE
+    named = {l for l in labels
+             if re.search(rf"(?<![A-Za-z0-9]){re.escape(l)}(?![A-Za-z0-9])", cleaned, flags)}
+    if decision != UNCLEAR:
+        bare = cleaned.rstrip(".,!;:").strip().upper() in {l.upper() for l in labels}
+        return "LABEL" if (bare or decision in named) else "UNEXPLAINED"
+    if len(named) >= 2:
+        return "BOTH_LABELS"
+    if len(named) == 0:
+        return "TRUNCATED" if cap else "NO_LABEL"
+    return "UNEXPLAINED"
+
+
+def audit_wave_a(raw_dir: Path = _WAVE_A_RAW) -> dict:
+    """Classify every output in every Wave A raw file. Returns counts and files seen."""
+    from collections import Counter
+    counts, files, examples = Counter(), 0, []
+    for path in sorted(Path(raw_dir).glob("*.jsonl")):
+        task = path.stem.rsplit("_", 1)[1]
+        files += 1
+        for line in open(path, encoding="utf-8"):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            for dec, raw, use in _SLOTS:
+                if dec not in r or r.get(dec) is None:
+                    continue
+                cls = classify_output(task, r.get(raw), r[dec], r.get(use), r.get("error"))
+                counts[cls] += 1
+                if cls == "UNEXPLAINED" and len(examples) < 10:
+                    examples.append((path.name, r.get("pair_id"), dec, str(r.get(raw))[:80]))
+    return {"files": files, "counts": dict(counts), "unexplained_examples": examples}
+
+
+# ── Wave B dry-run rows (admission rule c, pre-registration section 2) ─────
+# Parser failure = UNEXPLAINED. Malformed = BOTH_LABELS + NO_LABEL + TRUNCATED +
+# EMPTY_CAP + EMPTY_OTHER. Rule c admits a judge whose temperature-0 thinking-off
+# (or no-switch) DRY cell, 480 calls over all four tasks (for the reasoning judge,
+# its temperature-0 effort-medium DRY cell), has zero parser failures and at most
+# 5% malformed outputs. Rule d reads every thinking-off (or no-switch) cell of the
+# DRY design (temperature 0 and 0.7). The DRYTS cells decide nothing here: the
+# thinking study's admission is waveb.ts_dry_rule on its thinking-on DRYTS cells;
+# rule-c and rule-d values of DRYTS cells are reported only (round 4, G6).
+MALFORMED = ("BOTH_LABELS", "NO_LABEL", "TRUNCATED", "EMPTY_CAP", "EMPTY_OTHER")
+RULE_C_MAX_MALFORMED = 0.05
+# Rule c is read on a complete DRY cell (round 5, m7): every one of its 480 calls
+# (src/waveb.plan("DRY")) has a successful record.
+DRY_CALLS = 480
+
+
+def classify_wave_b_row(rec: dict) -> str:
+    """One Wave B call-log row (src/waveb.build_record) mapped to classify_output."""
+    if rec.get("error"):
+        return "ERROR"
+    if rec.get("truncation_scored_unclear"):
+        return "TRUNCATED"  # scored UNCLEAR by rule, whatever the cut text holds
+    return classify_output(rec["task"], rec.get("raw_text"), rec.get("parsed_label"),
+                           {"finish_reason": rec.get("finish_reason")}, None)
+
+
+def _wave_b_trace(r: dict) -> bool:
+    """A non-blank reasoning trace (same rule as src/waveb.trace_fields): the logged
+    trace_produced, else non-blank thinking text or text inside a <think> block;
+    "<think></think>" is no trace."""
+    if r.get("trace_produced") is not None:
+        return bool(r["trace_produced"])
+    text = r.get("thinking_text")
+    if text is not None and text.strip():
+        return True
+    if text is None and (r.get("thinking_chars") or 0) > 0:
+        return True
+    m = re.search(r"<think[^>]*>(.*?)(?:</think>|$)", r.get("raw_text") or "", flags=re.DOTALL)
+    return bool(m and m.group(1).strip())
+
+
+def audit_wave_b(dry_dir: Path) -> dict:
+    """Class counts per (judge, design, condition) over every *.jsonl in a Wave B
+    dry-run directory, and the rule-c decision for each thinking-off cell."""
+    counts: dict = {}
+    leaks: Counter = Counter()
+    ok_keys: dict = {}
+    digests: dict = {}
+    for path in sorted(Path(dry_dir).glob("*.jsonl")):
+        for line in open(path, encoding="utf-8"):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            if "call_key" not in r:
+                continue  # sampler-check rows
+            key = f"{r['judge']}|{r['design']}|{r['condition']}"
+            c = counts.setdefault(key, Counter())
+            c[classify_wave_b_row(r)] += 1
+            if not r.get("error"):
+                ok_keys.setdefault(key, set()).add(r["call_key"])
+            if r.get("digest"):
+                digests.setdefault(key, set()).add(r["digest"])
+            if ("__thinkoff__" in key or "__thinkna__" in key) and not r.get("error") and _wave_b_trace(r):
+                leaks[key] += 1   # admission rule d: a thinking-off call returned thinking text
+    out = {}
+    for key, c in sorted(counts.items()):
+        returned = sum(v for k, v in c.items() if k != "ERROR")
+        malformed = sum(c.get(k, 0) for k in MALFORMED)
+        row = {"counts": dict(c), "returned": returned, "parser_failures": c.get("UNEXPLAINED", 0),
+               "malformed": malformed, "malformed_rate": (malformed / returned) if returned else None,
+               "returned_keys": len(ok_keys.get(key, ())), "digests": sorted(digests.get(key, ()))}
+        off = "__thinkoff__" in key or "__thinkna__" in key
+        effort = any(f"__think{e}__" in key for e in ("low", "medium", "high"))
+        if off or effort:
+            # rule c governs every judge's admission on its own runnable cell: thinking
+            # off (or no switch), or the reasoning judge's pre-registered effort
+            # (code review round 3); a truncated reasoning reply counts as malformed
+            row["rule_c_pass"] = bool(returned and row["parser_failures"] == 0
+                                      and row["malformed_rate"] <= RULE_C_MAX_MALFORMED
+                                      and (not key.split("|")[1] == "DRY" or row["returned_keys"] == DRY_CALLS))
+        if off:
+            row["thinking_leaks"] = leaks.get(key, 0)
+            row["rule_d_no_leak"] = row["thinking_leaks"] == 0
+        out[key] = row
+    return out
+
+
+def wave_b_admission(dry_dir: Path) -> dict:
+    """One admission decision per judge from the DRY logs (round 4, G6): rule c on the
+    temperature-0 thinking-off (no-switch, or effort-medium) DRY cell, complete (480
+    returned call keys, round 5 m7), rule d on every thinking-off DRY cell, the sampler
+    check summary, and one digest over all the judge's DRY rows (round 5 m15: the digest
+    pinned at the tag; more than one is not admitted). This and waveb.ts_dry_rule are
+    the only statistics computed from DRY outputs before a tag (round 5, H2). Rules a (no CPU offload) and
+    b (provenance) are not visible in the logs and are recorded at the tag."""
+    cells = audit_wave_b(dry_dir)
+    judges = sorted({k.split("|")[0] for k in cells})
+    out = {}
+    for j in judges:
+        c_key = next((f"{j}|DRY|T0__think{x}__syswa" for x in ("off", "na", "medium")
+                      if f"{j}|DRY|T0__think{x}__syswa" in cells), None)
+        d_keys = sorted(k for k in cells if k.startswith(f"{j}|DRY|")
+                        and ("__thinkoff__" in k or "__thinkna__" in k))
+        sc = None
+        p = Path(dry_dir) / f"{j}__SAMPLERCHECK.jsonl"
+        if p.exists():
+            for line in open(p, encoding="utf-8"):
+                if line.strip():
+                    r = json.loads(line)
+                    if r.get("check") == "sampler_summary":
+                        sc = bool(r.get("passed"))
+        rule_c = bool(c_key and cells[c_key].get("rule_c_pass"))
+        rule_d = all(cells[k]["rule_d_no_leak"] for k in d_keys)
+        dig = sorted({d for k, v in cells.items() if k.startswith(f"{j}|") for d in v["digests"]})
+        out[j] = {"rule_c_cell": c_key, "rule_c": rule_c,
+                  "rule_c_malformed_rate": cells[c_key]["malformed_rate"] if c_key else None,
+                  "rule_c_returned_keys": cells[c_key]["returned_keys"] if c_key else 0,
+                  "rule_d_cells": d_keys, "rule_d": rule_d, "sampler_check": sc,
+                  "dry_digests": dig, "single_digest": len(dig) == 1, "digest_to_pin": dig[0] if len(dig) == 1 else None,
+                  "passes_c_d_and_sampler_check": bool(rule_c and rule_d and sc and len(dig) == 1),
+                  "report_only_cells": sorted(k for k in cells if k.startswith(f"{j}|") and k not in d_keys
+                                              and k != c_key),
+                  "note": "rules a and b are checked outside the logs; the thinking study is admitted by "
+                          "waveb.ts_dry_rule"}
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", default="outputs/parser_audit_report.md")
+    parser.add_argument("--wave-a", action="store_true",
+                        help="classify every Wave A raw output; exit 1 if any is UNEXPLAINED.")
+    parser.add_argument("--wave-b", default=None, metavar="DIR",
+                        help="classify every Wave B dry-run row in DIR and print the rule-c decision.")
     args = parser.parse_args()
+    if args.wave_b:
+        print(json.dumps({"cells": audit_wave_b(Path(args.wave_b)),
+                          "admission": wave_b_admission(Path(args.wave_b))}, indent=1))
+        raise SystemExit(0)
+    if args.wave_a:
+        res = audit_wave_a()
+        print(json.dumps(res, indent=1))
+        raise SystemExit(1 if res["counts"].get("UNEXPLAINED") or res["files"] != 100 else 0)
 
     lines = [
         "# Parser + prompt sanity audit (v1 pipeline)",

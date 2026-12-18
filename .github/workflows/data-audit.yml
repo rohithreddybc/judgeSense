@@ -91,3 +91,25 @@ jobs:
               )
           print("counts.json matches the data on disk")
           EOF
+
+  regeneration-diff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install numpy scipy scikit-learn pytest
+      - name: Regenerate every table, number and figure datum and diff
+        # D8: every number in the paper comes from this one command. It
+        # regenerates paper/generated/ from the frozen raw files into a
+        # temporary directory and fails, printing the diff, if the committed
+        # directory differs. It never touches paper/main.tex.
+        run: python scripts/regenerate_results.py --all --check
+      - name: Position-balance test
+        # The relevance data carry the relevant passage at A on every
+        # original-order row; Wave B must keep gold at A in half of the rows of
+        # every endpoint subset.
+        run: python -m pytest "tests/test_waveb.py::test_gold_at_A_is_half_in_every_endpoint_subset" -q

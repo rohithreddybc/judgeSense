@@ -1225,6 +1225,33 @@ def build(raw: Path, snap: Path, jobs: int, verbose: bool, log=print,
             sys.modules[__name__], M, D, f1, D["metrics_summary"])
         files.update(f1_tables)
         files.update(f1_csvs)
+        import noopus_tables
+        files.update(noopus_tables.build_outputs(
+            sys.modules[__name__], M, D, DX, f1, raw, jobs)[0])
+        import gap_analyses
+        gap = gap_analyses.compute(M, D, raw, f1["dl"], log=log)
+        gap_tables, gap_csvs, gap_macs = gap_analyses.build_outputs(
+            sys.modules[__name__], M, gap)
+        files.update(gap_tables)
+        files.update(gap_csvs)
+        import nobar_analysis
+        nobar = nobar_analysis.compute(M, D, f1, log=log)
+        nobar_tables, nobar_csvs, nobar_macs = nobar_analysis.build_outputs(
+            sys.modules[__name__], M, nobar)
+        files.update(nobar_tables)
+        files.update(nobar_csvs)
+        import small_cluster
+        sc = small_cluster.compute(M, D, f1, raw, log=log)
+        sc_tables, sc_csvs, sc_macs = small_cluster.build_outputs(
+            sys.modules[__name__], M, sc)
+        files.update(sc_tables)
+        files.update(sc_csvs)
+        import wave_a_facts
+        wf = wave_a_facts.compute(M, D, raw, f1["dl"], log=log)
+        wf_tables, wf_csvs, wf_macs = wave_a_facts.build_outputs(
+            sys.modules[__name__], M, wf)
+        files.update(wf_tables)
+        files.update(wf_csvs)
         # the setup appendix is a script of its own, redirected to the temp dir
         with patched(M.SA, OUT=td / "setup_appendix.tex",
                      MULT=td / "full" / "multiplicity.json"):
@@ -1238,6 +1265,10 @@ def build(raw: Path, snap: Path, jobs: int, verbose: bool, log=print,
             data_counts = None
         macros = build_macros(M, D, DX, data_counts)
         freeze1.apply_macros(macros, f1_macs)
+        freeze1.apply_macros(macros, gap_macs)
+        freeze1.apply_macros(macros, nobar_macs)
+        freeze1.apply_macros(macros, sc_macs)
+        freeze1.apply_macros(macros, wf_macs)
         files["numbers.tex"] = macros.render()
 
     lines = []

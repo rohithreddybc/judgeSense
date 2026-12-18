@@ -1,0 +1,309 @@
+{
+ "H2": {
+  "factuality": {
+   "4": {
+    "mde_beyond_bound": 0.07327337997324872,
+    "se": 0.02194256099531413
+   },
+   "5": {
+    "mde_beyond_bound": 0.06701503498887895,
+    "se": 0.020068427215769808
+   },
+   "6": {
+    "mde_beyond_bound": 0.06140409267440734,
+    "se": 0.018388165652546827
+   },
+   "7": {
+    "mde_beyond_bound": 0.05694221614418091,
+    "se": 0.017052005126666922
+   }
+  },
+  "preference": {
+   "4": {
+    "mde_beyond_bound": 0.06984701508786449,
+    "se": 0.020916496406548135
+   },
+   "5": {
+    "mde_beyond_bound": 0.06261298927148941,
+    "se": 0.018750183718701074
+   },
+   "6": {
+    "mde_beyond_bound": 0.05767227935015358,
+    "se": 0.017270630996434885
+   },
+   "7": {
+    "mde_beyond_bound": 0.05320296802411922,
+    "se": 0.015932244034971378
+   }
+  },
+  "relevance": {
+   "4": {
+    "mde_beyond_bound": 0.0675390354991773,
+    "se": 0.02022534522832764
+   },
+   "5": {
+    "mde_beyond_bound": 0.06137778895219065,
+    "se": 0.0183802886987424
+   },
+   "6": {
+    "mde_beyond_bound": 0.05595365429776909,
+    "se": 0.01675596884963902
+   },
+   "7": {
+    "mde_beyond_bound": 0.051892217436092916,
+    "se": 0.015539724613349074
+   }
+  }
+ },
+ "H4": {
+  "by_k": {
+   "4": {
+    "power_at_D_0": {
+     "alpha_0.05": 0.9465338871831956,
+     "holm_strictest": 0.7190934776592159
+    },
+    "se_pooled_D": 0.005592855827607338
+   },
+   "5": {
+    "power_at_D_0": {
+     "alpha_0.05": 0.9813886530737661,
+     "holm_strictest": 0.866482342398244
+    },
+    "se_pooled_D": 0.005002402327554341
+   },
+   "6": {
+    "power_at_D_0": {
+     "alpha_0.05": 0.9937586087356067,
+     "holm_strictest": 0.9401600063436395
+    },
+    "se_pooled_D": 0.004566547660863099
+   },
+   "7": {
+    "power_at_D_0": {
+     "alpha_0.05": 0.9979695188029476,
+     "holm_strictest": 0.9744435017504207
+    },
+    "se_pooled_D": 0.004227801610996386
+   }
+  },
+  "note": "Wave A ceilings come from hosted APIs (original order only); the temperature-0.7 local ceilings may be noisier or less noisy. Not re-estimated from DRY outputs: no hypothesis statistic is computed from DRY data before a tag (round 5, H2)."
+ },
+ "by_task": {
+  "coherence": {
+   "mde_beyond_bound_H1": {
+    "4": 0.059378024302782426,
+    "5": 0.05356237122041735,
+    "6": 0.049531436466459015,
+    "7": 0.04602481859155075
+   },
+   "n_waveA_cells": 19,
+   "sd_between_judges": 0.09017988394584475,
+   "se_pooled_judges_fixed": {
+    "4": 0.017781436048408362,
+    "5": 0.01603987147838346,
+    "6": 0.014832761450988052,
+    "7": 0.013782664176431796
+   },
+   "se_repeat_ceiling_median": 0.009805474743742751
+  },
+  "factuality": {
+   "mde_beyond_bound_H1": {
+    "4": 0.041820736584718556,
+    "5": 0.03831721243540867,
+    "6": 0.03480840141508082,
+    "7": 0.03277351326709926
+   },
+   "n_waveA_cells": 24,
+   "sd_between_judges": 0.036183618213953404,
+   "se_pooled_judges_fixed": {
+    "4": 0.01252370320182005,
+    "5": 0.011474532379171294,
+    "6": 0.010423778341856742,
+    "7": 0.009814407553692901
+   },
+   "se_repeat_ceiling_median": 0.008531014679066477
+  },
+  "preference": {
+   "mde_beyond_bound_H1": {
+    "4": 0.033626258750391734,
+    "5": 0.03133110230933364,
+    "6": 0.029185831599021456,
+    "7": 0.02722102953331573
+   },
+   "n_waveA_cells": 20,
+   "sd_between_judges": 0.036833456519215144,
+   "se_pooled_judges_fixed": {
+    "4": 0.01006977205015062,
+    "5": 0.009382460911779609,
+    "6": 0.008740034788818286,
+    "7": 0.008151652088495097
+   },
+   "se_repeat_ceiling_median": 0.008902678674172623
+  },
+  "relevance": {
+   "mde_beyond_bound_H1": {
+    "4": 0.02996819956321025,
+    "5": 0.028536333647332084,
+    "6": 0.025449351487227094,
+    "7": 0.023928823323132353
+   },
+   "n_waveA_cells": 23,
+   "sd_between_judges": 0.035993299069730096,
+   "se_pooled_judges_fixed": {
+    "4": 0.008974323923306961,
+    "5": 0.008545535116133898,
+    "6": 0.007621102609208735,
+    "7": 0.007165762866481938
+   },
+   "se_repeat_ceiling_median": 0.013468744636256727
+  }
+ },
+ "holm_m": 8,
+ "method": "judges fixed, source-record clusters, shared draws",
+ "relevance_all_250_items": {
+  "mde_beyond_bound_H1": {
+   "4": 0.021620797561959195,
+   "5": 0.02060987300265025,
+   "6": 0.01902688842702524,
+   "7": 0.01782726172343031
+  },
+  "n_clusters": 50,
+  "n_items": 250,
+  "n_waveA_cells": 24,
+  "note": "NeurIPS coverage U4: H1 relevance MDE if the T0 arm used all 250 relevance items; not run",
+  "se_pooled_judges_fixed": {
+   "4": 0.006474597861376566,
+   "5": 0.006171864811360365,
+   "6": 0.005697821773930203,
+   "7": 0.005338579684581389
+  }
+ },
+ "thinking_study": {
+  "contrast_half_width_main_effect": "equal to the cell half-width if the four cells are independent ((4 s^2) / 4); smaller with the positive within-item correlation",
+  "contrast_half_width_simple_effect": "cell half-width x sqrt(2)",
+  "mde_beyond_bound_main_effect": {
+   "qwen3-14b": 0.06859613582955412,
+   "qwen3-8b": 0.09136757624442977
+  },
+  "median_half_width_cell_gap": 0.0452812924773017,
+  "per_wave_a_cell": {
+   "claude-haiku": {
+    "half_width_cell_gap": 0.0452812924773017,
+    "n_items": 250
+   },
+   "claude-opus-4-7": {
+    "half_width_cell_gap": 0.06388094727796832,
+    "n_items": 250
+   },
+   "claude-sonnet": {
+    "half_width_cell_gap": 0.12577748540547187,
+    "n_items": 250
+   },
+   "deepseek-v4-flash": {
+    "half_width_cell_gap": 0.0489387949074654,
+    "n_items": 250
+   },
+   "deepseek-v4-flash-ds": {
+    "half_width_cell_gap": 0.04232891867169452,
+    "n_items": 250
+   },
+   "deepseek-v4-pro": {
+    "half_width_cell_gap": 0.03808264334578112,
+    "n_items": 250
+   },
+   "gemini-3.7-flash": {
+    "half_width_cell_gap": 0.02112586304000892,
+    "n_items": 250
+   },
+   "gemini-flash": {
+    "half_width_cell_gap": 0.04949970101989434,
+    "n_items": 250
+   },
+   "gemma-4-31b": {
+    "half_width_cell_gap": 0.05769771819287634,
+    "n_items": 250
+   },
+   "glm-5.2": {
+    "half_width_cell_gap": 0.03936813472711699,
+    "n_items": 250
+   },
+   "kimi-k3": {
+    "half_width_cell_gap": 0.028471462543604997,
+    "n_items": 250
+   },
+   "llama-3.3-70b": {
+    "half_width_cell_gap": 0.05491039034073701,
+    "n_items": 250
+   },
+   "llama-4-maverick": {
+    "half_width_cell_gap": 0.028672062855660162,
+    "n_items": 250
+   },
+   "llama-4-scout": {
+    "half_width_cell_gap": 0.06895817416480965,
+    "n_items": 250
+   },
+   "llama3-8b": {
+    "half_width_cell_gap": 0.05060165700392992,
+    "n_items": 250
+   },
+   "magistral-small": {
+    "half_width_cell_gap": 0.06794274612595419,
+    "n_items": 250
+   },
+   "mistral-medium": {
+    "half_width_cell_gap": 0.045082325165178884,
+    "n_items": 250
+   },
+   "mistral-small": {
+    "half_width_cell_gap": 0.07021699296819603,
+    "n_items": 250
+   },
+   "qwen": {
+    "half_width_cell_gap": 0.0422789001949852,
+    "n_items": 250
+   },
+   "qwen-3.6-flash": {
+    "half_width_cell_gap": 0.04700193673912731,
+    "n_items": 250
+   },
+   "qwen3-14b": {
+    "half_width_cell_gap": 0.04026213604809056,
+    "n_items": 250
+   },
+   "qwen3-32b": {
+    "half_width_cell_gap": 0.03749090513735286,
+    "n_items": 250
+   },
+   "qwen3-8b": {
+    "half_width_cell_gap": 0.05362771154162593,
+    "n_items": 250
+   },
+   "qwen3.7-flash": {
+    "half_width_cell_gap": 0.03692929540268247,
+    "n_items": 250
+   },
+   "qwen3.8-27b-hf": {
+    "half_width_cell_gap": 0.031778660948518174,
+    "n_items": 250
+   }
+  },
+  "power_primary_parser": {
+   "qwen3-14b": {
+    "full_gap_125_items": 0.3327447387393585,
+    "full_gap_250_items": 0.6639081706887286,
+    "half_gap_250_items": 0.06374361554822439,
+    "mde_beyond_bound_125_items": 0.09700958561654242,
+    "outside_gap_primary_parser": 0.08
+   },
+   "qwen3-8b": {
+    "full_gap_125_items": 0.4933273076373726,
+    "full_gap_250_items": 0.8439746261969985,
+    "half_gap_250_items": 0.13374285931779722,
+    "mde_beyond_bound_125_items": 0.1292132654860304,
+    "outside_gap_primary_parser": 0.116
+   }
+  }
+ },
+ "z_total": 3.339326707985288
+}

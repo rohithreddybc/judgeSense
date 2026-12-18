@@ -909,11 +909,18 @@ def main(argv=None) -> int:
                          "read data/results_v2/_snapshot (default: that folder)")
     ap.add_argument("--verbose", action="store_true",
                     help="--all/--check: show the console output of each script")
+    ap.add_argument("--exhibits", action="store_true",
+                    help="with --all: after regeneration, rebuild every figure and "
+                         "table with paper/figures/src/build_all.py (needs matplotlib, scipy)")
     args = ap.parse_args(argv)
     if args.all or args.check:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import regen_all
-        return regen_all.run(args)
+        rc = regen_all.run(args)
+        if args.exhibits and args.all and not rc:
+            import subprocess
+            rc = subprocess.call([sys.executable, str(_REPO / "paper" / "figures" / "src" / "build_all.py"), "--check"])
+        return rc
     raw = Path(args.raw)
     files = sorted(raw.glob("*_*.jsonl"))
     if not files:
