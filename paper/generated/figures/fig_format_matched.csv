@@ -1,0 +1,5 @@
+task,subset,n_items,n_judges,mean,unparseable_rate,diff_mean,diff_p
+relevance,matched,100,24,-0.044046,0.017742,0.003552,0.514834
+relevance,unmatched,150,24,-0.040494,0.020749,0.003552,0.514834
+preference,matched,52,20,-0.047596,0.011779,0.004647,0.740481
+preference,unmatched,78,20,-0.042949,0.014103,0.004647,0.740481

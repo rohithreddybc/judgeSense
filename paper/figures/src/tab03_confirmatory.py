@@ -28,6 +28,16 @@ def main():
         verdict = "\\textbf{" + tier + "}" + ("$^{\\ddagger}$" if c == "relevance_bal" else "")
         lines.append(f"{TASK_LABEL[c]} ({int(w['n_judges'])}) & {tex_num(w['mean'])} & [{tex_num(w['mean'] - h).replace('-', '$-$')}, {tex_num(w['mean'] + h).replace('-', '$-$')}] & "
                      f"{tex_p(prim['holm_adj_sesoi'])} & {tex_p(cr2[c]['holm_adj_sesoi_cr2'])} & {tex_p(w['holm_adj_sesoi_wild'])} & {tex_p(drop['holm_adj_sesoi'])} & {k}/{len(rs)} & {verdict} \\\\")
+    # Sensitivity row (referee round 2): preference position-balanced as relevance is, from r2_analyses.py.
+    # Its p values are Holm-adjusted in the four-task family with balanced preference in place of
+    # original-order preference; the tier follows the same rule.
+    pb = read_csv(GEN / "fig_pref_balanced.csv")[0]
+    hb = stats.t.ppf(0.95, pb["n_vendors"] - 1) * pb["se_cr1"]
+    tb = "robust" if pb["tier"] == "robust" else ("\\shortstack[l]{vendor-\\\\sensitive}" if pb["tier"] == "vendor-sensitive" else "fragile")
+    tb = "\\textbf{" + tb + "}"
+    lines += ["\\midrule",
+              f"\\shortstack[l]{{preference,\\\\balanced$^{{\\S}}$ ({int(pb['n_judges'])})}} & {tex_num(pb['mean'])} & [{tex_num(pb['mean'] - hb).replace('-', '$-$')}, {tex_num(pb['mean'] + hb).replace('-', '$-$')}] & "
+              f"{tex_p(pb['holm_adj_sesoi_cr1'])} & {tex_p(pb['holm_adj_sesoi_cr2'])} & {tex_p(pb['holm_adj_sesoi_wild'])} & {tex_p(pb['holm_adj_sesoi_drop'])} & {int(pb['loo_reject'])}/{int(pb['loo_fits'])} & {tb} \\\\"]
     lines += ["\\bottomrule", "\\end{tabular}", "",
               "% Caption note: p values are Holm-adjusted, one-sided tests that mean $\\Delta$JSS is no smaller than $-0.02$ (four-task family, position-balanced relevance).",
               "% Tiers as in the docstring; $\\ddagger$: conditional on equal repeat ceilings at the two candidate positions, unmeasured in Wave A."]

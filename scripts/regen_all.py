@@ -1252,6 +1252,12 @@ def build(raw: Path, snap: Path, jobs: int, verbose: bool, log=print,
             sys.modules[__name__], M, wf)
         files.update(wf_tables)
         files.update(wf_csvs)
+        import r2_analyses
+        r2 = r2_analyses.compute(M, D, f1, sc, raw, jobs=jobs, log=log)
+        r2_tables, r2_csvs, r2_macs = r2_analyses.build_outputs(
+            sys.modules[__name__], M, r2)
+        files.update(r2_tables)
+        files.update(r2_csvs)
         # the setup appendix is a script of its own, redirected to the temp dir
         with patched(M.SA, OUT=td / "setup_appendix.tex",
                      MULT=td / "full" / "multiplicity.json"):
@@ -1269,6 +1275,7 @@ def build(raw: Path, snap: Path, jobs: int, verbose: bool, log=print,
         freeze1.apply_macros(macros, nobar_macs)
         freeze1.apply_macros(macros, sc_macs)
         freeze1.apply_macros(macros, wf_macs)
+        freeze1.apply_macros(macros, r2_macs)
         files["numbers.tex"] = macros.render()
 
     lines = []
