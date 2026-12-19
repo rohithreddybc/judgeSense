@@ -18,7 +18,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.26,<3.0"]
+dependencies = ["numpy>=1.26,<3.0", "inspect-ai>=0.3.298; python_version >= '3.11'"]
 
 [project.optional-dependencies]
 full = [
@@ -47,9 +47,12 @@ Paper = "https://doi.org/10.5281/zenodo.19798166"
 [project.scripts]
 judgesense = "judgesense.evaluate:main"
 
+[project.entry-points.inspect_ai]
+judgesense_inspect = "judgesense_inspect"
+
 [tool.setuptools]
-package-dir = {"judgesense" = "src"}
-packages = ["judgesense"]
+package-dir = {"judgesense" = "src", "judgesense_inspect" = "judgesense_inspect"}
+packages = ["judgesense", "judgesense_inspect"]
 
 [tool.setuptools.package-data]
 judgesense = ["py.typed"]
