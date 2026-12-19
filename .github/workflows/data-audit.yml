@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install numpy scipy scikit-learn pytest
+        run: pip install numpy scipy scikit-learn pytest "inspect-ai>=0.3.298"
       - name: Run unit tests
         # The four ignored legacy test files require per-model raw API
         # outputs (data/results/raw_outputs/*.jsonl) that are not committed
