@@ -1,0 +1,692 @@
+{
+ "judge": "qwen3-8b",
+ "arm": "TS",
+ "dry": true,
+ "spec": {
+  "tier": "K",
+  "provider": "ollama",
+  "tag": "qwen3:8b",
+  "digest": "UNSET",
+  "vendor": "Alibaba",
+  "quant": "Q4_K_M (Ollama library)",
+  "think_switch": "flag",
+  "reasoning": false,
+  "cls": "Anchor",
+  "released": "2025-04-27",
+  "release_url": "https://huggingface.co/api/models/Qwen/Qwen3-8B",
+  "licence": "Apache-2.0",
+  "gated": false,
+  "placement": "one_gpu",
+  "wave_a_judge": "qwen3-8b",
+  "arms": [
+   "T0",
+   "T07",
+   "TS",
+   "X60"
+  ],
+  "ts_testable": true,
+  "admitted": false,
+  "status": "candidate (thinking study, decision D2): Tier K, because the thinking-study context (8,192) with the 5.2 GB weights is not expected to fit the laptop's 6 GB; it stays on Tier K (Tier L has no thinking-study step in the run order)"
+ },
+ "serving": "ollama 0.40.22",
+ "gpu": "GPU 0: Tesla T4 (UUID: GPU-6c91a106-2edd-abbb-373d-c994278edce2)\nGPU 1: Tesla T4 (UUID: GPU-78ac097e-4790-448f-07ab-0d4293b9625e)",
+ "python": "3.13.16",
+ "attested_commit": "1be4c2ad4f9403b89314dbf3967b5c2db0aff719",
+ "hashes_json_sha256": "218aaf39b2ddfed7ed6e469cb0e5fc1976c904611fcb76b2dfd9a64ffbec17e6",
+ "roster_sha256": "28242ec714ce3859e06d1884d06b1dad7a0afa01efe66d8569d85b108d67ba23",
+ "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+ "failure": null,
+ "cells": {
+  "T0__thinkoff__syswa": {
+   "design": "DRYTS",
+   "finished": 160,
+   "planned": 160,
+   "errors": 0,
+   "truncated": 0,
+   "primary_unclear": 0
+  },
+  "T0__thinkoff__sysnone": {
+   "design": "DRYTS",
+   "finished": 160,
+   "planned": 160,
+   "errors": 0,
+   "truncated": 0,
+   "primary_unclear": 23
+  },
+  "T0__thinkon__syswa": {
+   "design": "DRYTS",
+   "finished": 160,
+   "planned": 160,
+   "errors": 0,
+   "truncated": 0,
+   "primary_unclear": 0
+  },
+  "T0__thinkon__sysnone": {
+   "design": "DRYTS",
+   "finished": 160,
+   "planned": 160,
+   "errors": 0,
+   "truncated": 0,
+   "primary_unclear": 32
+  }
+ },
+ "session_start_utc": "2026-12-18T05:44:31.365214",
+ "session_end_utc": "2026-12-18T08:21:00.732985",
+ "withdrawn": {},
+ "session_id": "K-DRY-1797572671-22",
+ "parser_audit_wave_b": {
+  "qwen3-14b|DRYTS|T0__thinkoff__sysnone": {
+   "counts": {
+    "LABEL": 148,
+    "BOTH_LABELS": 12
+   },
+   "returned": 160,
+   "parser_failures": 0,
+   "malformed": 12,
+   "malformed_rate": 0.075,
+   "returned_keys": 160,
+   "digests": [
+    "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+   ],
+   "rule_c_pass": false,
+   "thinking_leaks": 0,
+   "rule_d_no_leak": true
+  },
+  "qwen3-14b|DRYTS|T0__thinkoff__syswa": {
+   "counts": {
+    "LABEL": 160
+   },
+   "returned": 160,
+   "parser_failures": 0,
+   "malformed": 0,
+   "malformed_rate": 0.0,
+   "returned_keys": 160,
+   "digests": [
+    "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+   ],
+   "rule_c_pass": true,
+   "thinking_leaks": 0,
+   "rule_d_no_leak": true
+  },
+  "qwen3-14b|DRYTS|T0__thinkon__sysnone": {
+   "counts": {
+    "LABEL": 126,
+    "BOTH_LABELS": 34
+   },
+   "returned": 160,
+   "parser_failures": 0,
+   "malformed": 34,
+   "malformed_rate": 0.2125,
+   "returned_keys": 160,
+   "digests": [
+    "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+   ]
+  },
+  "qwen3-14b|DRYTS|T0__thinkon__syswa": {
+   "counts": {
+    "LABEL": 160
+   },
+   "returned": 160,
+   "parser_failures": 0,
+   "malformed": 0,
+   "malformed_rate": 0.0,
+   "returned_keys": 160,
+   "digests": [
+    "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+   ]
+  },
+  "qwen3-8b|DRYTS|T0__thinkoff__sysnone": {
+   "counts": {
+    "LABEL": 137,
+    "BOTH_LABELS": 23
+   },
+   "returned": 160,
+   "parser_failures": 0,
+   "malformed": 23,
+   "malformed_rate": 0.14375,
+   "returned_keys": 160,
+   "digests": [
+    "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   ],
+   "rule_c_pass": false,
+   "thinking_leaks": 0,
+   "rule_d_no_leak": true
+  },
+  "qwen3-8b|DRYTS|T0__thinkoff__syswa": {
+   "counts": {
+    "LABEL": 160
+   },
+   "returned": 160,
+   "parser_failures": 0,
+   "malformed": 0,
+   "malformed_rate": 0.0,
+   "returned_keys": 160,
+   "digests": [
+    "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   ],
+   "rule_c_pass": true,
+   "thinking_leaks": 0,
+   "rule_d_no_leak": true
+  },
+  "qwen3-8b|DRYTS|T0__thinkon__sysnone": {
+   "counts": {
+    "LABEL": 128,
+    "BOTH_LABELS": 32
+   },
+   "returned": 160,
+   "parser_failures": 0,
+   "malformed": 32,
+   "malformed_rate": 0.2,
+   "returned_keys": 160,
+   "digests": [
+    "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   ]
+  },
+  "qwen3-8b|DRYTS|T0__thinkon__syswa": {
+   "counts": {
+    "LABEL": 160
+   },
+   "returned": 160,
+   "parser_failures": 0,
+   "malformed": 0,
+   "malformed_rate": 0.0,
+   "returned_keys": 160,
+   "digests": [
+    "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   ]
+  }
+ },
+ "admission_wave_b": {
+  "qwen3-14b": {
+   "rule_c_cell": null,
+   "rule_c": false,
+   "rule_c_malformed_rate": null,
+   "rule_c_returned_keys": 0,
+   "rule_d_cells": [],
+   "rule_d": true,
+   "sampler_check": true,
+   "dry_digests": [
+    "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+   ],
+   "single_digest": true,
+   "digest_to_pin": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+   "passes_c_d_and_sampler_check": false,
+   "report_only_cells": [
+    "qwen3-14b|DRYTS|T0__thinkoff__sysnone",
+    "qwen3-14b|DRYTS|T0__thinkoff__syswa",
+    "qwen3-14b|DRYTS|T0__thinkon__sysnone",
+    "qwen3-14b|DRYTS|T0__thinkon__syswa"
+   ],
+   "note": "rules a and b are checked outside the logs; the thinking study is admitted by waveb.ts_dry_rule"
+  },
+  "qwen3-8b": {
+   "rule_c_cell": null,
+   "rule_c": false,
+   "rule_c_malformed_rate": null,
+   "rule_c_returned_keys": 0,
+   "rule_d_cells": [],
+   "rule_d": true,
+   "sampler_check": true,
+   "dry_digests": [
+    "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+   ],
+   "single_digest": true,
+   "digest_to_pin": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+   "passes_c_d_and_sampler_check": false,
+   "report_only_cells": [
+    "qwen3-8b|DRYTS|T0__thinkoff__sysnone",
+    "qwen3-8b|DRYTS|T0__thinkoff__syswa",
+    "qwen3-8b|DRYTS|T0__thinkon__sysnone",
+    "qwen3-8b|DRYTS|T0__thinkon__syswa"
+   ],
+   "note": "rules a and b are checked outside the logs; the thinking study is admitted by waveb.ts_dry_rule"
+  }
+ },
+ "chat_template": "\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}\n{{- if and $.IsThinkSet (eq $i $lastUserIdx) }}\n   {{- if $.Think -}}\n      {{- \" \"}}/think\n   {{- else -}}\n      {{- \" \"}}/no_think\n   {{- end -}}\n{{- end }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>\n{{ range .ToolCalls }}{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n{{ end }}</tool_call>\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n{{ if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end -}}\n{{ end }}\n{{- end }}",
+ "thinking_study_dry_rule": {
+  "qwen3-8b": {
+   "thinking_on_calls": 320,
+   "returned": 320,
+   "cap_hits": 0,
+   "cap_hit_rate": 0.0,
+   "trace_calls": 320,
+   "trace_share": 1.0,
+   "ts_testable": true,
+   "rule": "ts_testable false if the cap-hit rate is at least 0.1 or the thinking-on trace share is below 0.5"
+  },
+  "qwen3-14b": {
+   "thinking_on_calls": 320,
+   "returned": 320,
+   "cap_hits": 0,
+   "cap_hit_rate": 0.0,
+   "trace_calls": 320,
+   "trace_share": 1.0,
+   "ts_testable": true,
+   "rule": "ts_testable false if the cap-hit rate is at least 0.1 or the thinking-on trace share is below 0.5"
+  },
+  "gemma4-e4b": {
+   "thinking_on_calls": 0,
+   "returned": 0,
+   "cap_hits": 0,
+   "cap_hit_rate": null,
+   "trace_calls": 0,
+   "trace_share": null,
+   "ts_testable": false,
+   "rule": "ts_testable false if the cap-hit rate is at least 0.1 or the thinking-on trace share is below 0.5"
+  }
+ },
+ "prompt_token_check": {
+  "qwen3-14b": {
+   "repeat_pairs": 320,
+   "input_tokens_differ": 0
+  },
+  "qwen3-8b": {
+   "repeat_pairs": 320,
+   "input_tokens_differ": 0
+  }
+ },
+ "projection_all_candidates": {
+  "tier": "K",
+  "logged_utc": "2026-12-18T08:21:01.573012+00:00",
+  "note": "DRY session: every Tier K candidate, measured DRY latencies",
+  "stop_instant": "2026-12-29T23:59:00-05:00",
+  "steps": {
+   "K1": {
+    "index": 0,
+    "judges": {
+     "llama3.1-8b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     },
+     "qwen3-14b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     }
+    },
+    "cells": [
+     {
+      "judge": "llama3.1-8b",
+      "condition": "T0__thinkna__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     }
+    ],
+    "hours_serial": 2.467,
+    "hours_wall_two_servers": 1.233,
+    "cumulative_wall_hours": 1.233
+   },
+   "K2": {
+    "index": 1,
+    "judges": {
+     "llama3.1-8b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     },
+     "qwen3-14b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     }
+    },
+    "cells": [
+     {
+      "judge": "llama3.1-8b",
+      "condition": "T0.7__thinkna__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0.7__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0.7__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     }
+    ],
+    "hours_serial": 2.467,
+    "hours_wall_two_servers": 1.233,
+    "cumulative_wall_hours": 2.466
+   },
+   "K3a": {
+    "index": 2,
+    "judges": {
+     "qwen3-14b": {
+      "hours": 11.696,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 11.545,
+      "placement": "one_gpu"
+     }
+    },
+    "cells": [
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.372,
+      "basis": "measured (160 calls)",
+      "hours": 0.381
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 0.733,
+      "basis": "measured (160 calls)",
+      "hours": 0.204
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkon__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (160 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkon__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (160 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.097,
+      "basis": "measured (160 calls)",
+      "hours": 0.305
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 0.466,
+      "basis": "measured (160 calls)",
+      "hours": 0.129
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkon__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (160 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkon__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (160 measured calls)",
+      "hours": 5.556
+     }
+    ],
+    "hours_serial": 23.241,
+    "hours_wall_two_servers": 11.696,
+    "cumulative_wall_hours": 14.162
+   },
+   "K4": {
+    "index": 3,
+    "judges": {
+     "qwen4-35b-a3b": {
+      "hours": 1.644,
+      "placement": "split"
+     }
+    },
+    "cells": [
+     {
+      "judge": "qwen4-35b-a3b",
+      "condition": "T0.7__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen4-35b-a3b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     }
+    ],
+    "hours_serial": 1.644,
+    "hours_wall_two_servers": 1.644,
+    "cumulative_wall_hours": 15.806
+   },
+   "K3b": {
+    "index": 4,
+    "judges": {
+     "qwen3-14b": {
+      "hours": 11.696,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 11.545,
+      "placement": "one_gpu"
+     }
+    },
+    "cells": [
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.372,
+      "basis": "measured (160 calls)",
+      "hours": 0.381
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 0.733,
+      "basis": "measured (160 calls)",
+      "hours": 0.204
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkon__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (160 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkon__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (160 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.097,
+      "basis": "measured (160 calls)",
+      "hours": 0.305
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 0.466,
+      "basis": "measured (160 calls)",
+      "hours": 0.129
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkon__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (160 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkon__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (160 measured calls)",
+      "hours": 5.556
+     }
+    ],
+    "hours_serial": 23.241,
+    "hours_wall_two_servers": 11.696,
+    "cumulative_wall_hours": 27.502
+   },
+   "K5": {
+    "index": 5,
+    "judges": {
+     "llama3.1-8b": {
+      "hours": 0.5,
+      "placement": "one_gpu"
+     },
+     "qwen3-14b": {
+      "hours": 0.5,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 0.5,
+      "placement": "one_gpu"
+     },
+     "qwen4-35b-a3b": {
+      "hours": 0.5,
+      "placement": "split"
+     }
+    },
+    "cells": [
+     {
+      "judge": "llama3.1-8b",
+      "condition": "T0__thinkna__syswa",
+      "planned": 1800,
+      "remaining": 1800,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.5
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1800,
+      "remaining": 1800,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.5
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1800,
+      "remaining": 1800,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.5
+     },
+     {
+      "judge": "qwen4-35b-a3b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1800,
+      "remaining": 1800,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.5
+     }
+    ],
+    "hours_serial": 2.0,
+    "hours_wall_two_servers": 1.25,
+    "cumulative_wall_hours": 28.752
+   },
+   "K6": {
+    "index": 6,
+    "judges": {
+     "gpt-oss-20b": {
+      "hours": 4.111,
+      "placement": "split"
+     }
+    },
+    "cells": [
+     {
+      "judge": "gpt-oss-20b",
+      "condition": "T0__thinkmedium__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 5.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 4.111
+     }
+    ],
+    "hours_serial": 4.111,
+    "hours_wall_two_servers": 4.111,
+    "cumulative_wall_hours": 32.863
+   }
+  },
+  "rule": "informative only: a cut is 'stop issuing'; whatever does not fit is cut from the end of the run order"
+ }
+}

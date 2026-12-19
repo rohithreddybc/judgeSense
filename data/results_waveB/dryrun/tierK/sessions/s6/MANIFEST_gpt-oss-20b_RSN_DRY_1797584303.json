@@ -1,0 +1,530 @@
+{
+ "judge": "gpt-oss-20b",
+ "arm": "RSN",
+ "dry": true,
+ "spec": {
+  "tier": "K",
+  "provider": "ollama",
+  "tag": "gpt-oss:20b",
+  "digest": "UNSET",
+  "vendor": "OpenAI",
+  "quant": "MXFP4 (vendor)",
+  "think_switch": "effort",
+  "reasoning": true,
+  "reasoning_effort": "medium",
+  "cls": "Control",
+  "released": "2025-08-04",
+  "release_url": "https://huggingface.co/api/models/openai/gpt-oss-20b",
+  "licence": "Apache-2.0",
+  "gated": false,
+  "placement": "split",
+  "wave_a_judge": null,
+  "arms": [
+   "RSN"
+  ],
+  "ts_testable": null,
+  "admitted": false,
+  "status": "candidate: exploratory reasoning judge, last in the Tier K order (first cut)"
+ },
+ "serving": "ollama 0.40.22",
+ "gpu": "GPU 0: Tesla T4 (UUID: GPU-1f07e6bf-e5d9-9665-8bff-6f687057c88d)\nGPU 1: Tesla T4 (UUID: GPU-320fa816-f383-b86b-51f9-5b386de1a8b0)",
+ "python": "3.13.16",
+ "attested_commit": "1be4c2ad4f9403b89314dbf3967b5c2db0aff719",
+ "hashes_json_sha256": "218aaf39b2ddfed7ed6e469cb0e5fc1976c904611fcb76b2dfd9a64ffbec17e6",
+ "roster_sha256": "28242ec714ce3859e06d1884d06b1dad7a0afa01efe66d8569d85b108d67ba23",
+ "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+ "failure": null,
+ "cells": {
+  "T0__thinkmedium__syswa": {
+   "design": "DRY",
+   "finished": 480,
+   "planned": 480,
+   "errors": 0,
+   "truncated": 2,
+   "primary_unclear": 2
+  }
+ },
+ "session_start_utc": "2026-12-18T08:58:23.498175",
+ "session_end_utc": "2026-12-18T09:37:35.795897",
+ "withdrawn": {},
+ "session_id": "K-DRY-1797584303-24",
+ "parser_audit_wave_b": {
+  "gpt-oss-20b|DRY|T0__thinkmedium__syswa": {
+   "counts": {
+    "LABEL": 478,
+    "TRUNCATED": 2
+   },
+   "returned": 480,
+   "parser_failures": 0,
+   "malformed": 2,
+   "malformed_rate": 0.004166666666666667,
+   "returned_keys": 480,
+   "digests": [
+    "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+   ],
+   "rule_c_pass": true
+  }
+ },
+ "admission_wave_b": {
+  "gpt-oss-20b": {
+   "rule_c_cell": "gpt-oss-20b|DRY|T0__thinkmedium__syswa",
+   "rule_c": true,
+   "rule_c_malformed_rate": 0.004166666666666667,
+   "rule_c_returned_keys": 480,
+   "rule_d_cells": [],
+   "rule_d": true,
+   "sampler_check": true,
+   "dry_digests": [
+    "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+   ],
+   "single_digest": true,
+   "digest_to_pin": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+   "passes_c_d_and_sampler_check": true,
+   "report_only_cells": [],
+   "note": "rules a and b are checked outside the logs; the thinking study is admitted by waveb.ts_dry_rule"
+  }
+ },
+ "chat_template": "<|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.\nKnowledge cutoff: 2024-06\nCurrent date: {{ currentDate }}\n{{- if and .IsThinkSet .Think (ne .ThinkLevel \"\") }}\n\nReasoning: {{ .ThinkLevel }}\n{{- else if or (not .IsThinkSet) (and .IsThinkSet .Think) }}\n\nReasoning: medium\n{{- end }}\n\n{{- $hasNonBuiltinTools := false }}\n{{- if .Tools -}}\n{{- $hasBrowserSearch := false }}\n{{- $hasBrowserOpen := false }}\n{{- $hasBrowserFind := false }}\n{{- $hasPython := false }}\n  {{- range .Tools }}\n    {{- if eq .Function.Name \"browser.search\" -}}{{- $hasBrowserSearch = true -}}\n    {{- else if eq .Function.Name \"browser.open\" -}}{{- $hasBrowserOpen = true -}}\n    {{- else if eq .Function.Name \"browser.find\" -}}{{- $hasBrowserFind = true -}}\n    {{- else if eq .Function.Name \"python\" -}}{{- $hasPython = true -}}\n    {{- else }}{{ $hasNonBuiltinTools = true -}}\n    {{- end }}\n  {{- end }}\n{{- if or $hasBrowserSearch $hasBrowserOpen $hasBrowserFind $hasPython }}\n\n# Tools\n{{- if or $hasBrowserSearch $hasBrowserOpen $hasBrowserFind }}\n\n## browser\n\n// Tool for browsing.\n// The `cursor` appears in brackets before each browsing display: `[{cursor}]`.\n// Cite information from the tool using the following format:\n// `\u3010{cursor}\u2020L{line_start}(-L{line_end})?\u3011`, for example: `\u30106\u2020L9-L11\u3011` or `\u30108\u2020L3\u3011`.\n// Do not quote more than 10 words directly from the tool output.\n// sources=web (default: web)\nnamespace browser {\n{{- if $hasBrowserSearch }}\n\n// Searches for information related to `query` and displays `topn` results.\ntype search = (_: {\nquery: string,\ntopn?: number, // default: 10\nsource?: string,\n}) => any;\n{{- end }}\n{{- if $hasBrowserOpen }}\n\n// Opens the link `id` from the page indicated by `cursor` starting at line number `loc`, showing `num_lines` lines.\n// Valid link ids are displayed with the formatting: `\u3010{id}\u2020.*\u3011`.\n// If `cursor` is not provided, the most recent page is implied.\n// If `id` is a string, it is treated as a fully qualified URL associated with `source`.\n// If `loc` is not provided, the viewport will be positioned at the beginning of the document or centered on the most relevant passage, if available.\n// Use this function without `id` to scroll to a new location of an opened page.\ntype open = (_: {\nid?: number | string, // default: -1\ncursor?: number, // default: -1\nloc?: number, // default: -1\nnum_lines?: number, // default: -1\nview_source?: boolean, // default: false\nsource?: string,\n}) => any;\n{{- end }}\n{{- if $hasBrowserFind }}\n\n// Finds exact matches of `pattern` in the current page, or the page given by `cursor`.\ntype find = (_: {\npattern: string,\ncursor?: number, // default: -1\n}) => any;\n{{- end }}\n\n} // namespace browser\n{{- end }}{{/* end if has browser tools */}}\n{{- if $hasPython }}\n\n## python\n\nUse this tool to execute Python code in your chain of thought. The code will not be shown to the user. This tool should be used for internal reasoning, but not for code that is intended to be visible to the user (e.g. when creating plots, tables, or files).\n\nWhen you send a message containing Python code to python, it will be executed in a stateful Jupyter notebook environment. python will respond with the output of the execution or time out after 120.0 seconds. The drive at '/mnt/data' can be used to save and persist user files. Internet access for this session is UNKNOWN. Depends on the cluster.\n{{- end }}{{/* end if hasPython */}}\n{{- end }}{{/* end if has any built-in tools */}}\n{{- end }}{{/* end if .Tools */}}\n\n# Valid channels: analysis, commentary, final. Channel must be included for every message.{{ if $hasNonBuiltinTools }}\nCalls to these tools must go to the commentary channel: 'functions'.\n{{- end -}}<|end|>{{/* end of system */ -}}\n{{- if or $hasNonBuiltinTools .System -}}\n<|start|>developer<|message|>{{- if $hasNonBuiltinTools }}# Tools\n\n## functions\n\nnamespace functions {\n{{- range .Tools }}\n{{- if not (or (eq .Function.Name \"browser.search\") (eq .Function.Name \"browser.open\") (eq .Function.Name \"browser.find\") (eq .Function.Name \"python\")) }}\n{{if .Function.Description }}\n// {{ .Function.Description }}\n{{- end }}\n{{- if and .Function.Parameters.Properties (gt (len .Function.Parameters.Properties) 0) }}\ntype {{ .Function.Name }} = (_: {\n{{- range $name, $prop := .Function.Parameters.Properties }}\n{{- if $prop.Description }}\n  // {{ $prop.Description }}\n{{- end }}\n  {{ $name }}: {{ $prop | toTypeScriptType }},\n{{- end }}\n}) => any;\n{{- else }}\ntype {{ .Function.Name }} = () => any;\n{{- end }}\n{{- end }}{{/* end if not browser tool */}}\n{{- end }}{{/* end of range .Tools */}}\n\n} // namespace functions\n{{- end }}{{/* end if hasNonBuiltinTools */}}\n{{- if .System}}\n\n# Instructions\n\n{{ .System }}\n{{- end -}}\n<|end|>\n{{- end -}}\n{{- /* Find the index of the last user message */ -}}\n{{- $lastUserIdx := -1 }}\n{{- $prefillingContent := false }}\n{{- $prefillingThinkingOnly := false }}\n{{- range $i, $msg := .Messages }}\n  {{- $last := eq (len (slice $.Messages $i)) 1 -}}\n  {{- if eq $msg.Role \"user\" }}\n    {{- $lastUserIdx = $i }}\n  {{- end -}}\n  {{- if and $last (eq $msg.Role \"assistant\") (gt (len $msg.Content) 0) }}\n    {{- $prefillingContent = true }}\n  {{- else if and $last (eq $msg.Role \"assistant\") (gt (len $msg.Thinking) 0) }}\n    {{- $prefillingThinkingOnly = true }}\n  {{- end }}\n{{- end -}}\n{{- /* Now render messages */ -}}\n{{- range $i, $msg := .Messages }}\n  {{- $last := eq (len (slice $.Messages $i)) 1 -}}\n  {{- if (ne $msg.Role \"system\") -}}\n    {{- if eq $msg.Role \"tool\" -}}\n      {{- if or (eq $msg.ToolName \"python\") (eq $msg.ToolName \"browser.search\") (eq $msg.ToolName \"browser.open\") (eq $msg.ToolName \"browser.find\") -}}\n        <|start|>{{ $msg.ToolName }} to=assistant<|message|>{{ $msg.Content }}<|end|>\n      {{- else -}}\n        <|start|>functions.{{ $msg.ToolName }} to=assistant<|message|>{{ $msg.Content }}<|end|>\n      {{- end -}}\n    {{- else if eq $msg.Role \"assistant\" -}}\n      {{- if and $msg.Thinking (gt $i $lastUserIdx) -}}{{- /* Show thinking only after last user message */ -}}\n      <|start|>assistant<|channel|>analysis<|message|>{{ $msg.Thinking }}{{- if not $prefillingThinkingOnly -}}<|end|>{{- end -}}\n      {{- end -}}\n      {{- if gt (len $msg.Content) 0 -}}\n        <|start|>assistant<|channel|>final<|message|>{{ $msg.Content }}{{- if not $prefillingContent -}}<|end|>{{- end -}}\n      {{- end -}}\n      {{- if gt (len $msg.ToolCalls) 0 -}}\n        {{- range $j, $toolCall := $msg.ToolCalls -}}\n          {{- $isBuiltin := or (eq $toolCall.Function.Name \"python\") (eq $toolCall.Function.Name \"browser.search\") (eq $toolCall.Function.Name \"browser.open\") (eq $toolCall.Function.Name \"browser.find\") -}}\n          <|start|>assistant<|channel|>{{ if $isBuiltin }}analysis{{ else }}commentary{{ end }} to={{ if not $isBuiltin}}functions.{{end}}{{ $toolCall.Function.Name }} <|constrain|>json<|message|>{{ $toolCall.Function.Arguments }}<|call|>\n        {{- end -}}\n      {{- end -}}\n    {{- else if eq $msg.Role \"user\" -}}\n      <|start|>{{ $msg.Role }}<|message|>{{ $msg.Content }}<|end|>\n    {{- end }}\n  {{- else }}\n  {{- end }}\n{{- end -}}\n{{- if not (or $prefillingContent $prefillingThinkingOnly) -}}\n<|start|>assistant\n{{- end -}}",
+ "thinking_study_dry_rule": {
+  "qwen3-8b": {
+   "thinking_on_calls": 0,
+   "returned": 0,
+   "cap_hits": 0,
+   "cap_hit_rate": null,
+   "trace_calls": 0,
+   "trace_share": null,
+   "ts_testable": false,
+   "rule": "ts_testable false if the cap-hit rate is at least 0.1 or the thinking-on trace share is below 0.5"
+  },
+  "qwen3-14b": {
+   "thinking_on_calls": 0,
+   "returned": 0,
+   "cap_hits": 0,
+   "cap_hit_rate": null,
+   "trace_calls": 0,
+   "trace_share": null,
+   "ts_testable": false,
+   "rule": "ts_testable false if the cap-hit rate is at least 0.1 or the thinking-on trace share is below 0.5"
+  },
+  "gemma4-e4b": {
+   "thinking_on_calls": 0,
+   "returned": 0,
+   "cap_hits": 0,
+   "cap_hit_rate": null,
+   "trace_calls": 0,
+   "trace_share": null,
+   "ts_testable": false,
+   "rule": "ts_testable false if the cap-hit rate is at least 0.1 or the thinking-on trace share is below 0.5"
+  }
+ },
+ "prompt_token_check": {
+  "gpt-oss-20b": {
+   "repeat_pairs": 240,
+   "input_tokens_differ": 0
+  }
+ },
+ "projection_all_candidates": {
+  "tier": "K",
+  "logged_utc": "2026-12-18T09:37:36.317372+00:00",
+  "note": "DRY session: every Tier K candidate, measured DRY latencies",
+  "stop_instant": "2026-12-29T23:59:00-05:00",
+  "steps": {
+   "K1": {
+    "index": 0,
+    "judges": {
+     "llama3.1-8b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     },
+     "qwen3-14b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     }
+    },
+    "cells": [
+     {
+      "judge": "llama3.1-8b",
+      "condition": "T0__thinkna__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     }
+    ],
+    "hours_serial": 2.467,
+    "hours_wall_two_servers": 1.233,
+    "cumulative_wall_hours": 1.233
+   },
+   "K2": {
+    "index": 1,
+    "judges": {
+     "llama3.1-8b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     },
+     "qwen3-14b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 0.822,
+      "placement": "one_gpu"
+     }
+    },
+    "cells": [
+     {
+      "judge": "llama3.1-8b",
+      "condition": "T0.7__thinkna__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0.7__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0.7__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     }
+    ],
+    "hours_serial": 2.467,
+    "hours_wall_two_servers": 1.233,
+    "cumulative_wall_hours": 2.466
+   },
+   "K3a": {
+    "index": 2,
+    "judges": {
+     "qwen3-14b": {
+      "hours": 11.667,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 11.667,
+      "placement": "one_gpu"
+     }
+    },
+    "cells": [
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.278
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.278
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkon__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkon__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.278
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.278
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkon__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkon__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 5.556
+     }
+    ],
+    "hours_serial": 23.333,
+    "hours_wall_two_servers": 11.667,
+    "cumulative_wall_hours": 14.133
+   },
+   "K4": {
+    "index": 3,
+    "judges": {
+     "qwen4-35b-a3b": {
+      "hours": 1.644,
+      "placement": "split"
+     }
+    },
+    "cells": [
+     {
+      "judge": "qwen4-35b-a3b",
+      "condition": "T0.7__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     },
+     {
+      "judge": "qwen4-35b-a3b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.822
+     }
+    ],
+    "hours_serial": 1.644,
+    "hours_wall_two_servers": 1.644,
+    "cumulative_wall_hours": 15.777
+   },
+   "K3b": {
+    "index": 4,
+    "judges": {
+     "qwen3-14b": {
+      "hours": 11.667,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 11.667,
+      "placement": "one_gpu"
+     }
+    },
+    "cells": [
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.278
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.278
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkon__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkon__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.278
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.278
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkon__sysnone",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 5.556
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkon__syswa",
+      "planned": 1000,
+      "remaining": 1000,
+      "s_per_call": 20.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 5.556
+     }
+    ],
+    "hours_serial": 23.333,
+    "hours_wall_two_servers": 11.667,
+    "cumulative_wall_hours": 27.444
+   },
+   "K5": {
+    "index": 5,
+    "judges": {
+     "llama3.1-8b": {
+      "hours": 0.5,
+      "placement": "one_gpu"
+     },
+     "qwen3-14b": {
+      "hours": 0.5,
+      "placement": "one_gpu"
+     },
+     "qwen3-8b": {
+      "hours": 0.5,
+      "placement": "one_gpu"
+     },
+     "qwen4-35b-a3b": {
+      "hours": 0.5,
+      "placement": "split"
+     }
+    },
+    "cells": [
+     {
+      "judge": "llama3.1-8b",
+      "condition": "T0__thinkna__syswa",
+      "planned": 1800,
+      "remaining": 1800,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.5
+     },
+     {
+      "judge": "qwen3-14b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1800,
+      "remaining": 1800,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.5
+     },
+     {
+      "judge": "qwen3-8b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1800,
+      "remaining": 1800,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.5
+     },
+     {
+      "judge": "qwen4-35b-a3b",
+      "condition": "T0__thinkoff__syswa",
+      "planned": 1800,
+      "remaining": 1800,
+      "s_per_call": 1.0,
+      "basis": "assumed (0 measured calls)",
+      "hours": 0.5
+     }
+    ],
+    "hours_serial": 2.0,
+    "hours_wall_two_servers": 1.25,
+    "cumulative_wall_hours": 28.694
+   },
+   "K6": {
+    "index": 6,
+    "judges": {
+     "gpt-oss-20b": {
+      "hours": 3.094,
+      "placement": "split"
+     }
+    },
+    "cells": [
+     {
+      "judge": "gpt-oss-20b",
+      "condition": "T0__thinkmedium__syswa",
+      "planned": 2960,
+      "remaining": 2960,
+      "s_per_call": 3.763,
+      "basis": "measured (480 calls)",
+      "hours": 3.094
+     }
+    ],
+    "hours_serial": 3.094,
+    "hours_wall_two_servers": 3.094,
+    "cumulative_wall_hours": 31.788
+   }
+  },
+  "rule": "informative only: a cut is 'stop issuing'; whatever does not fit is cut from the end of the run order"
+ }
+}

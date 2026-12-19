@@ -1,0 +1,13 @@
+{"event": "start", "session_id": "K-DRY-1797586799-23", "tier": "K", "kind": "DRY", "planned_hours": 1.35, "ts": "2026-12-18T09:39:59.575257+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T09:40:39.274009+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T09:50:33.593978+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T09:53:36.901236+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T09:54:37.623285+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T09:55:37.771187+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T09:56:38.544996+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T09:57:38.907748+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T09:58:39.110891+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T09:59:40.242612+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T10:00:33.778481+00:00"}
+{"event": "heartbeat", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T10:00:33.781519+00:00"}
+{"event": "stop", "session_id": "K-DRY-1797586799-23", "ts": "2026-12-18T10:00:34.501788+00:00"}
