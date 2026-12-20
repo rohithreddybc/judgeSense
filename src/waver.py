@@ -70,6 +70,7 @@ HALT_SESSIONS = 2                            # halts in this many distinct sessi
 ATTEMPT_FILE = "DRY_ATTEMPTS.ndjson"   # one row per (judge, DRY session) that reached the DRY steps
 MAX_DRY_SESSIONS = 3                   # a judge with no DRY verdict after three DRY sessions is not admitted
 STOP_REASONS = ("stop_instant", "quota_exhausted", "every_step_complete", "owner")
+STOP_REASONS_ORDER = ("every_step_complete", "quota_exhausted", "stop_instant", "owner")   # closure precedence
 RUN_CLOSED_FILE = waveb.RUN_CLOSED_FILE      # same file name, Wave R directories only
 PRIORITY_MARGIN_H = 1.0                      # Wave B Tier K keeps this margin over its own projection
 TIER_K_SESSION_H = 9.5                       # Wave B Tier K session length (its notebook's SESSION_HOURS)
@@ -421,7 +422,8 @@ def fit_check(judge: str, spec: Optional[dict] = None, url: Optional[str] = None
                                               timeout=waveb.TIMEOUT_TS_S, url=url))
     ps = ps or (lambda: _ps_entry(spec["tag"], url))
     rec = {"check": "fit", "judge": judge, "tag": spec["tag"], "num_ctx": ctx, "placement": spec.get("placement"),
-           "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"), "dry_run": True, "error": None}
+           "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"), "dry_run": True, "error": None,
+           "waveR_hashes_sha256": waveb._sha_text(HASHES_PATH)}
     # the lock and /api/ps are taken outside the recorded part: a lock clash or an
     # unreachable /api/ps raises and records nothing; only the warm-up call's own error
     # (a failed load, a timeout) is recorded as not fitting
@@ -454,7 +456,9 @@ def _fit_records(judge: str, dry_dir: Path) -> List[dict]:
     p = Path(dry_dir) / FIT_FILE
     if not p.exists():
         return []
-    return [r for r in waveb._load_jsonl(p) if r.get("judge") == judge and r.get("check") == "fit"]
+    hsha = waveb._sha_text(HASHES_PATH)   # only fit records written by the pinned code count
+    return [r for r in waveb._load_jsonl(p) if r.get("judge") == judge and r.get("check") == "fit"
+            and r.get("waveR_hashes_sha256") == hsha]
 
 
 def dry_complete(judge: str, spec: dict, dry_dir: Path) -> bool:
@@ -548,8 +552,10 @@ def finalize_dry(judge: str, dry_dir: Path, spec: Optional[dict] = None) -> Opti
         return record_verdict(dry_dir, judge, False, "rule a failed (first fit record)", live)
     if live["rule_a"] and live["dry_complete"]:
         return record_verdict(dry_dir, judge, live["admitted"], "DRY complete", live)
+    hsha = waveb._sha_text(HASHES_PATH)
     t0_err = [r for f in Path(dry_dir).glob(f"{judge}__{DRY_DESIGN}__*.jsonl") for r in waveb._load_jsonl(f)
-              if r.get("temperature") == 0.0 and r.get("error") is not None]
+              if r.get("temperature") == 0.0 and r.get("error") is not None
+              and r.get("waveR_hashes_sha256") == hsha]
     if live["rule_a"] and t0_err:   # DRY error rows are final: rule c (every T0 DRY call returned) cannot pass
         return record_verdict(dry_dir, judge, False, "rule c cannot pass: a temperature-0 DRY call failed", live)
     return None
@@ -867,7 +873,7 @@ def dry_session(judge: str, *, url: Optional[str] = None, out_dir: Optional[Path
         assert_tier_l_done(kw.get("waveb_raw"))
     with waveb._Lock(waveb.server_lock_path(url), ".lock"):   # a clash raises here and records nothing
         pass
-    if waveb.run_closed([out_dir, Path(kw.get("raw_dir") or OUT_DIR)]) is not None:
+    if waveb.run_closed([out_dir, Path(kw.pop("raw_dir", None) or OUT_DIR)]) is not None:
         raise RuntimeError("Wave R is closed (RUN_CLOSED.json); no DRY call")
     capped = apply_dry_cap(out_dir)
     if judge in capped:
@@ -977,7 +983,23 @@ def merge_dry_outputs(out_dir: Path, dry_dirs: Iterable[Path]) -> dict:
     dirs = [Path(d) for d in dry_dirs or ()]
     out_dir = Path(out_dir)
     rows = merge_all_prior(out_dir, dirs, real=False)
-    for j in sorted(all_judges()):   # verdicts the merged rows already decide, before any install
+    def first_ts(text):
+        ts = [r.get("ts") for r in (json.loads(ln) for ln in text.splitlines() if ln.strip())
+              if r.get("check") == "sampler" and r.get("ts")]
+        return min(ts) if ts else ""
+    best: Dict[str, Tuple[str, str]] = {}
+    for d in dirs + [out_dir]:
+        for f in sorted(Path(d).glob("*__SAMPLERCHECK.jsonl")):
+            text = f.read_text(encoding="utf-8")
+            if '"sampler_summary"' in text and (f.name not in best or first_ts(text) < best[f.name][0]):
+                best[f.name] = (first_ts(text), text)
+    copied = []
+    for name, (_, text) in sorted(best.items()):     # the earliest complete check of each judge
+        dst = out_dir / name
+        if not dst.exists() or dst.read_text(encoding="utf-8") != text:
+            dst.write_text(text, encoding="utf-8", newline="\n")
+            copied.append(name)
+    for j in sorted(all_judges()):   # after the sampler checks are in place   # verdicts the merged rows already decide, before any install
         if not _verdicts(j, out_dir):
             finalize_dry(j, out_dir, judge_spec(j))
     apply_dry_cap(out_dir)
@@ -1010,22 +1032,6 @@ def merge_dry_outputs(out_dir: Path, dry_dirs: Iterable[Path]) -> dict:
             waveb._append_jsonl(dict(conflicts, ts=datetime.now(timezone.utc).isoformat()),
                                 out_dir / "DRY_CONFLICTS.ndjson")
             print("DRY branch conflict:", conflicts)
-    def first_ts(text):
-        ts = [r.get("ts") for r in (json.loads(ln) for ln in text.splitlines() if ln.strip())
-              if r.get("check") == "sampler" and r.get("ts")]
-        return min(ts) if ts else ""
-    best: Dict[str, Tuple[str, str]] = {}
-    for d in dirs + [out_dir]:
-        for f in sorted(Path(d).glob("*__SAMPLERCHECK.jsonl")):
-            text = f.read_text(encoding="utf-8")
-            if '"sampler_summary"' in text and (f.name not in best or first_ts(text) < best[f.name][0]):
-                best[f.name] = (first_ts(text), text)
-    copied = []
-    for name, (_, text) in sorted(best.items()):     # the earliest complete check of each judge
-        dst = out_dir / name
-        if not dst.exists() or dst.read_text(encoding="utf-8") != text:
-            dst.write_text(text, encoding="utf-8", newline="\n")
-            copied.append(name)
     return {"rows": rows, "sampler_checks": copied}
 
 
@@ -1116,6 +1122,17 @@ def close_run(raw_dir: Path, reasons: Dict[str, str], dry_dir: Path, note: str =
             if not tc["complete"]:
                 raise RuntimeError(f"{tier}: not every planned cell is complete")
             checks[tier] = tc
+    for tier in TIERS:   # precedence: the first reason that holds is the one written
+        try:
+            esc = bool(tier_complete(tier, raw_dir, dry_dir)["complete"])
+        except Exception:   # noqa: BLE001
+            esc = False
+        holds = {"every_step_complete": esc,
+                 "quota_exhausted": tier == "RK" and bool(quota_state([raw_dir])["exhausted"]),
+                 "stop_instant": time.time() >= STOP_EPOCH[tier], "owner": True}
+        first = next(r for r in STOP_REASONS_ORDER if holds[r])
+        if STOP_REASONS_ORDER.index(reasons[tier]) > STOP_REASONS_ORDER.index(first):
+            raise RuntimeError(f"{tier}: '{first}' holds and takes precedence over '{reasons[tier]}'")
     if "owner" in reasons.values() and not note.strip():
         raise RuntimeError("an 'owner' closure needs a note that states the owner's reason")
     rec = {"wave": WAVE, "closed_utc": datetime.now(timezone.utc).isoformat(), "reasons": reasons,

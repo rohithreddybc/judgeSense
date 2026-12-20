@@ -1,6 +1,6 @@
 {
  "read_on": "2026-12-19",
- "population": "every model family on pages 1 to 5 of https://ollama.com/search?o=newest on 19 Dec 2026 (98 families), the listing's own 'newest' order. The last family on page 5, deepseek-ocr, was released on 17 Oct 2025 (Hugging Face createdAt), before the start of the twelve-month Current window (19 Dec 2025). Snapshots p1.html (page 1) and h2.html to h10.html (pages 2 to 10, fetched with the listing's own pagination request) were saved; pages 6 to 10 were saved but not screened. They are not redistributed; their sha256 values are listed below.",
+ "population": "Every model family on page 1 (second read, q2.html, taken when pages 2 to 5 were fetched) and pages 2 to 5 (h2.html to h5.html) of https://ollama.com/search?o=newest on 19 Dec 2026 (100 families), the listing's own 'newest' order. The first read of page 1 (p1.html), about two hours earlier, lacked mistral-5-flash and mistral-5-nano and still held mimo-v2.6 and lfm3, which the second read moves to page 2; the 19 Dec screen used p1.html and covered 98 families, and the two added families were screened on 20 Dec from their q2.html entries. The last family on page 5, deepseek-ocr, was released on 17 Oct 2025 (Hugging Face createdAt), before the start of the twelve-month Current window (19 Dec 2025). Pages 6 to 10 (h6.html to h10.html) were saved but not screened. The snapshots are not redistributed; their sha256 values are listed below.",
  "snapshot_sha256": {
   "p1.html": "bfe65aff820497f37221aa11862d25acd91d471b7392546be148c8885d94327b",
   "h10.html": "61c2bb38ceb16dc0823d8b7e1aa6cbcc78761a7b018c05950a68af0f93017cea",
@@ -11,11 +11,12 @@
   "h6.html": "94cac8163f97fbf9ed339d3bc2f9180110bb935a8e6bb35f01242f6c80b72e2c",
   "h7.html": "ee93383d378d981aa8f08679edbdf121194fa5169cf79c6515619ab8787ed2a3",
   "h8.html": "b62dbc3e92d3a15b7d8c5bc662e5bde6d8f5cd0ae40640a7ce39f90ee8d73efb",
-  "h9.html": "3f9af29080edb663f5c7915dda3d3d2de73f9dc656f81697803800811bd6a7bc"
+  "h9.html": "3f9af29080edb663f5c7915dda3d3d2de73f9dc656f81697803800811bd6a7bc",
+  "q2.html": "ea8e1d2979c2abac4da60823c25b7a26a008e354b084c93cbe64d8d762ca2511"
  },
  "sources": {
   "ollama_pulls": "family-wide download count on the Ollama listing and library page",
-  "released": "Hugging Face createdAt of the vendor repository of the family's first release: for a family whose library page serves models of several sizes, the earliest createdAt among the vendor repositories of those models (release_source names the repository; release_source says otherwise where no repository exists)",
+  "released": "Hugging Face createdAt of the vendor repository of the family's first release (the earliest createdAt among the vendor repositories of the models its library page serves). The 19 Dec screen dated each family by one repository, usually the model of the default tag (release_source); where a family serves models of several sizes and the date could decide a slot, its served models were dated on 20 Dec (builds_dates_read_20dec). For the two families screened on 20 Dec, the listing age on q2.html is used.",
   "fit": "the tags page and registry manifests: a build at 4 bits or more of at most 30 GB (Kaggle, two T4s) or at most 4.5 GB (laptop, 6 GB GPU), with the minimum Ollama version in its config at or below 0.40.22",
   "category": "the listing description and library page (chat, coding, decision, embedding, medical, ocr, safety, translation, audio_omni, vision_only, cloud_only, other); assigned by the screen, recorded here"
  },
@@ -1908,6 +1909,46 @@
    "hf_downloads_30d": 2142390,
    "hf_likes": 3360,
    "fate": "ineligible: category ocr"
+  },
+  {
+   "family": "mistral-5-flash",
+   "ollama_pulls": 98,
+   "released": null,
+   "release_source": "listed about 21 hours before the q2.html read on 19 Dec 2026 (listing age); no repository read",
+   "ineligible": [
+    "no 4-bit-or-more build that fits two T4s or the laptop GPU (422B parameters: at least 211 GB at 4 bits)"
+   ],
+   "vendor": "Mistral AI",
+   "category": "chat",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": false,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": true,
+   "hf_downloads_30d": null,
+   "hf_likes": null,
+   "screened": "20 Dec 2026, from the q2.html listing entry (tags page not read)",
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU (422B parameters: at least 211 GB at 4 bits); also fewer pulls than every judge chosen"
+  },
+  {
+   "family": "mistral-5-nano",
+   "ollama_pulls": 190,
+   "released": null,
+   "release_source": "listed about 21 hours before the q2.html read on 19 Dec 2026 (listing age); no repository read",
+   "ineligible": [
+    "no 4-bit-or-more build that fits two T4s or the laptop GPU (95B parameters: at least 47.5 GB at 4 bits)"
+   ],
+   "vendor": "Mistral AI",
+   "category": "chat",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": false,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": true,
+   "hf_downloads_30d": null,
+   "hf_likes": null,
+   "screened": "20 Dec 2026, from the q2.html listing entry (tags page not read)",
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU (95B parameters: at least 47.5 GB at 4 bits); also fewer pulls than every judge chosen"
   }
  ],
  "tie_rule": "pull counts are compared as the listing displays them; a tie is broken by Hugging Face 30-day downloads (no tie arose)",
@@ -1982,7 +2023,7 @@
    {
     "family": "qwen3.5",
     "series": "Qwen",
-    "released": "2026-02-27",
+    "released": "2026-02-24",
     "outcome": "older than qwen3.8"
    },
    {

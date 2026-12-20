@@ -1054,3 +1054,15 @@ def test_dry_gate_refusal_is_not_an_attempt(env, monkeypatch):
         with pytest.raises(RuntimeError, match="not installed"):
             waver.dry_session("lfm3-1.7b", out_dir=env["dry"], url="http://127.0.0.1:9", session_id=sid)
     assert not (env["dry"] / waver.ATTEMPT_FILE).exists() and not waver._verdicts("lfm3-1.7b", env["dry"])
+
+
+def test_close_run_refuses_a_lower_ranked_reason(env, monkeypatch):
+    monkeypatch.setattr(waver, "STOP_EPOCH", {"RK": 0, "RL": 0})
+    with pytest.raises(RuntimeError, match="takes precedence"):
+        waver.close_run(env["tmp"] / "rawc", {"RK": "owner", "RL": "owner"}, env["dry"], note="test")
+
+
+def test_fit_record_without_the_pinned_hash_is_ignored(env):
+    waveb._append_jsonl({"check": "fit", "judge": J, "num_ctx": 4096, "fits": False, "error": None,
+                         "ts": "2026-12-01T00:00:00+00:00"}, env["dry"] / waver.FIT_FILE)
+    assert waver._fit_records(J, env["dry"]) == []
