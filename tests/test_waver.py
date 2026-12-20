@@ -827,15 +827,16 @@ def test_record_dry_halt_needs_two_sessions_an_hour_apart(env):
     assert a["admitted"] is False and a["has_dry_verdict"] is True
 
 
-def test_dry_session_halt_is_recorded_without_a_verdict(env, monkeypatch):
+def test_dry_session_stall_halt_is_recorded_and_rule_c_decides(env, monkeypatch):
     def boom(a):
         if a[1] == waveb.PROBE_PROMPT:
             return {}
         raise RuntimeError("boom")
     _patch_server(monkeypatch, call=boom)
     out = waver.dry_session(J, out_dir=env["dry"], session_id="s1")
-    assert "halt" in out and out["verdict"] is None
-    assert out["admission"]["has_dry_verdict"] is False
+    # the stall is recorded as a halt; its final temperature-0 error rows decide rule c at once
+    assert "halt" in out and out["verdict"]["admitted"] is False and "rule c" in out["verdict"]["basis"]
+    assert out["admission"]["has_dry_verdict"] is True
     halts = _rows(env["dry"] / waver.HALT_FILE)
     assert len(halts) == 1 and halts[0]["judge"] == J and halts[0]["session_id"] == "s1"
 
@@ -1030,13 +1031,26 @@ def test_analysis_prints_no_release_dates(result):
     assert "release_dates" not in result
 
 
-def test_dry_session_cap_gives_a_not_admitted_verdict(env, monkeypatch):
+def test_dry_cap_counts_attempts_and_applies_at_merge(env, monkeypatch):
+    d = env["dry"]
+    ap = d / waver.ATTEMPT_FILE
+    for sid in ("s1", "s2"):
+        waver.waveb._append_jsonl({"judge": "lfm3-1.7b", "session_id": sid, "ts": "2026-12-27T00:00:00+00:00"}, ap)
+    assert waver.apply_dry_cap(d) == {}
+    waver.waveb._append_jsonl({"judge": "lfm3-1.7b", "session_id": "s2", "ts": "2026-12-27T01:00:00+00:00"}, ap)
+    assert waver.apply_dry_cap(d) == {}          # the same session twice is one attempt
+    waver.waveb._append_jsonl({"judge": "lfm3-1.7b", "session_id": "s3", "ts": "2026-12-27T02:00:00+00:00"}, ap)
+    out = waver.merge_dry_outputs(d, [])
+    v = waver._verdicts("lfm3-1.7b", d)
+    assert len(v) == 1 and v[0]["admitted"] is False and "3 DRY sessions" in v[0]["basis"]
+
+
+def test_dry_gate_refusal_is_not_an_attempt(env, monkeypatch):
     monkeypatch.setattr(waver, "preflight", lambda **k: {"commit": "c" * 40, "waver_in_commit": True})
     monkeypatch.setattr(waver, "assert_prereg_tag", lambda *a, **k: waver.PREREG_TAG)
     monkeypatch.setattr(waver, "assert_tier_l_done", lambda raw: {})
-    monkeypatch.setattr(waver, "_dry_steps", lambda *a, **k: {"judge": "lfm3-1.7b", "verdict": None})
-    for sid in ("s1", "s2", "s3"):
-        assert waver.dry_session("lfm3-1.7b", out_dir=env["dry"], session_id=sid)["verdict"] is None
-    out = waver.dry_session("lfm3-1.7b", out_dir=env["dry"], session_id="s4")
-    assert out["verdict"]["admitted"] is False and "3 DRY sessions" in out["verdict"]["basis"]
-    assert waver.admission("lfm3-1.7b", waver.judge_spec("lfm3-1.7b"), env["dry"])["has_dry_verdict"] is True
+    monkeypatch.setattr(waver.waveb, "ollama_digest", lambda tag, url: None)
+    for sid in ("s1", "s2", "s3", "s4"):
+        with pytest.raises(RuntimeError, match="not installed"):
+            waver.dry_session("lfm3-1.7b", out_dir=env["dry"], url="http://127.0.0.1:9", session_id=sid)
+    assert not (env["dry"] / waver.ATTEMPT_FILE).exists() and not waver._verdicts("lfm3-1.7b", env["dry"])

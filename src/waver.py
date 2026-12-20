@@ -518,6 +518,25 @@ def record_verdict(dry_dir: Path, judge: str, admitted: bool, basis: str, detail
     return rec
 
 
+def apply_dry_cap(dry_dir: Path) -> Dict[str, dict]:
+    """A judge with no DRY verdict after MAX_DRY_SESSIONS attempts (sessions that passed the
+    gates and issued a call) gets a not-admitted verdict. Applied when DRY outputs are merged
+    (every Kaggle session, before the install) and at the start of a DRY session, so no
+    further session is spent on that judge."""
+    ap = Path(dry_dir) / ATTEMPT_FILE
+    if not ap.exists():
+        return {}
+    by: Dict[str, set] = {}
+    for r in waveb._load_jsonl(ap):
+        by.setdefault(r["judge"], set()).add(r["session_id"])
+    out = {}
+    for j, sids in sorted(by.items()):
+        if len(sids) >= MAX_DRY_SESSIONS and not _verdicts(j, dry_dir):
+            out[j] = record_verdict(dry_dir, j, False, f"no DRY verdict after {MAX_DRY_SESSIONS} DRY sessions",
+                                    {"sessions": sorted(sids)})
+    return out
+
+
 def finalize_dry(judge: str, dry_dir: Path, spec: Optional[dict] = None) -> Optional[dict]:
     """Write the verdict when the rules decide it: the first fit record failed, or the DRY is
     complete. Otherwise None (the DRY is not finished)."""
@@ -528,6 +547,10 @@ def finalize_dry(judge: str, dry_dir: Path, spec: Optional[dict] = None) -> Opti
         return record_verdict(dry_dir, judge, False, "rule a failed (first fit record)", live)
     if live["rule_a"] and live["dry_complete"]:
         return record_verdict(dry_dir, judge, live["admitted"], "DRY complete", live)
+    t0_err = [r for f in Path(dry_dir).glob(f"{judge}__{DRY_DESIGN}__*.jsonl") for r in waveb._load_jsonl(f)
+              if r.get("temperature") == 0.0 and r.get("error") is not None]
+    if live["rule_a"] and t0_err:   # DRY error rows are final: rule c (every T0 DRY call returned) cannot pass
+        return record_verdict(dry_dir, judge, False, "rule c cannot pass: a temperature-0 DRY call failed", live)
     return None
 
 
@@ -845,17 +868,9 @@ def dry_session(judge: str, *, url: Optional[str] = None, out_dir: Optional[Path
         pass
     if waveb.run_closed([out_dir]) is not None:
         raise RuntimeError("Wave R is closed (RUN_CLOSED.json); no DRY call")
-    if not _verdicts(judge, out_dir):
-        sid = session_id or waveb.PROCESS_SESSION
-        ap = out_dir / ATTEMPT_FILE
-        seen = {r["session_id"] for r in waveb._load_jsonl(ap) if r.get("judge") == judge} if ap.exists() else set()
-        if sid not in seen and len(seen) >= MAX_DRY_SESSIONS:
-            v = record_verdict(out_dir, judge, False, f"no DRY verdict after {MAX_DRY_SESSIONS} DRY sessions",
-                               {"sessions": sorted(seen)})
-            return {"judge": judge, "verdict": v, "admission": admission(judge, spec, out_dir)}
-        if sid not in seen:
-            waveb._append_jsonl({"judge": judge, "session_id": sid, "ts": datetime.now(timezone.utc).isoformat()},
-                                ap)
+    capped = apply_dry_cap(out_dir)
+    if judge in capped:
+        return {"judge": judge, "verdict": capped[judge], "admission": admission(judge, spec, out_dir)}
     try:
         return _dry_steps(judge, spec, url, out_dir, session_id, kw)
     except _UNREACHABLE + (RuntimeError,) as exc:
@@ -880,6 +895,10 @@ def _dry_steps(judge: str, spec: dict, url: str, out_dir: Path, session_id: Opti
                                         {"served": digest, "pinned": spec["digest"]})
         out["admission"] = admission(judge, spec, out_dir)
         return out
+    sid = session_id or waveb.PROCESS_SESSION   # an attempt: the gates passed and a call is about to be issued
+    ap = out_dir / ATTEMPT_FILE
+    if not (ap.exists() and any(r.get("judge") == judge and r.get("session_id") == sid for r in waveb._load_jsonl(ap))):
+        waveb._append_jsonl({"judge": judge, "session_id": sid, "ts": datetime.now(timezone.utc).isoformat()}, ap)
     if not [r for r in _fit_records(judge, out_dir) if r.get("num_ctx") == required_ctx(spec)]:
         out["fit"] = fit_check(judge, spec, url=url, out_dir=out_dir)
     out["verdict"] = finalize_dry(judge, out_dir, spec)
@@ -912,7 +931,8 @@ def _dry_steps(judge: str, spec: dict, url: str, out_dir: Path, session_id: Opti
             out[arm] = run_local(judge, arm, dry_run=True, url=url, out_dir=out_dir, session_id=session_id, **kw)
     except (StallHalt, waveb.ServerFailure) as exc:
         out["halt"] = f"{type(exc).__name__}: {exc}"[:300]
-        out["verdict"] = record_dry_halt(out_dir, judge, session_id, out["halt"])
+        out["verdict"] = (record_dry_halt(out_dir, judge, session_id, out["halt"])
+                          or finalize_dry(judge, out_dir, spec))   # a failed temperature-0 DRY call decides now
         out["admission"] = admission(judge, spec, out_dir)
         return out
     out["verdict"] = finalize_dry(judge, out_dir, spec)
@@ -956,6 +976,10 @@ def merge_dry_outputs(out_dir: Path, dry_dirs: Iterable[Path]) -> dict:
     dirs = [Path(d) for d in dry_dirs or ()]
     out_dir = Path(out_dir)
     rows = merge_all_prior(out_dir, dirs, real=False)
+    for j in sorted(all_judges()):   # verdicts the merged rows already decide, before any install
+        if not _verdicts(j, out_dir):
+            finalize_dry(j, out_dir, judge_spec(j))
+    apply_dry_cap(out_dir)
     vp = out_dir / VERDICT_FILE
     if vp.exists():
         by: Dict[str, List[dict]] = {}

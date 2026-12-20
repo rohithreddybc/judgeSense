@@ -15,7 +15,7 @@
  },
  "sources": {
   "ollama_pulls": "family-wide download count on the Ollama listing and library page",
-  "released": "Hugging Face createdAt of the vendor repository (release_source says otherwise where no repository exists)",
+  "released": "Hugging Face createdAt of the vendor repository of the family's first release: for a family whose library page serves models of several sizes, the earliest createdAt among the vendor repositories of those models (release_source names the repository; release_source says otherwise where no repository exists)",
   "fit": "the tags page and registry manifests: a build at 4 bits or more of at most 30 GB (Kaggle, two T4s) or at most 4.5 GB (laptop, 6 GB GPU), with the minimum Ollama version in its config at or below 0.40.22",
   "category": "the listing description and library page (chat, coding, decision, embedding, medical, ocr, safety, translation, audio_omni, vision_only, cloud_only, other); assigned by the screen, recorded here"
  },
@@ -1395,7 +1395,12 @@
    "ineligible": [],
    "hf_downloads_30d": 19056,
    "hf_likes": 257,
-   "fate": "eligible Current, fewer Ollama pulls than nemotron-3.5-lightning"
+   "fate": "eligible Current, fewer Ollama pulls than nemotron-3.5-lightning",
+   "builds_dates_read_20dec": {
+    "ibm-granite/granite-4.1-3b": "2026-04-06",
+    "ibm-granite/granite-4.1-8b": "2026-04-06",
+    "ibm-granite/granite-4.1-30b": "2026-04-06"
+   }
   },
   {
    "family": "nemotron3",
@@ -1735,8 +1740,8 @@
    "vendor": "NVIDIA",
    "category": "chat",
    "ollama_pulls": 1100000,
-   "released": "2025-12-04",
-   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+   "released": "2025-12-03",
+   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16 (earliest of the served models; 30B-A3B-BF16 2025-12-04, 4B-BF16 2026-03-07)",
    "thinking": "switchable",
    "base_model": null,
    "kaggle_fit": true,
@@ -1745,7 +1750,12 @@
    "ineligible": [],
    "hf_downloads_30d": 353316,
    "hf_likes": 834,
-   "fate": "released before 19 Dec 2025: outside the Current window"
+   "fate": "released before 19 Dec 2025: outside the Current window",
+   "builds_dates_read_20dec": {
+    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16": "2025-12-03",
+    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": "2025-12-04",
+    "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16": "2026-03-07"
+   }
   },
   {
    "family": "olmo-3",
