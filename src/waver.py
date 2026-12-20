@@ -522,6 +522,17 @@ def record_verdict(dry_dir: Path, judge: str, admitted: bool, basis: str, detail
     return rec
 
 
+def record_not_run(dry_dir: Path, judge: str, note: str) -> dict:
+    """A judge that is not run (its licence fails at the pull, or the owner refuses the pull;
+    pre-registration section 7) gets a final not-admitted verdict, so no tier waits on it.
+    Written only from the tagged, clean tree (CLI --not-run), never over an existing verdict."""
+    if not note.strip():
+        raise RuntimeError("a not-run verdict needs a note that states the reason")
+    if _verdicts(judge, dry_dir):
+        raise RuntimeError(f"{judge} already has a DRY verdict")
+    return record_verdict(dry_dir, judge, False, f"not run: {note.strip()}", None)
+
+
 def apply_dry_cap(dry_dir: Path) -> Dict[str, dict]:
     """A judge with no DRY verdict after MAX_DRY_SESSIONS attempts (sessions that passed the
     digest, server-version and rule b checks; the attempt row is written before the fit
@@ -883,6 +894,8 @@ def dry_session(judge: str, *, url: Optional[str] = None, out_dir: Optional[Path
     except _UNREACHABLE + (RuntimeError,) as exc:
         kaggle_missing = spec["tier"] == "RK" and "is not installed in Ollama" in str(exc)
         if isinstance(exc, RuntimeError) and "version None" not in str(exc) and not kaggle_missing:
+            if not _verdicts(judge, out_dir):   # rows already written may decide (rule c) before the refusal
+                finalize_dry(judge, out_dir, spec)
             raise   # a gate refusal or a verdict-time refusal: not a halt (on Kaggle, a model the pull
                     # did not install is a failed pull, a halt)
         halt = (f"{'model not installed after the pull' if kaggle_missing else 'server unreachable'}: "
@@ -1163,6 +1176,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--import-output", nargs="+", metavar="DIR", default=None)
     p.add_argument("--tier-k-need", metavar="PROJECTION_K", default=None,
                    help="print Tier K's projected remaining hours from Wave B's PROJECTION_K.ndjson")
+    p.add_argument("--not-run", metavar="JUDGE", default=None,
+                   help="final not-admitted verdict for a judge that is not run (licence or refused pull); needs --note")
     p.add_argument("--merge-dry", nargs="+", metavar="DIR", default=None,
                    help="merge Kaggle DRY outputs (waver_dryrun/) into --dry-dir")
     p.add_argument("--waveb-raw", default=str(WAVEB_RAW_DEFAULT),
@@ -1181,12 +1196,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     if a.tier_k_need:
         print(tier_k_need(Path(a.tier_k_need)))
         return 0
-    if a.merge_dry:   # merging can write verdicts (cap, rule c): only from the tagged, clean tree
+    if a.not_run or a.merge_dry:   # both can write verdicts: only from the tagged, clean tree
         assert_frozen()
         g = git_state()
         if g["commit"] is None or g["dirty"]:
-            raise RuntimeError("--merge-dry runs only from a clean git checkout of the tagged commit")
+            raise RuntimeError("--not-run and --merge-dry run only from a clean git checkout of the tagged commit")
         assert_prereg_tag(g["commit"], has_git=True)
+    if a.not_run:
+        print(json.dumps(record_not_run(Path(a.dry_dir), (judge_spec(a.not_run), a.not_run)[1], a.note or ""),
+                         indent=1))
+        return 0
+    if a.merge_dry:
         print(json.dumps(merge_dry_outputs(Path(a.dry_dir), [Path(d) for d in a.merge_dry]), indent=1))
         return 0
     if a.import_output:

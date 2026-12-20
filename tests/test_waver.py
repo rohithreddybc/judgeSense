@@ -628,10 +628,18 @@ def test_analysis_has_no_test_or_verdict_keys(result):
     assert bad == []
 
 
-def test_analysis_refuses_unadmitted_judge(loaded):
+def test_analysis_excludes_rows_of_an_unadmitted_judge(loaded):
     adm = dict(ADMITTED, **{"inkling-2-mini": False})
-    with pytest.raises(ValueError, match="not an admitted judge"):
-        waver_analysis.analyse(loaded, adm, n_boot=20)
+    res = waver_analysis.analyse(loaded, adm, n_boot=20)
+    n = sum(1 for r in loaded if r.get("judge") == "inkling-2-mini")
+    assert n > 0 and res["rows_excluded_judge_not_admitted"] == {"inkling-2-mini": n}
+
+
+def test_analysis_refuses_a_judge_outside_the_roster(loaded):
+    recs = [dict(r) for r in loaded]
+    recs[0]["judge"] = "not-a-wave-r-judge"
+    with pytest.raises(ValueError):
+        waver_analysis.analyse(recs, ADMITTED, n_boot=20)
 
 
 def test_analysis_refuses_non_wave_r_row(loaded):
@@ -1066,3 +1074,13 @@ def test_fit_record_without_the_pinned_hash_is_ignored(env):
     waveb._append_jsonl({"check": "fit", "judge": J, "num_ctx": 4096, "fits": False, "error": None,
                          "ts": "2026-12-01T00:00:00+00:00"}, env["dry"] / waver.FIT_FILE)
     assert waver._fit_records(J, env["dry"]) == []
+
+
+def test_not_run_verdict_is_final_and_needs_a_note(env):
+    with pytest.raises(RuntimeError, match="note"):
+        waver.record_not_run(env["dry"], J, "  ")
+    v = waver.record_not_run(env["dry"], J, "licence does not permit this use")
+    assert v["admitted"] is False and v["basis"].startswith("not run:")
+    assert waver.admission(J, None, env["dry"])["has_dry_verdict"] is True
+    with pytest.raises(RuntimeError, match="already has a DRY verdict"):
+        waver.record_not_run(env["dry"], J, "again")

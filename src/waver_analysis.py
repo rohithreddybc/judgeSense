@@ -10,7 +10,7 @@ sentences. Nothing here computes a p-value, a one-sided bound or a verdict, and
 nothing enters the Wave B Holm family or changes a Wave B output.
 
 Run once, after RUN_CLOSED.json exists in the Wave R raw directory:
-    python -m src.waver_analysis --out data/results_waveR/analysis.json
+    python -m src.waver_analysis            # writes data/results_waveR/analysis_waveR.json
 """
 
 from __future__ import annotations
@@ -186,6 +186,11 @@ def analyse(records: Sequence[dict], admitted: Dict[str, bool], items=None, grou
     items = items or wa.s120_items()
     groups = groups or wa.source_groups()
     roster = analysis_roster(admitted)
+    dropped: Dict[str, int] = {}   # rows of a judge whose earliest DRY verdict is not admitted (a branch)
+    for r in records:   # a judge outside the roster is not dropped: check_records refuses it
+        if r.get("judge") in admitted and not admitted[r.get("judge")]:
+            dropped[r.get("judge")] = dropped.get(r.get("judge"), 0) + 1
+    records = [r for r in records if r.get("judge") not in dropped]
     coverage = wa.check_records(records, roster)          # refuses unadmitted judges and unregistered cells
     bad = sorted(arm for arm in coverage if arm not in waver.ALLOWED_ARMS)
     if bad:
@@ -201,10 +206,11 @@ def analyse(records: Sequence[dict], admitted: Dict[str, bool], items=None, grou
     t0_rep = wa.t0_ceilings(cells, items)
     inc07, list_t07 = t07_inclusion(cells, items, roster, t0_rep)
     out = {"role": ROLE, "coverage": coverage, "thinking_leaks_removed": n_leak,
+           "rows_excluded_judge_not_admitted": dict(sorted(dropped.items())),
            "admitted": {j: bool(v) for j, v in admitted.items()},
            "inference": {"unit": "source record clusters; judges fixed", "n_boot": n_boot, "seed": wa.SEED},
            "cells_T0": list_t0, "cells_T0.7": list_t07,
-           "reading_T0": ("At temperature 0 the repeat ceiling measures serving nondeterminism only, so DeltaJSS "
+           "reading_T0": ("At temperature 0, as in Wave B, the repeat ceiling measures serving nondeterminism only, so DeltaJSS "
                           "is close to the paraphrase flip rate with a minus sign.")}
     out["T0"] = _arm_block(cells, cells_al, inc0, list_t0, roster, items, groups, n_boot, "temperature 0",
                            reference)
@@ -249,6 +255,7 @@ def main(argv=None) -> int:
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(text + "\n", encoding="utf-8")
     print(res["role"])                                   # the fixed role and sentences first, in full
+    print(res["reading_T0"])
     for arm in ("T0", "T07"):
         for line in res[arm]["sentences"]:
             print(line)
