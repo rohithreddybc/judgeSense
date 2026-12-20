@@ -1,0 +1,152 @@
+{
+ "_doc": "Wave R roster (docs/WAVE_R_PREREGISTRATION.md section 2). Pinned by its own sha256 in docs/wave_r/hashes.json. Never edited after the tag waveR-prereg. The selection rule and every screened candidate: docs/wave_r/candidates.json. start_instants: no call of that tier before it (Kaggle: the quota week that also holds the rest of Wave B Tier K). Admission is not a roster field: src/waver.py decides it mechanically from the judge's DRY output and freezes it as a verdict record (rules a to d of the Wave B pre-registration, section 2, adapted in the Wave R pre-registration, section 3), so no second tag is needed. tier: RK = Kaggle T4 x2, RL = this laptop (after Wave B Tier L). placement: one_gpu, split (layers over both T4s) or local. arms: registered arms of src/waveb.py ARMS that this judge runs (Wave R allows T0 and T07 only). manifest_bytes and model_layer_bytes: the sum of all layer sizes and the size of the model weights layer in that manifest, read 19 Dec 2026. digest: sha256 of the Ollama registry manifest of the tag, read 19 Dec 2026; assumed to equal the digest Ollama lists in /api/tags (checked on qwen3:8b only, against the Wave B roster). evidence: adoption figures read 19 Dec 2026 (Ollama library page download count for the whole model family; Hugging Face API downloads in the last 30 days, all-time downloads and likes of the repository in release_url).",
+ "wave": "R",
+ "ollama_version": "0.40.22",
+ "wave_a_window_end": "2026-09-03T00:48:41Z",
+ "kaggle_gpu_hours": 20,
+ "start_instants": {
+  "RK": "2026-12-26T00:00:00+00:00"
+ },
+ "stop_instants": {
+  "RK": "2027-01-01T18:00:00-05:00",
+  "RL": "2026-12-29T23:59:00-05:00"
+ },
+ "judges": {
+  "inkling-2-mini": {
+   "tier": "RK",
+   "provider": "ollama",
+   "tag": "inkling-2-mini:26b-a5b-iq4_NL",
+   "digest": "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba",
+   "vendor": "Thinking Machines",
+   "quant": "IQ4_NL (Ollama library)",
+   "params": "26.1B total, 5.4B active (MoE, looped layers)",
+   "think_switch": "flag",
+   "reasoning": false,
+   "cls": "New",
+   "released": "2026-11-17",
+   "release_url": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini",
+   "library_url": "https://ollama.com/library/inkling-2-mini",
+   "licence": "Apache-2.0",
+   "gated": false,
+   "requires_ollama": "0.40.18",
+   "placement": "split",
+   "wave_a_judge": null,
+   "arms": [
+    "T0",
+    "T07"
+   ],
+   "priority": 1,
+   "evidence": {
+    "ollama_downloads": "589.7K",
+    "hf_downloads_30d": 561240,
+    "hf_downloads_all": 561360,
+    "hf_likes": 4644
+   },
+   "risk": "Ollama v0.40.17 release notes say the model ran on Apple silicon only, with PC support to follow; no later release note through v0.40.25 announces CUDA support. If it does not load with every layer on the GPUs at context 4,096, rule a excludes it.",
+   "manifest_bytes": 19019130070,
+   "model_layer_bytes": 17627940768
+  },
+  "nemotron-3.5-lightning": {
+   "tier": "RK",
+   "provider": "ollama",
+   "tag": "nemotron-3.5-lightning:30b-a3b-q4_K_M",
+   "digest": "e7a64ff15fb174c42b4f463e5c888c4f2c7b9cabf9e8d65a1c0874405426c1b2",
+   "vendor": "NVIDIA",
+   "quant": "Q4_K_M (Ollama library)",
+   "params": "32.9B total, about 3B active (hybrid Mamba-Transformer MoE)",
+   "think_switch": "flag",
+   "reasoning": false,
+   "cls": "Current",
+   "released": "2026-08-01",
+   "release_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "library_url": "https://ollama.com/library/nemotron-3.5-lightning",
+   "licence": "NVIDIA Open Model License",
+   "gated": false,
+   "requires_ollama": "0.32.9",
+   "placement": "split",
+   "wave_a_judge": null,
+   "arms": [
+    "T0",
+    "T07"
+   ],
+   "priority": 2,
+   "evidence": {
+    "ollama_downloads": "1M",
+    "hf_downloads_30d": 146276,
+    "hf_downloads_all": 2530084,
+    "hf_likes": 278
+   },
+   "risk": "25.4 GB of weights on two 15 GB T4s; rule a decides.",
+   "manifest_bytes": 25430749137,
+   "model_layer_bytes": 25430738944
+  },
+  "qwen3.8-27b": {
+   "tier": "RK",
+   "provider": "ollama",
+   "tag": "qwen3.8:27b-q4_K_M",
+   "digest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+   "vendor": "Alibaba",
+   "quant": "Q4_K_M (Ollama library)",
+   "params": "27.3B dense",
+   "think_switch": "flag",
+   "reasoning": false,
+   "cls": "Anchor",
+   "released": "2026-08-05",
+   "release_url": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B",
+   "library_url": "https://ollama.com/library/qwen3.8",
+   "licence": "Apache-2.0",
+   "gated": false,
+   "requires_ollama": "0.32.12",
+   "placement": "split",
+   "wave_a_judge": "qwen3.8-27b-hf",
+   "arms": [
+    "T0",
+    "T07"
+   ],
+   "priority": 3,
+   "evidence": {
+    "ollama_downloads": "9.2M",
+    "hf_downloads_30d": 3495870,
+    "hf_downloads_all": 27661353,
+    "hf_likes": 21597
+   },
+   "risk": "dense 27B split over two T4s; the slowest Wave R judge per call.",
+   "manifest_bytes": 17741871917,
+   "model_layer_bytes": 16810714464
+  },
+  "lfm3-1.7b": {
+   "tier": "RL",
+   "provider": "ollama",
+   "tag": "lfm3:1.7b",
+   "digest": "b36a103fe2f8fbe9df2ceec88b9cfdf842dc04aaabe2b4677d1acf8e16570b5d",
+   "vendor": "Liquid AI",
+   "quant": "Q4_K_M (Ollama library)",
+   "params": "1.7B (tri-hybrid)",
+   "think_switch": "flag",
+   "reasoning": false,
+   "cls": "New",
+   "released": "2026-10-23",
+   "release_url": "https://huggingface.co/api/models/LiquidAI/LFM3-1.7B",
+   "library_url": "https://ollama.com/library/lfm3",
+   "licence": "LFM Open License v1.0",
+   "gated": false,
+   "requires_ollama": "0.40.13",
+   "placement": "local",
+   "wave_a_judge": null,
+   "arms": [
+    "T0",
+    "T07"
+   ],
+   "priority": 1,
+   "evidence": {
+    "ollama_downloads": "185.4K",
+    "hf_downloads_30d": 146483,
+    "hf_downloads_all": 273653,
+    "hf_likes": 1488
+   },
+   "risk": "1.7B model; the vendor does not recommend it for complex reasoning, so it may fail rule c.",
+   "manifest_bytes": 1099638463,
+   "model_layer_bytes": 1099627808
+  }
+ }
+}

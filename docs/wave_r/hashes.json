@@ -1,0 +1,9 @@
+{
+ "waveB_hashes_json": "51d17434ee3eb5ed0cc97911b60aa2a089b77addb5211e75f0e52016802fad2b",
+ "code": {
+  "src/waver.py": "a02ab77b07dbf204ae681d2b4fe3fbe82c3c40c7d39eeb97e97f62f6ca91ed32",
+  "src/waver_analysis.py": "d4ad971f807b441d270a4415ab6e678562f77349f7096467c052a7bd511e07ac"
+ },
+ "roster": "5b6cb1dbaa664f3f6c2321c4c9518f6ec84b8c975c17c37f7c1371f2e8ea9b3d",
+ "candidates": "44ff3d283edde5552dc1ef5bf64791f2e392d9beb7c7f27471d29bf23ae0fe7a"
+}

@@ -1,0 +1,1962 @@
+{
+ "read_on": "2026-12-19",
+ "population": "every model family on pages 1 to 5 of https://ollama.com/search?o=newest on 19 Dec 2026 (98 families), the listing's own 'newest' order. The last family on page 5, deepseek-ocr, was released on 17 Oct 2025 (Hugging Face createdAt), before the start of the twelve-month Current window (19 Dec 2025). Snapshots p1.html (page 1) and h2.html to h10.html (pages 2 to 10, fetched with the listing's own pagination request) were saved; pages 6 to 10 were saved but not screened. They are not redistributed; their sha256 values are listed below.",
+ "snapshot_sha256": {
+  "p1.html": "bfe65aff820497f37221aa11862d25acd91d471b7392546be148c8885d94327b",
+  "h10.html": "61c2bb38ceb16dc0823d8b7e1aa6cbcc78761a7b018c05950a68af0f93017cea",
+  "h2.html": "60c830d76b813553a65d02eb132269ebe45a6a3b595997545da7605271864388",
+  "h3.html": "2b76cc28f5228e6b15b1a29b480e8a778bb6610fb85d40d8748711bd316e1a8a",
+  "h4.html": "60c1605165b7298e9921348a26c08aadd5a9cebd78c35d824b9ab5396a575dd4",
+  "h5.html": "f4e931a1060100cc53f3b4d19d09ddea7ef1a793842c8e7f5b83a1963a938757",
+  "h6.html": "94cac8163f97fbf9ed339d3bc2f9180110bb935a8e6bb35f01242f6c80b72e2c",
+  "h7.html": "ee93383d378d981aa8f08679edbdf121194fa5169cf79c6515619ab8787ed2a3",
+  "h8.html": "b62dbc3e92d3a15b7d8c5bc662e5bde6d8f5cd0ae40640a7ce39f90ee8d73efb",
+  "h9.html": "3f9af29080edb663f5c7915dda3d3d2de73f9dc656f81697803800811bd6a7bc"
+ },
+ "sources": {
+  "ollama_pulls": "family-wide download count on the Ollama listing and library page",
+  "released": "Hugging Face createdAt of the vendor repository (release_source says otherwise where no repository exists)",
+  "fit": "the tags page and registry manifests: a build at 4 bits or more of at most 30 GB (Kaggle, two T4s) or at most 4.5 GB (laptop, 6 GB GPU), with the minimum Ollama version in its config at or below 0.40.22",
+  "category": "the listing description and library page (chat, coding, decision, embedding, medical, ocr, safety, translation, audio_omni, vision_only, cloud_only, other); assigned by the screen, recorded here"
+ },
+ "eligibility": [
+  "category chat (a general instruction or chat model answering in free text)",
+  "a build that fits the tier and runs on Ollama 0.40.22",
+  "thinking can be switched off, the model has none, or the library page does not say (unknown); unknown is settled by rule d in the DRY (Wave R arms are thinking-off only)",
+  "not a family (listing entry) that holds a Wave B judge, and not built on a Wave B judge's model; applied to the whole family, not build by build"
+ ],
+ "slots_in_order": [
+  "Kaggle New: released after the Wave A window ended (3 Sep 2026, 00:48 UTC); the eligible Kaggle-fit model with the most Ollama pulls",
+  "Laptop New: released after the Wave A window ended (3 Sep 2026, 00:48 UTC); the eligible laptop-fit model with the most Ollama pulls",
+  "Kaggle Current: released 19 Dec 2025 to 3 Sep 2026, vendor with no judge in Waves A or B; the eligible Kaggle-fit model with the most Ollama pulls",
+  "Kaggle Anchor: among eligible Kaggle-fit families of a model series that has a Wave A judge, the newest release that serves a build at the parameter count of that Wave A judge (series: see anchor.definition)"
+ ],
+ "vendor_rule": "no two Wave R judges from one vendor; slots are filled in the order above",
+ "rule_timing": "The slots, eligibility and vendor rules were written on 19 Dec 2026 after the figures were read, and before any Wave R model call. Hugging Face figures are reported only, except that Hugging Face 30-day downloads would break a tie in rounded Ollama pulls (none arose). No judge is added or replaced after the tag waveR-prereg; a judge that fails admission leaves its slot empty.",
+ "candidates": [
+  {
+   "family": "muse-glimmer-1.5",
+   "vendor": "Meta",
+   "category": "coding",
+   "ollama_pulls": 11400,
+   "released": "2026-12-10",
+   "release_source": "Hugging Face createdAt, repo meta-models/Muse-Glimmer-1.5-30B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category coding",
+    "needs Ollama 0.40.25"
+   ],
+   "hf_downloads_30d": 4645,
+   "hf_likes": 748,
+   "fate": "ineligible: category coding; needs Ollama 0.40.25"
+  },
+  {
+   "family": "molmoweb2",
+   "vendor": "Ai2",
+   "category": "vision_only",
+   "ollama_pulls": 8571,
+   "released": "2026-11-30",
+   "release_source": "Hugging Face createdAt, repo allenai/molmoweb2_9B",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.5-9B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category vision_only"
+   ],
+   "hf_downloads_30d": 2315,
+   "hf_likes": 12,
+   "fate": "ineligible: category vision_only"
+  },
+  {
+   "family": "nemotron-3.5-decision",
+   "vendor": "NVIDIA",
+   "category": "decision",
+   "ollama_pulls": 20600,
+   "released": "2026-11-06",
+   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+   "thinking": "none",
+   "base_model": "nvidia/Nemotron-Labs-Diffusion-8B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 5885,
+   "hf_likes": 232,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "clef-2",
+   "vendor": "Cloudflare",
+   "category": "decision",
+   "ollama_pulls": 64000,
+   "released": "2026-12-08",
+   "release_source": "Hugging Face createdAt, repo Cloudflare/clef-2",
+   "thinking": "none",
+   "base_model": "Qwen4-35B-A3B (library page: built on)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision",
+    "built on a Wave B judge model (Qwen4-35B-A3B (library page: built on))"
+   ],
+   "hf_downloads_30d": 4414,
+   "hf_likes": 555,
+   "fate": "ineligible: category decision; built on a Wave B judge model (Qwen4-35B-A3B (library page: built on))"
+  },
+  {
+   "family": "flint-1.1",
+   "vendor": "Recursive",
+   "category": "coding",
+   "ollama_pulls": 41600,
+   "released": "2026-12-02",
+   "release_source": "Hugging Face createdAt, repo RecursiveSI/flint-v1.1",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 8624,
+   "hf_likes": 414,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "molmo3",
+   "vendor": "Ai2",
+   "category": "other",
+   "ollama_pulls": 117000,
+   "released": "2026-11-24",
+   "release_source": "Hugging Face createdAt, repo allenai/Molmo3-4B",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3-4B-Instruct-2507 (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category other",
+    "built on a Wave B judge model (Qwen/Qwen3-4B-Instruct-2507 (HF base_model:finetune))"
+   ],
+   "hf_downloads_30d": 18045,
+   "hf_likes": 109,
+   "fate": "ineligible: category other; built on a Wave B judge model (Qwen/Qwen3-4B-Instruct-2507 (HF base_model:finetune))"
+  },
+  {
+   "family": "embeddinggemma-biomed",
+   "vendor": "Google DeepMind",
+   "category": "embedding",
+   "ollama_pulls": 5601,
+   "released": "2026-11-20",
+   "release_source": "Hugging Face createdAt, repo google/embeddinggemma-biomed",
+   "thinking": "none",
+   "base_model": "google/embeddinggemma-2 (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category embedding"
+   ],
+   "hf_downloads_30d": 1133,
+   "hf_likes": 168,
+   "fate": "ineligible: category embedding"
+  },
+  {
+   "family": "medgemma2",
+   "vendor": "Google DeepMind",
+   "category": "medical",
+   "ollama_pulls": 75000,
+   "released": "2026-12-01",
+   "release_source": "Hugging Face createdAt, repo google/medgemma-2-E4B-it",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category medical"
+   ],
+   "hf_downloads_30d": 20546,
+   "hf_likes": 1022,
+   "fate": "ineligible: category medical"
+  },
+  {
+   "family": "ergo",
+   "vendor": "Amazon",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-11-23",
+   "release_source": "Hugging Face createdAt, repo Amazon-FMR/Ergo",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 73533,
+   "hf_likes": 3325,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "glm-5.4",
+   "vendor": "Z.ai",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": null,
+   "release_source": null,
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": null,
+   "hf_likes": null,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "inkling-2-mini",
+   "vendor": "Thinking Machines",
+   "category": "chat",
+   "ollama_pulls": 589700,
+   "released": "2026-11-17",
+   "release_source": "Hugging Face createdAt, repo thinkingmachines/Inkling-2-Mini",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [],
+   "hf_downloads_30d": 561240,
+   "hf_likes": 4644,
+   "fate": "selected: Kaggle New (most Ollama pulls among eligible New Kaggle models)"
+  },
+  {
+   "family": "hy4",
+   "vendor": "Tencent",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-10-29",
+   "release_source": "Hugging Face createdAt, repo tencent/Hy4",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 15430,
+   "hf_likes": 202,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "d3.1-nano",
+   "vendor": "vLLM Semantic Router (Semantic Router Labs)",
+   "category": "decision",
+   "ollama_pulls": 5058,
+   "released": "2026-11-12",
+   "release_source": "Hugging Face createdAt, repo vllm-sr/d3.1-nano",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.5-2B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 1860,
+   "hf_likes": 11,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "inkling-2-small",
+   "vendor": "Thinking Machines",
+   "category": "chat",
+   "ollama_pulls": 1000000,
+   "released": "2026-11-04",
+   "release_source": "Hugging Face createdAt, repo thinkingmachines/Inkling-2-Small",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": false,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   ],
+   "hf_downloads_30d": 229980,
+   "hf_likes": 758,
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+  },
+  {
+   "family": "ripple-preview",
+   "vendor": "Ricursive Intelligence",
+   "category": "coding",
+   "ollama_pulls": 237700,
+   "released": "2026-11-04",
+   "release_source": "Hugging Face createdAt, repo ricursiveAI/Ripple-65B-Preview",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 7034,
+   "hf_likes": 573,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "autotrust-jev",
+   "vendor": "AutoTrust",
+   "category": "decision",
+   "ollama_pulls": 132600,
+   "released": "2026-09-23",
+   "release_source": "Hugging Face createdAt, repo autotrust/AutoTrust-Decider-Mini-9B",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.5-9B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 12881,
+   "hf_likes": 107,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "kimi-k3.1-pro",
+   "vendor": "Moonshot AI",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-11-02",
+   "release_source": "Hugging Face createdAt, repo moonshotai/Kimi-K3.1-Pro",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 181506,
+   "hf_likes": 2419,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "pplx-decider-flash",
+   "vendor": "Perplexity",
+   "category": "decision",
+   "ollama_pulls": 91700,
+   "released": "2026-10-15",
+   "release_source": "Hugging Face createdAt, repo perplexity-ai/pplx-decider-flash-v1.2",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.5-4B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 4486,
+   "hf_likes": 81,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "mimo-v2.6",
+   "vendor": "Xiaomi",
+   "category": "coding",
+   "ollama_pulls": 261900,
+   "released": "2026-09-21",
+   "release_source": "Hugging Face createdAt, repo XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+   "thinking": "unknown",
+   "base_model": "Qwen/Qwen3.5-9B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 23537,
+   "hf_likes": 722,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "lfm3",
+   "vendor": "Liquid AI",
+   "category": "chat",
+   "ollama_pulls": 185400,
+   "released": "2026-10-23",
+   "release_source": "Hugging Face createdAt, repo LiquidAI/LFM3-1.7B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [],
+   "hf_downloads_30d": 146483,
+   "hf_likes": 1488,
+   "fate": "selected: laptop New (most Ollama pulls among eligible New laptop models; second among New Kaggle models, behind inkling-2-mini)"
+  },
+  {
+   "family": "lfm3-audio",
+   "vendor": "Liquid AI",
+   "category": "audio_omni",
+   "ollama_pulls": 91200,
+   "released": "2026-09-08",
+   "release_source": "Hugging Face createdAt, repo LiquidAI/LFM3-Audio-2B",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category audio_omni"
+   ],
+   "hf_downloads_30d": 17276,
+   "hf_likes": 282,
+   "fate": "ineligible: category audio_omni"
+  },
+  {
+   "family": "lfm3-omni",
+   "vendor": "Liquid AI",
+   "category": "audio_omni",
+   "ollama_pulls": 128600,
+   "released": "2026-10-21",
+   "release_source": "Hugging Face createdAt, repo LiquidAI/LFM3-Omni-2B",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category audio_omni"
+   ],
+   "hf_downloads_30d": 26701,
+   "hf_likes": 591,
+   "fate": "ineligible: category audio_omni"
+  },
+  {
+   "family": "lfm3-vl",
+   "vendor": "Liquid AI",
+   "category": "other",
+   "ollama_pulls": 108900,
+   "released": "2026-10-19",
+   "release_source": "Hugging Face createdAt, repo LiquidAI/LFM3-VL-2B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category other"
+   ],
+   "hf_downloads_30d": 41012,
+   "hf_likes": 317,
+   "fate": "ineligible: category other"
+  },
+  {
+   "family": "d3",
+   "vendor": "vLLM Semantic Router (Semantic Router Labs)",
+   "category": "decision",
+   "ollama_pulls": 247000,
+   "released": "2026-10-10",
+   "release_source": "Hugging Face createdAt, repo vllm-sr/d3",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.8-27B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 2714,
+   "hf_likes": 285,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "phonon",
+   "vendor": "Gradium",
+   "category": "audio_omni",
+   "ollama_pulls": 215500,
+   "released": "2026-10-19",
+   "release_source": "Hugging Face createdAt, repo gradium/phonon-31m-en",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category audio_omni"
+   ],
+   "hf_downloads_30d": 504503,
+   "hf_likes": 222,
+   "fate": "ineligible: category audio_omni"
+  },
+  {
+   "family": "minimax-m3.1-flash",
+   "vendor": "MiniMax",
+   "category": "cloud_only",
+   "ollama_pulls": 976000,
+   "released": "2026-10-17",
+   "release_source": "Hugging Face createdAt, repo MiniMaxAI/MiniMax-M3.1-Flash",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 62586,
+   "hf_likes": 596,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "flint",
+   "vendor": "Recursive",
+   "category": "coding",
+   "ollama_pulls": 159000,
+   "released": "2026-10-21",
+   "release_source": "Hugging Face createdAt, repo RecursiveSI/flint",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 22370,
+   "hf_likes": 1260,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "d1-omni",
+   "vendor": "Liquid AI",
+   "category": "decision",
+   "ollama_pulls": 132500,
+   "released": "2026-10-05",
+   "release_source": "Hugging Face createdAt, repo LiquidAI/d1-omni-600M",
+   "thinking": "none",
+   "base_model": "LiquidAI/LFM2.5-Encoder-350M (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 3503,
+   "hf_likes": 183,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "bonsai-2",
+   "vendor": "Prism ML",
+   "category": "chat",
+   "ollama_pulls": 313300,
+   "released": "2026-09-23",
+   "release_source": "Hugging Face createdAt, repo prism-ml/Ternary-Bonsai-2-9B-gguf",
+   "thinking": "unknown",
+   "base_model": "Qwen/Qwen3.5-9B (HF base_model:quantized)",
+   "kaggle_fit": false,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   ],
+   "hf_downloads_30d": 2785330,
+   "hf_likes": 251,
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+  },
+  {
+   "family": "beam",
+   "vendor": "Reflection",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-10-07",
+   "release_source": "Hugging Face createdAt, repo reflection/Beam-1.0-501B-A23B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 13936,
+   "hf_likes": 350,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "muse-spark-open",
+   "vendor": "Meta",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-09-15",
+   "release_source": "Hugging Face createdAt, repo meta-models/Muse-Spark-Open-816B-A42B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 8978,
+   "hf_likes": 777,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "pplx-decider",
+   "vendor": "Perplexity",
+   "category": "decision",
+   "ollama_pulls": 94100,
+   "released": "2026-10-01",
+   "release_source": "Hugging Face createdAt, repo perplexity-ai/pplx-decider-v1-27b",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.8-27B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 4679,
+   "hf_likes": 142,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "d1",
+   "vendor": "Liquid AI",
+   "category": "decision",
+   "ollama_pulls": 164100,
+   "released": "2026-10-05",
+   "release_source": "Hugging Face createdAt, repo LiquidAI/d1-3B",
+   "thinking": "none",
+   "base_model": "LiquidAI/LFM2.5-VL-3B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 8754,
+   "hf_likes": 495,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "kev",
+   "vendor": "Jared Palmer",
+   "category": "decision",
+   "ollama_pulls": 78800,
+   "released": "2026-09-19",
+   "release_source": "Hugging Face createdAt, repo jaredpalmer/kev-4b",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.5-4B-Base (HF base_model:adapter)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 8446,
+   "hf_likes": 216,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "nimble-v3",
+   "vendor": "Bespoke Labs",
+   "category": "decision",
+   "ollama_pulls": 64500,
+   "released": "2026-09-30",
+   "release_source": "Hugging Face createdAt, repo bespokelabs/Bespoke-Nimble-9B-v3",
+   "thinking": "unknown",
+   "base_model": "Qwen/Qwen3.5-9B (HF base_model:adapter)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 223,
+   "hf_likes": 16,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "nemotron-3.5-bolt",
+   "vendor": "NVIDIA",
+   "category": "chat",
+   "ollama_pulls": 155500,
+   "released": "2026-10-05",
+   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+   "thinking": "switchable",
+   "base_model": "google/gemma-4-E4B-it (HF base_model:finetune)",
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "built on a Wave B judge model (google/gemma-4-E4B-it (HF base_model:finetune))"
+   ],
+   "hf_downloads_30d": 25363,
+   "hf_likes": 98,
+   "fate": "ineligible: built on a Wave B judge model (google/gemma-4-E4B-it (HF base_model:finetune))"
+  },
+  {
+   "family": "mistral-large-4",
+   "vendor": "Mistral AI",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-09-30",
+   "release_source": "Hugging Face createdAt, repo mistralai/Mistral-Large-4-1T-A52B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 686551,
+   "hf_likes": 1694,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "embeddinggemma-2",
+   "vendor": "Google DeepMind",
+   "category": "embedding",
+   "ollama_pulls": 362800,
+   "released": "2026-09-14",
+   "release_source": "Hugging Face createdAt, repo google/embeddinggemma-2",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category embedding"
+   ],
+   "hf_downloads_30d": 222224,
+   "hf_likes": 3375,
+   "fate": "ineligible: category embedding"
+  },
+  {
+   "family": "strands-decider",
+   "vendor": "Strands Agents",
+   "category": "decision",
+   "ollama_pulls": 155800,
+   "released": "2026-10-09",
+   "release_source": "Hugging Face createdAt, repo StrandsAgents/strands-decider-2B-qwen3.5-v1-2610",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.5-2B-Base (HF base_model:adapter)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 8654,
+   "hf_likes": 20,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "clef-flash",
+   "vendor": "Cloudflare",
+   "category": "decision",
+   "ollama_pulls": 152100,
+   "released": "2026-09-30",
+   "release_source": "Hugging Face createdAt, repo Cloudflare/clef-flash",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.5-9B",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 29860,
+   "hf_likes": 917,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "clef",
+   "vendor": "Cloudflare",
+   "category": "decision",
+   "ollama_pulls": 190700,
+   "released": "2026-09-30",
+   "release_source": "Hugging Face createdAt, repo Cloudflare/clef",
+   "thinking": "none",
+   "base_model": "Qwen/Qwen3.8-27B",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 27467,
+   "hf_likes": 2358,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "laya",
+   "vendor": "Convai Innovations",
+   "category": "decision",
+   "ollama_pulls": 77600,
+   "released": "2026-09-18",
+   "release_source": "Hugging Face createdAt, repo convaiinnovations/laya",
+   "thinking": "none",
+   "base_model": "ModernBERT-large (library page: fine-tuned from)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 20681,
+   "hf_likes": 5926,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "tev1",
+   "vendor": "Together AI",
+   "category": "decision",
+   "ollama_pulls": 253800,
+   "released": "2026-09-23",
+   "release_source": "Hugging Face createdAt, repo togethercomputer/Tev1-4B-experimental",
+   "thinking": "switchable",
+   "base_model": "Qwen/Qwen3.5-4B (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 1717,
+   "hf_likes": 41,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "nimble",
+   "vendor": "Bespoke Labs",
+   "category": "decision",
+   "ollama_pulls": 161700,
+   "released": "2026-09-18",
+   "release_source": "Hugging Face createdAt, repo bespokelabs/Bespoke-Nimble-9B",
+   "thinking": "unknown",
+   "base_model": "Qwen/Qwen3.5-9B (HF base_model:adapter)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category decision"
+   ],
+   "hf_downloads_30d": 2443,
+   "hf_likes": 256,
+   "fate": "ineligible: category decision"
+  },
+  {
+   "family": "nemotron-3.5-super",
+   "vendor": "NVIDIA",
+   "category": "chat",
+   "ollama_pulls": 81600,
+   "released": "2026-10-12",
+   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": false,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   ],
+   "hf_downloads_30d": 77133,
+   "hf_likes": 153,
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+  },
+  {
+   "family": "mimo-v2.6-flash",
+   "vendor": "Xiaomi",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-09-21",
+   "release_source": "Hugging Face createdAt, repo XiaomiMiMo/MiMo-V2.6-Flash-RL",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 46909,
+   "hf_likes": 600,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "mimo-v2.6-pro",
+   "vendor": "Xiaomi",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-09-21",
+   "release_source": "Hugging Face createdAt, repo XiaomiMiMo/MiMo-V2.6-Pro-RL",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 35184,
+   "hf_likes": 826,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "deepseek-v4.1-flash",
+   "vendor": "DeepSeek",
+   "category": "coding",
+   "ollama_pulls": 1000000,
+   "released": "2026-12-12",
+   "release_source": "Hugging Face createdAt, repo deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 110420,
+   "hf_likes": 4048,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "qwen3.8-flash-next",
+   "vendor": "Alibaba (Qwen)",
+   "category": "chat",
+   "ollama_pulls": 348100,
+   "released": "2026-08-24",
+   "release_source": "Hugging Face createdAt, repo Qwen/Qwen3.8-Flash-Next",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": false,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   ],
+   "hf_downloads_30d": 268076,
+   "hf_likes": 7527,
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+  },
+  {
+   "family": "glm-5.3-flash",
+   "vendor": "Z.ai",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-08-25",
+   "release_source": "Hugging Face createdAt, repo zai-org/GLM-5.3-Flash",
+   "thinking": "always_on",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only",
+    "thinking cannot be switched off"
+   ],
+   "hf_downloads_30d": 3454782,
+   "hf_likes": 3334,
+   "fate": "ineligible: category cloud_only; thinking cannot be switched off"
+  },
+  {
+   "family": "qwen4",
+   "vendor": "Alibaba (Qwen)",
+   "category": "chat",
+   "ollama_pulls": 1800000,
+   "released": "2026-12-03",
+   "release_source": "Hugging Face createdAt, repo Qwen/Qwen4-35B-A3B",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "the family holds Wave B judge qwen4:35b-a3b-q4_K_M"
+   ],
+   "hf_downloads_30d": 423983,
+   "hf_likes": 10720,
+   "fate": "ineligible: the family holds Wave B judge qwen4:35b-a3b-q4_K_M (Kaggle-fit: Wave B runs it split on Kaggle)"
+  },
+  {
+   "family": "ornith-1.5",
+   "vendor": "Ornith (ornith-ai)",
+   "category": "other",
+   "ollama_pulls": 622100,
+   "released": "2026-08-18",
+   "release_source": "Hugging Face createdAt, repo ornith-ai/Ornith-1.5-35B-A3B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category other"
+   ],
+   "hf_downloads_30d": 320553,
+   "hf_likes": 984,
+   "fate": "ineligible: category other"
+  },
+  {
+   "family": "glm-5.3",
+   "vendor": "Z.ai",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-08-25",
+   "release_source": "Hugging Face createdAt, repo zai-org/GLM-5.3",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 658289,
+   "hf_likes": 2644,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "granite4.2",
+   "vendor": "IBM",
+   "category": "chat",
+   "ollama_pulls": 424100,
+   "released": "2026-08-07",
+   "release_source": "Hugging Face createdAt, repo ibm-granite/granite-4.2-8b",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [],
+   "hf_downloads_30d": 74571,
+   "hf_likes": 141,
+   "fate": "eligible Current, fewer Ollama pulls than nemotron-3.5-lightning"
+  },
+  {
+   "family": "qwen3.8",
+   "vendor": "Alibaba (Qwen)",
+   "category": "chat",
+   "ollama_pulls": 9200000,
+   "released": "2026-08-05",
+   "release_source": "Hugging Face createdAt, repo Qwen/Qwen3.8-27B",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [],
+   "hf_downloads_30d": 3495870,
+   "hf_likes": 21597,
+   "fate": "selected: Kaggle Anchor (newest release of a family with a Wave A judge, at that judge's size: Wave A qwen3.8-27b-hf)"
+  },
+  {
+   "family": "nemotron-3.5-lightning",
+   "vendor": "NVIDIA",
+   "category": "chat",
+   "ollama_pulls": 1000000,
+   "released": "2026-08-01",
+   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [],
+   "hf_downloads_30d": 146276,
+   "hf_likes": 278,
+   "fate": "selected: Kaggle Current (most Ollama pulls among eligible Current models after lfm2, whose vendor Liquid AI already holds the laptop slot)"
+  },
+  {
+   "family": "muse-glimmer",
+   "vendor": "Meta",
+   "category": "chat",
+   "ollama_pulls": 543200,
+   "released": "2026-08-09",
+   "release_source": "Hugging Face createdAt, repo meta-models/Muse-Glimmer-30B",
+   "thinking": "unknown",
+   "base_model": "Muse Spark (library page: distilled from)",
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [],
+   "hf_downloads_30d": 158555,
+   "hf_likes": 2183,
+   "fate": "vendor has a judge in Waves A or B: not Current; Anchor: no Wave A judge in the Muse series"
+  },
+  {
+   "family": "kimi-k3",
+   "vendor": "Moonshot AI",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-06-13",
+   "release_source": "Hugging Face createdAt, repo moonshotai/Kimi-K3",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 349771,
+   "hf_likes": 11909,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "laguna-s-2.1",
+   "vendor": "Poolside",
+   "category": "coding",
+   "ollama_pulls": 231300,
+   "released": "2026-07-13",
+   "release_source": "Hugging Face createdAt, repo poolside/Laguna-S-2.1",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 18360,
+   "hf_likes": 1052,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "laguna-xs-2.1",
+   "vendor": "Poolside",
+   "category": "coding",
+   "ollama_pulls": 198800,
+   "released": "2026-06-20",
+   "release_source": "Hugging Face createdAt, repo poolside/Laguna-XS-2.1",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 12382,
+   "hf_likes": 277,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "ornith",
+   "vendor": "Ornith (ornith-ai)",
+   "category": "coding",
+   "ollama_pulls": 879800,
+   "released": "2026-06-21",
+   "release_source": "Hugging Face createdAt, repo ornith-ai/Ornith-1.0-9B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 760002,
+   "hf_likes": 563,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "north-mini-code-1.0",
+   "vendor": "Cohere",
+   "category": "coding",
+   "ollama_pulls": 118200,
+   "released": "2026-06-05",
+   "release_source": "Hugging Face createdAt, repo CohereLabs/North-Mini-Code-1.0",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 8319,
+   "hf_likes": 598,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "glm-5.2",
+   "vendor": "Z.ai",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-06-16",
+   "release_source": "Hugging Face createdAt, repo zai-org/GLM-5.2",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 1255540,
+   "hf_likes": 5109,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "kimi-k2.7-code",
+   "vendor": "Moonshot AI",
+   "category": "cloud_only",
+   "ollama_pulls": 256000,
+   "released": "2026-06-11",
+   "release_source": "Hugging Face createdAt, repo moonshotai/Kimi-K2.7-Code",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 74210,
+   "hf_likes": 1419,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "nemotron-3-ultra",
+   "vendor": "NVIDIA",
+   "category": "cloud_only",
+   "ollama_pulls": 256000,
+   "released": "2026-06-03",
+   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 304366,
+   "hf_likes": 436,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "lfm2.5",
+   "vendor": "Liquid AI",
+   "category": "chat",
+   "ollama_pulls": 466700,
+   "released": "2026-05-28",
+   "release_source": "Hugging Face createdAt, repo LiquidAI/LFM2.5-8B-A1B",
+   "thinking": "always_on",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "thinking cannot be switched off"
+   ],
+   "hf_downloads_30d": 28495,
+   "hf_likes": 813,
+   "fate": "ineligible: thinking cannot be switched off"
+  },
+  {
+   "family": "minimax-m3",
+   "vendor": "MiniMax",
+   "category": "cloud_only",
+   "ollama_pulls": 500000,
+   "released": "2026-06-02",
+   "release_source": "Hugging Face createdAt, repo MiniMaxAI/MiniMax-M3",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 403054,
+   "hf_likes": 1333,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "minicpm-v4.5",
+   "vendor": "OpenBMB",
+   "category": "other",
+   "ollama_pulls": 107200,
+   "released": "2025-08-24",
+   "release_source": "Hugging Face createdAt, repo openbmb/MiniCPM-V-4_5",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category other"
+   ],
+   "hf_downloads_30d": 72237,
+   "hf_likes": 728,
+   "fate": "ineligible: category other"
+  },
+  {
+   "family": "minicpm-v4.6",
+   "vendor": "OpenBMB",
+   "category": "other",
+   "ollama_pulls": 139900,
+   "released": "2026-04-13",
+   "release_source": "Hugging Face createdAt, repo openbmb/MiniCPM-V-4.6",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category other"
+   ],
+   "hf_downloads_30d": 148124,
+   "hf_likes": 900,
+   "fate": "ineligible: category other"
+  },
+  {
+   "family": "granite4.1-guardian",
+   "vendor": "IBM",
+   "category": "safety",
+   "ollama_pulls": 73700,
+   "released": "2026-04-16",
+   "release_source": "Hugging Face createdAt, repo ibm-granite/granite-guardian-4.1-8b",
+   "thinking": "switchable",
+   "base_model": "ibm-granite/granite-4.1-8b (HF base_model:finetune)",
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category safety"
+   ],
+   "hf_downloads_30d": 9882,
+   "hf_likes": 55,
+   "fate": "ineligible: category safety"
+  },
+  {
+   "family": "mistral-medium-3.5",
+   "vendor": "Mistral AI",
+   "category": "chat",
+   "ollama_pulls": 462900,
+   "released": "2026-03-31",
+   "release_source": "Hugging Face createdAt, repo mistralai/Mistral-Medium-3.5-128B",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": false,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   ],
+   "hf_downloads_30d": 17729,
+   "hf_likes": 489,
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+  },
+  {
+   "family": "granite4.1",
+   "vendor": "IBM",
+   "category": "chat",
+   "ollama_pulls": 784900,
+   "released": "2026-04-06",
+   "release_source": "Hugging Face createdAt, repo ibm-granite/granite-4.1-8b",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [],
+   "hf_downloads_30d": 19056,
+   "hf_likes": 257,
+   "fate": "eligible Current, fewer Ollama pulls than nemotron-3.5-lightning"
+  },
+  {
+   "family": "nemotron3",
+   "vendor": "NVIDIA",
+   "category": "audio_omni",
+   "ollama_pulls": 808900,
+   "released": "2026-04-20",
+   "release_source": "Hugging Face createdAt, repo nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category audio_omni"
+   ],
+   "hf_downloads_30d": 101251,
+   "hf_likes": 450,
+   "fate": "ineligible: category audio_omni"
+  },
+  {
+   "family": "deepseek-v4-pro",
+   "vendor": "DeepSeek",
+   "category": "cloud_only",
+   "ollama_pulls": 1000000,
+   "released": "2026-04-22",
+   "release_source": "Hugging Face createdAt, repo deepseek-ai/DeepSeek-V4-Pro",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 158663,
+   "hf_likes": 5668,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "laguna-xs.2",
+   "vendor": "Poolside",
+   "category": "coding",
+   "ollama_pulls": 69900,
+   "released": "2026-04-23",
+   "release_source": "Hugging Face createdAt, repo poolside/Laguna-XS.2",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 14156,
+   "hf_likes": 320,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "qwen3.6",
+   "vendor": "Alibaba (Qwen)",
+   "category": "chat",
+   "ollama_pulls": 8300000,
+   "released": "2026-04-15",
+   "release_source": "Hugging Face createdAt, repo Qwen/Qwen3.6-35B-A3B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [],
+   "hf_downloads_30d": 3262191,
+   "hf_likes": 3259,
+   "fate": "vendor has a judge in Waves A or B: not Current; Anchor: older than qwen3.8"
+  },
+  {
+   "family": "medgemma1.5",
+   "vendor": "Google DeepMind",
+   "category": "medical",
+   "ollama_pulls": 267500,
+   "released": "2026-01-07",
+   "release_source": "Hugging Face createdAt, repo google/medgemma-1.5-4b-it",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category medical"
+   ],
+   "hf_downloads_30d": 115951,
+   "hf_likes": 1278,
+   "fate": "ineligible: category medical"
+  },
+  {
+   "family": "medgemma",
+   "vendor": "Google DeepMind",
+   "category": "medical",
+   "ollama_pulls": 536800,
+   "released": "2025-05-19",
+   "release_source": "Hugging Face createdAt, repo google/medgemma-4b-it",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category medical"
+   ],
+   "hf_downloads_30d": 285344,
+   "hf_likes": 1215,
+   "fate": "ineligible: category medical"
+  },
+  {
+   "family": "kimi-k2.6",
+   "vendor": "Moonshot AI",
+   "category": "cloud_only",
+   "ollama_pulls": 256000,
+   "released": "2026-04-14",
+   "release_source": "Hugging Face createdAt, repo moonshotai/Kimi-K2.6",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category cloud_only"
+   ],
+   "hf_downloads_30d": 125597,
+   "hf_likes": 1631,
+   "fate": "ineligible: category cloud_only"
+  },
+  {
+   "family": "nemotron-cascade-2",
+   "vendor": "NVIDIA",
+   "category": "chat",
+   "ollama_pulls": 218300,
+   "released": "2026-03-18",
+   "release_source": "Hugging Face createdAt, repo nvidia/Nemotron-Cascade-2-30B-A3B",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [],
+   "hf_downloads_30d": 7086,
+   "hf_likes": 532,
+   "fate": "eligible Current, fewer Ollama pulls than nemotron-3.5-lightning"
+  },
+  {
+   "family": "gemma4",
+   "vendor": "Google DeepMind",
+   "category": "chat",
+   "ollama_pulls": 31700000,
+   "released": "2026-03-02",
+   "release_source": "Hugging Face createdAt, repo google/gemma-4-E4B-it",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "the family holds Wave B judge gemma4:e4b"
+   ],
+   "hf_downloads_30d": 3304410,
+   "hf_likes": 2131,
+   "fate": "ineligible: the family holds Wave B judge gemma4:e4b"
+  },
+  {
+   "family": "lfm2",
+   "vendor": "Liquid AI",
+   "category": "chat",
+   "ollama_pulls": 1200000,
+   "released": "2026-02-24",
+   "release_source": "Hugging Face createdAt, repo LiquidAI/LFM2-24B-A2B",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [],
+   "hf_downloads_30d": 5594,
+   "hf_likes": 363,
+   "fate": "eligible Current with the most pulls, but its vendor (Liquid AI) already holds the laptop New slot"
+  },
+  {
+   "family": "nemotron-3-super",
+   "vendor": "NVIDIA",
+   "category": "chat",
+   "ollama_pulls": 3100000,
+   "released": "2026-03-10",
+   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": false,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   ],
+   "hf_downloads_30d": 733969,
+   "hf_likes": 431,
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+  },
+  {
+   "family": "qwen3.5",
+   "vendor": "Alibaba (Qwen)",
+   "category": "chat",
+   "ollama_pulls": 30400000,
+   "released": "2026-02-27",
+   "release_source": "Hugging Face createdAt, repo Qwen/Qwen3.5-9B",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [],
+   "hf_downloads_30d": 3766210,
+   "hf_likes": 2544,
+   "fate": "vendor has a judge in Waves A or B: not Current; Anchor: older than qwen3.8"
+  },
+  {
+   "family": "glm-ocr",
+   "vendor": "Z.ai",
+   "category": "ocr",
+   "ollama_pulls": 9700000,
+   "released": "2026-01-30",
+   "release_source": "Hugging Face createdAt, repo zai-org/GLM-OCR",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category ocr"
+   ],
+   "hf_downloads_30d": 2183170,
+   "hf_likes": 2252,
+   "fate": "ineligible: category ocr"
+  },
+  {
+   "family": "lfm2.5-thinking",
+   "vendor": "Liquid AI",
+   "category": "chat",
+   "ollama_pulls": 1300000,
+   "released": "2026-01-20",
+   "release_source": "Hugging Face createdAt, repo LiquidAI/LFM2.5-1.2B-Thinking",
+   "thinking": "always_on",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "thinking cannot be switched off"
+   ],
+   "hf_downloads_30d": 7970,
+   "hf_likes": 409,
+   "fate": "ineligible: thinking cannot be switched off"
+  },
+  {
+   "family": "glm-4.7-flash",
+   "vendor": "Z.ai",
+   "category": "chat",
+   "ollama_pulls": 2300000,
+   "released": "2026-01-19",
+   "release_source": "Hugging Face createdAt, repo zai-org/GLM-4.7-Flash",
+   "thinking": "unknown",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [],
+   "hf_downloads_30d": 639737,
+   "hf_likes": 1868,
+   "fate": "vendor has a judge in Waves A or B: not Current; Anchor: older than qwen3.8"
+  },
+  {
+   "family": "translategemma",
+   "vendor": "Google DeepMind",
+   "category": "translation",
+   "ollama_pulls": 3100000,
+   "released": "2026-01-12",
+   "release_source": "Hugging Face createdAt, repo google/translategemma-4b-it",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category translation"
+   ],
+   "hf_downloads_30d": 8980,
+   "hf_likes": 951,
+   "fate": "ineligible: category translation"
+  },
+  {
+   "family": "functiongemma",
+   "vendor": "Google DeepMind",
+   "category": "other",
+   "ollama_pulls": 255900,
+   "released": "2025-10-08",
+   "release_source": "Hugging Face createdAt, repo google/functiongemma-270m-it",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category other"
+   ],
+   "hf_downloads_30d": 13771,
+   "hf_likes": 1160,
+   "fate": "ineligible: category other"
+  },
+  {
+   "family": "olmo-3.1",
+   "vendor": "Ai2",
+   "category": "chat",
+   "ollama_pulls": 343600,
+   "released": "2025-12-10",
+   "release_source": "Hugging Face createdAt, repo allenai/Olmo-3.1-32B-Think",
+   "thinking": "always_on",
+   "base_model": "allenai/Olmo-3-32B-Think-DPO (HF base_model:finetune)",
+   "kaggle_fit": true,
+   "laptop_fit": false,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "thinking cannot be switched off"
+   ],
+   "hf_downloads_30d": 7914,
+   "hf_likes": 124,
+   "fate": "ineligible: thinking cannot be switched off"
+  },
+  {
+   "family": "nemotron-3-nano",
+   "vendor": "NVIDIA",
+   "category": "chat",
+   "ollama_pulls": 1100000,
+   "released": "2025-12-04",
+   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+   "thinking": "switchable",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [],
+   "hf_downloads_30d": 353316,
+   "hf_likes": 834,
+   "fate": "released before 19 Dec 2025: outside the Current window"
+  },
+  {
+   "family": "olmo-3",
+   "vendor": "Ai2",
+   "category": "chat",
+   "ollama_pulls": 519800,
+   "released": "2025-11-18",
+   "release_source": "Hugging Face createdAt, repo allenai/Olmo-3-7B-Think",
+   "thinking": "always_on",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "thinking cannot be switched off"
+   ],
+   "hf_downloads_30d": 84418,
+   "hf_likes": 116,
+   "fate": "ineligible: thinking cannot be switched off"
+  },
+  {
+   "family": "nomic-embed-text-v2-moe",
+   "vendor": "Nomic AI",
+   "category": "embedding",
+   "ollama_pulls": 1500000,
+   "released": "2025-02-07",
+   "release_source": "Hugging Face createdAt, repo nomic-ai/nomic-embed-text-v2-moe",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category embedding"
+   ],
+   "hf_downloads_30d": 455653,
+   "hf_likes": 505,
+   "fate": "ineligible: category embedding"
+  },
+  {
+   "family": "devstral-small-2",
+   "vendor": "Mistral AI",
+   "category": "coding",
+   "ollama_pulls": 3000000,
+   "released": "2025-11-28",
+   "release_source": "Hugging Face createdAt, repo mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 57580,
+   "hf_likes": 703,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "rnj-1",
+   "vendor": "Essential AI",
+   "category": "coding",
+   "ollama_pulls": 561500,
+   "released": "2025-12-04",
+   "release_source": "Hugging Face createdAt, repo EssentialAI/rnj-1-instruct",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": false,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 3209,
+   "hf_likes": 325,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "devstral-2",
+   "vendor": "Mistral AI",
+   "category": "coding",
+   "ollama_pulls": 449400,
+   "released": "2025-11-28",
+   "release_source": "Hugging Face createdAt, repo mistralai/Devstral-2-123B-Instruct-2512",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category coding"
+   ],
+   "hf_downloads_30d": 11352,
+   "hf_likes": 348,
+   "fate": "ineligible: category coding"
+  },
+  {
+   "family": "ministral-3",
+   "vendor": "Mistral AI",
+   "category": "chat",
+   "ollama_pulls": 1800000,
+   "released": "2025-10-31",
+   "release_source": "Hugging Face createdAt, repo mistralai/Ministral-3-8B-Instruct-2512",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": true,
+   "laptop_fit": true,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "the family holds Wave B judge ministral-3:3b-instruct-2512-q4_K_M"
+   ],
+   "hf_downloads_30d": 57322,
+   "hf_likes": 235,
+   "fate": "ineligible: the family holds Wave B judge ministral-3:3b-instruct-2512-q4_K_M (also released before 19 Dec 2025, outside the Current window)"
+  },
+  {
+   "family": "deepseek-ocr",
+   "vendor": "DeepSeek",
+   "category": "ocr",
+   "ollama_pulls": 754500,
+   "released": "2025-10-17",
+   "release_source": "Hugging Face createdAt, repo deepseek-ai/DeepSeek-OCR",
+   "thinking": "none",
+   "base_model": null,
+   "kaggle_fit": null,
+   "laptop_fit": null,
+   "vendor_in_waves_A_B": true,
+   "ineligible": [
+    "category ocr"
+   ],
+   "hf_downloads_30d": 2142390,
+   "hf_likes": 3360,
+   "fate": "ineligible: category ocr"
+  }
+ ],
+ "tie_rule": "pull counts are compared as the listing displays them; a tie is broken by Hugging Face 30-day downloads (no tie arose)",
+ "anchor": {
+  "definition": "slot 4 of the pre-registration: among eligible Kaggle-fit families of a model series that has a Wave A judge, the newest release that serves a build at the parameter count of that Wave A judge. A model series is the product line named in the model's name (Qwen, Gemma, GLM, Llama, Mistral, DeepSeek, Kimi), not the vendor.",
+  "wave_a_judges_by_series": {
+   "Qwen": [
+    "qwen",
+    "qwen-3.6-flash",
+    "qwen3-8b",
+    "qwen3-14b",
+    "qwen3-32b",
+    "qwen3.7-flash",
+    "qwen3.8-27b-hf"
+   ],
+   "Gemma": [
+    "gemma-4-31b"
+   ],
+   "GLM": [
+    "glm-5.2"
+   ],
+   "Llama": [
+    "llama3-8b",
+    "llama-3.3-70b",
+    "llama-4-scout",
+    "llama-4-maverick"
+   ],
+   "Mistral": [
+    "mistral-small",
+    "mistral-medium",
+    "magistral-small"
+   ],
+   "DeepSeek": [
+    "deepseek-v4-flash",
+    "deepseek-v4-flash-ds",
+    "deepseek-v4-pro"
+   ],
+   "Kimi": [
+    "kimi-k3"
+   ],
+   "_closed_series_with_no_library_build": [
+    "Claude",
+    "Gemini"
+   ]
+  },
+  "source": "docs/wave_b/waveA_reference.json, per_judge keys",
+  "note": "no eligible candidate newer than qwen3.8 in a series with a Wave A judge has a Kaggle-fit build (qwen3.8-flash-next has none; qwen4 is ineligible under rule iv), so the size condition decides no slot",
+  "ineligible_by_rule_iv": [
+   "gemma4 (holds Wave B judge gemma4:e4b)",
+   "ministral-3 (holds Wave B judge ministral-3:3b-instruct-2512-q4_K_M)",
+   "qwen4 (holds Wave B judge qwen4:35b-a3b-q4_K_M)"
+  ],
+  "families_checked_series_rule_applied": [
+   {
+    "family": "qwen3.8",
+    "series": "Qwen",
+    "released": "2026-08-05",
+    "outcome": "selected: newest such release; serves 27b, the size of Wave A judge qwen3.8-27b-hf"
+   },
+   {
+    "family": "muse-glimmer",
+    "series": "Muse",
+    "released": "2026-08-09",
+    "outcome": "not an Anchor candidate: no Wave A judge in the Muse series (the vendor's Wave A judges are Llama models)"
+   },
+   {
+    "family": "qwen3.6",
+    "series": "Qwen",
+    "released": "2026-04-15",
+    "outcome": "older than qwen3.8"
+   },
+   {
+    "family": "qwen3.5",
+    "series": "Qwen",
+    "released": "2026-02-27",
+    "outcome": "older than qwen3.8"
+   },
+   {
+    "family": "glm-4.7-flash",
+    "series": "GLM",
+    "released": "2026-01-19",
+    "outcome": "older than qwen3.8"
+   }
+  ]
+ },
+ "fit_fields": "kaggle_fit and laptop_fit were assessed only for families of category chat; they are null for every other family"
+}
