@@ -16,7 +16,7 @@
  },
  "sources": {
   "ollama_pulls": "family-wide download count on the Ollama listing and library page",
-  "released": "Hugging Face createdAt of the vendor repository of the family's first release (the earliest createdAt among the vendor repositories of the models its library page serves). The 19 Dec screen dated each family by one repository, usually the model of the default tag (release_source); where a family serves models of several sizes and the date could decide a slot, its served models were dated on 20 Dec (builds_dates_read_20dec). For the two families screened on 20 Dec, the listing age on q2.html is used.",
+  "released": "Hugging Face createdAt of the vendor repository of the family's first release (the earliest createdAt among the vendor repositories of the models its library page serves). The 19 Dec screen dated each family by one repository, usually the model of the default tag (release_source); where a family serves models of several sizes and the date could decide a slot, its served models were dated on 20 Dec (builds_dates_read_20dec). For the two families screened on 20 Dec no repository was read, and their dates are null (the q2.html listing shows them about 21 hours old).",
   "fit": "the tags page and registry manifests: a build at 4 bits or more of at most 30 GB (Kaggle, two T4s) or at most 4.5 GB (laptop, 6 GB GPU), with the minimum Ollama version in its config at or below 0.40.22",
   "category": "the listing description and library page (chat, coding, decision, embedding, medical, ocr, safety, translation, audio_omni, vision_only, cloud_only, other); assigned by the screen, recorded here"
  },
@@ -1760,8 +1760,8 @@
    "vendor": "NVIDIA",
    "category": "chat",
    "ollama_pulls": 1100000,
-   "released": "2025-12-03",
-   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16 (earliest of the served models; 30B-A3B-BF16 2025-12-04, 4B-BF16 2026-03-07)",
+   "released": "2025-12-04",
+   "release_source": "Hugging Face createdAt, repo nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 (earliest of the served models, 30B-A3B and 4B; the unserved Base repository is 2025-12-03)",
    "thinking": "switchable",
    "base_model": null,
    "kaggle_fit": true,

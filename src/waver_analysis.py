@@ -227,7 +227,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Wave R analysis (exploratory; run once after the run is closed).")
     ap.add_argument("--raw", default=str(waver.OUT_DIR))
     ap.add_argument("--dry", default=str(waver.DRYRUN_DIR))
-    ap.add_argument("--out", default=None)
+    ap.add_argument("--out", default=str(waver.RESULTS_DIR / "analysis_waveR.json"))
     a = ap.parse_args(argv)
     closed = waveb.run_closed([Path(a.raw)])
     if closed is None or closed.get("wave") != waver.WAVE:
@@ -246,9 +246,13 @@ def main(argv=None) -> int:
     res["load_report"] = {k: (v if not isinstance(v, list) else {"n": len(v), "keys": v[:50]})
                           for k, v in report.items()}
     text = json.dumps(res, indent=1, sort_keys=True, default=float)
-    if a.out:
-        Path(a.out).write_text(text + "\n", encoding="utf-8")
-    print(text[:4000])
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(text + "\n", encoding="utf-8")
+    print(res["role"])                                   # the fixed role and sentences first, in full
+    for arm in ("T0", "T07"):
+        for line in res[arm]["sentences"]:
+            print(line)
+    print(f"full output: {a.out}")
     return 0
 
 

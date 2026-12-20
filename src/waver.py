@@ -881,9 +881,12 @@ def dry_session(judge: str, *, url: Optional[str] = None, out_dir: Optional[Path
     try:
         return _dry_steps(judge, spec, url, out_dir, session_id, kw)
     except _UNREACHABLE + (RuntimeError,) as exc:
-        if isinstance(exc, RuntimeError) and "version None" not in str(exc):
-            raise   # a gate refusal or a verdict-time refusal: not a halt
-        halt = f"server unreachable: {type(exc).__name__}: {exc}"[:300]
+        kaggle_missing = spec["tier"] == "RK" and "is not installed in Ollama" in str(exc)
+        if isinstance(exc, RuntimeError) and "version None" not in str(exc) and not kaggle_missing:
+            raise   # a gate refusal or a verdict-time refusal: not a halt (on Kaggle, a model the pull
+                    # did not install is a failed pull, a halt)
+        halt = (f"{'model not installed after the pull' if kaggle_missing else 'server unreachable'}: "
+                f"{type(exc).__name__}: {exc}")[:300]
         return {"judge": judge, "halt": halt, "verdict": record_dry_halt(out_dir, judge, session_id, halt),
                 "admission": admission(judge, spec, out_dir)}
 
@@ -1113,7 +1116,7 @@ def close_run(raw_dir: Path, reasons: Dict[str, str], dry_dir: Path, note: str =
         if r == "quota_exhausted":
             if tier != "RK":
                 raise ValueError("quota_exhausted is a Kaggle (RK) reason")
-            q = quota_state([raw_dir])
+            q = quota_state([raw_dir, Path(dry_dir)])
             if not q["exhausted"]:
                 raise RuntimeError(f"RK: meter at {q['hours_used']:.2f} h of {q['budget_hours']} h, not exhausted")
             checks[tier] = {"meter": q["hours_used"]}
@@ -1128,7 +1131,7 @@ def close_run(raw_dir: Path, reasons: Dict[str, str], dry_dir: Path, note: str =
         except Exception:   # noqa: BLE001
             esc = False
         holds = {"every_step_complete": esc,
-                 "quota_exhausted": tier == "RK" and bool(quota_state([raw_dir])["exhausted"]),
+                 "quota_exhausted": tier == "RK" and bool(quota_state([raw_dir, Path(dry_dir)])["exhausted"]),
                  "stop_instant": time.time() >= STOP_EPOCH[tier], "owner": True}
         first = next(r for r in STOP_REASONS_ORDER if holds[r])
         if STOP_REASONS_ORDER.index(reasons[tier]) > STOP_REASONS_ORDER.index(first):
