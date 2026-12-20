@@ -38,14 +38,15 @@ ROLE = ("Wave R: exploratory results for four additional judges; descriptive est
         "together with the Wave B judges.")
 
 
-def analysis_roster(admitted: Dict[str, bool]) -> Dict[str, dict]:
+def analysis_roster(admitted: Dict[str, bool], basis: Optional[Dict[str, str]] = None) -> Dict[str, dict]:
     """The roster shape waveb_analysis expects, for Wave R judges; `admitted` comes from
     waver.admission on the DRY output."""
     out = {}
     for name, s in waver.all_judges().items():
         out[name] = {"vendor": s["vendor"], "cls": None, "reasoning": bool(s.get("reasoning")),
                      "admitted": bool(admitted.get(name)), "released": s.get("released"),
-                     "wave_a_judge": s.get("wave_a_judge"), "tier": s["tier"]}
+                     "wave_a_judge": s.get("wave_a_judge"), "tier": s["tier"],
+                     "verdict_basis": (basis or {}).get(name)}
     return out
 
 
@@ -103,7 +104,9 @@ def _arm_block(cells, cells_al, inc: Dict[str, Dict[str, str]], listing: List[di
     for j in sorted(roster):
         for t in TASKS:
             if (j, t) not in listed:   # a planned cell with no row: not admitted, cut or withdrawn
-                reason = "not admitted" if not roster[j]["admitted"] else "no call issued (cut or withdrawn)"
+                b = roster[j].get("verdict_basis")
+                reason = (("not admitted: " + b if b else "not admitted") if not roster[j]["admitted"]
+                          else "no call issued (cut or withdrawn)")
                 out["excluded"].append({"judge": j, "task": t, "included": False, "reason": reason})
                 out["sentences"].append(no_estimate_sentence(j, t, temp_label, reason))
     for t in TASKS:
@@ -182,10 +185,10 @@ def run_progress(records: Sequence[dict], admitted: Dict[str, bool], error_only:
 
 def analyse(records: Sequence[dict], admitted: Dict[str, bool], items=None, groups=None,
             reference: Optional[dict] = None, n_boot: int = wa.N_BOOT, load_report: Optional[dict] = None,
-            withdrawn: Optional[dict] = None) -> dict:
+            withdrawn: Optional[dict] = None, basis: Optional[Dict[str, str]] = None) -> dict:
     items = items or wa.s120_items()
     groups = groups or wa.source_groups()
-    roster = analysis_roster(admitted)
+    roster = analysis_roster(admitted, basis)
     dropped: Dict[str, int] = {}   # rows of a judge whose earliest DRY verdict is not admitted (a branch)
     for r in records:   # a judge outside the roster is not dropped: check_records refuses it
         if r.get("judge") in admitted and not admitted[r.get("judge")]:
@@ -240,11 +243,18 @@ def main(argv=None) -> int:
         raise SystemExit(f"{Path(a.raw) / waver.RUN_CLOSED_FILE} (Wave R) is missing: the run is not closed")
     waver.assert_frozen()
     waveb.assert_frozen(require_analysis_inputs=True)
-    admitted = {j: waver.admission(j, None, Path(a.dry))["admitted"] for j in waver.all_judges()}
+    adm = {j: waver.admission(j, None, Path(a.dry)) for j in waver.all_judges()}
+    admitted = {j: v["admitted"] for j, v in adm.items()}
+    basis = {j: ((waver._verdicts(j, Path(a.dry)) or [{}])[0].get("basis") or "no DRY verdict") for j in adm}
     records, report = wa.load_calls(sorted(Path(a.raw).glob("*__*__T*.jsonl")), closed_utc=closed.get("closed_utc"))
+    unverdicted = sorted({r.get("judge") for r in records if r.get("judge") in adm
+                          and not adm[r.get("judge")]["has_dry_verdict"]})
+    if unverdicted:   # benchmark rows without a DRY verdict: the DRY outputs were not merged (--merge-dry)
+        raise SystemExit(f"judges with benchmark rows but no DRY verdict in {a.dry}: {unverdicted}; "
+                         "merge the DRY outputs first")
     ref = json.loads(wa.REFERENCE_PATH.read_text(encoding="utf-8"))
     res = analyse(records, admitted, reference=ref, load_report=report,
-                  withdrawn=waveb.withdrawn_judges([Path(a.raw)]))
+                  withdrawn=waveb.withdrawn_judges([Path(a.raw)]), basis=basis)
     import platform
     import scipy
     res["run_closed"] = closed

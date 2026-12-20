@@ -1084,3 +1084,9 @@ def test_not_run_verdict_is_final_and_needs_a_note(env):
     assert waver.admission(J, None, env["dry"])["has_dry_verdict"] is True
     with pytest.raises(RuntimeError, match="already has a DRY verdict"):
         waver.record_not_run(env["dry"], J, "again")
+
+
+def test_no_estimate_reason_carries_the_verdict_basis(loaded):
+    adm = dict(ADMITTED, **{"inkling-2-mini": False})
+    res = waver_analysis.analyse(loaded, adm, n_boot=20, basis={"inkling-2-mini": "not run: licence"})
+    assert any("not admitted: not run: licence" in x for x in res["T0"]["sentences"])
