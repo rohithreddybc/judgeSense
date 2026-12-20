@@ -562,7 +562,8 @@ def finalize_dry(judge: str, dry_dir: Path, spec: Optional[dict] = None) -> Opti
     if live["rule_a_record"] and not live["rule_a"]:
         return record_verdict(dry_dir, judge, False, "rule a failed (first fit record)", live)
     if live["rule_a"] and live["dry_complete"]:
-        return record_verdict(dry_dir, judge, live["admitted"], "DRY complete", live)
+        basis = "DRY complete" if live["admitted"] else "DRY complete; " + "; ".join(map(str, live.get("reasons") or []))
+        return record_verdict(dry_dir, judge, live["admitted"], basis[:300], live)
     hsha = waveb._sha_text(HASHES_PATH)
     t0_err = [r for f in Path(dry_dir).glob(f"{judge}__{DRY_DESIGN}__*.jsonl") for r in waveb._load_jsonl(f)
               if r.get("temperature") == 0.0 and r.get("error") is not None
@@ -900,6 +901,10 @@ def dry_session(judge: str, *, url: Optional[str] = None, out_dir: Optional[Path
                     # did not install is a failed pull, a halt)
         halt = (f"{'model not installed after the pull' if kaggle_missing else 'server unreachable'}: "
                 f"{type(exc).__name__}: {exc}")[:300]
+        if not _verdicts(judge, out_dir):   # rows already written may decide (rule c) first
+            v = finalize_dry(judge, out_dir, spec)
+            if v is not None:
+                return {"judge": judge, "halt": halt, "verdict": v, "admission": admission(judge, spec, out_dir)}
         return {"judge": judge, "halt": halt, "verdict": record_dry_halt(out_dir, judge, session_id, halt),
                 "admission": admission(judge, spec, out_dir)}
 
