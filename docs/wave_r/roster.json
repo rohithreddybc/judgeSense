@@ -117,7 +117,7 @@
   "lfm3-1.7b": {
    "tier": "RL",
    "provider": "ollama",
-   "tag": "lfm3:1.7b",
+   "tag": "lfm3:1.7b-q4_K_M",
    "digest": "b36a103fe2f8fbe9df2ceec88b9cfdf842dc04aaabe2b4677d1acf8e16570b5d",
    "vendor": "Liquid AI",
    "quant": "Q4_K_M (Ollama library)",

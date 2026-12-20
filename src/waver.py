@@ -520,7 +520,8 @@ def record_verdict(dry_dir: Path, judge: str, admitted: bool, basis: str, detail
 
 def apply_dry_cap(dry_dir: Path) -> Dict[str, dict]:
     """A judge with no DRY verdict after MAX_DRY_SESSIONS attempts (sessions that passed the
-    gates and issued a call) gets a not-admitted verdict. Applied when DRY outputs are merged
+    digest, server-version and rule b checks; the attempt row is written before the fit
+    check) gets a not-admitted verdict. Applied when DRY outputs are merged
     (every Kaggle session, before the install) and at the start of a DRY session, so no
     further session is spent on that judge."""
     ap = Path(dry_dir) / ATTEMPT_FILE
@@ -866,7 +867,7 @@ def dry_session(judge: str, *, url: Optional[str] = None, out_dir: Optional[Path
         assert_tier_l_done(kw.get("waveb_raw"))
     with waveb._Lock(waveb.server_lock_path(url), ".lock"):   # a clash raises here and records nothing
         pass
-    if waveb.run_closed([out_dir]) is not None:
+    if waveb.run_closed([out_dir, Path(kw.get("raw_dir") or OUT_DIR)]) is not None:
         raise RuntimeError("Wave R is closed (RUN_CLOSED.json); no DRY call")
     capped = apply_dry_cap(out_dir)
     if judge in capped:
@@ -1160,7 +1161,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     if a.tier_k_need:
         print(tier_k_need(Path(a.tier_k_need)))
         return 0
-    if a.merge_dry:
+    if a.merge_dry:   # merging can write verdicts (cap, rule c): only from the tagged, clean tree
+        assert_frozen()
+        g = git_state()
+        if g["commit"] is None or g["dirty"]:
+            raise RuntimeError("--merge-dry runs only from a clean git checkout of the tagged commit")
+        assert_prereg_tag(g["commit"], has_git=True)
         print(json.dumps(merge_dry_outputs(Path(a.dry_dir), [Path(d) for d in a.merge_dry]), indent=1))
         return 0
     if a.import_output:
