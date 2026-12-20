@@ -67,6 +67,8 @@ FIT_FILE = "FIT.ndjson"
 VERDICT_FILE = "DRY_VERDICT.ndjson"          # the frozen DRY admission decision, one per judge
 HALT_FILE = "DRY_HALTS.ndjson"               # DRY sessions that stopped without a verdict
 HALT_SESSIONS = 2                            # halts in this many distinct sessions, an hour apart: not admitted
+ATTEMPT_FILE = "DRY_ATTEMPTS.ndjson"   # one row per (judge, DRY session) that reached the DRY steps
+MAX_DRY_SESSIONS = 3                   # a judge with no DRY verdict after three DRY sessions is not admitted
 STOP_REASONS = ("stop_instant", "quota_exhausted", "every_step_complete", "owner")
 RUN_CLOSED_FILE = waveb.RUN_CLOSED_FILE      # same file name, Wave R directories only
 PRIORITY_MARGIN_H = 1.0                      # Wave B Tier K keeps this margin over its own projection
@@ -355,7 +357,9 @@ def tier_k_priority(quota_left_h: Optional[float], tier_k_remaining_h: Optional[
 def waveb_tier_done(waveb_raw: Optional[Path], tier: str) -> dict:
     """Whether a Wave B tier is finished, from a Wave B raw or output directory (read only):
     Wave B is closed (RUN_CLOSED.json), or the tier's stop point, counted as the Wave B
-    run-order gate counts it (waveb_analysis.run_progress), is 'every step complete'."""
+    run-order gate counts it (waveb_analysis.run_progress), is 'every step complete' AND no
+    planned key of the tier is error-only (so Wave B's own re-issue pass, decision G5, comes
+    first; error-only keys that never clear leave the tier unfinished until its stop instant)."""
     if waveb_raw is None or not Path(waveb_raw).is_dir():
         return {"done": False, "basis": f"Wave B directory {waveb_raw} not found"}
     raw = Path(waveb_raw)
@@ -365,27 +369,21 @@ def waveb_tier_done(waveb_raw: Optional[Path], tier: str) -> dict:
     records, rep = A.load_calls(sorted(raw.glob("*__*__T*.jsonl")))
     prog = A.run_progress(records, error_only=rep["error_only"], withdrawn=waveb.withdrawn_judges([raw]),
                           overflow=rep["overflow"])[tier]
-    return {"done": prog["stop_point"] == "every step complete", "basis": f"Wave B tier {tier} stop point "
-            f"{prog['stop_point']}"}
+    n_err = sum(st.get("error_only", 0) for st in prog["steps"].values())
+    done = prog["stop_point"] == "every step complete" and n_err == 0
+    return {"done": done, "basis": f"Wave B tier {tier} stop point {prog['stop_point']}, {n_err} error-only keys"}
 
 
 def assert_tier_l_done(waveb_raw: Optional[Path]) -> dict:
-    """No Wave R laptop call (DRY included) until Wave B Tier L is finished: Wave B is closed
-    (RUN_CLOSED.json in its raw directory), or its Tier L stop point, counted as the Wave B
-    run-order gate counts it (waveb_analysis.run_progress), is 'every step complete'. Reads
-    the Wave B raw directory; writes nothing there; computes call counts only."""
+    """No Wave R laptop call (DRY included) until Wave B Tier L is finished (waveb_tier_done:
+    Wave B closed, or every Tier L step complete with no error-only key). Reads the Wave B raw
+    directory; writes nothing there; computes call counts only."""
     if waveb_raw is None or not Path(waveb_raw).is_dir():
         raise RuntimeError(f"Wave B raw directory {waveb_raw} not found: the Tier L gate cannot be checked")
-    raw = Path(waveb_raw)
-    if waveb.run_closed([raw]) is not None:
-        return {"ok": True, "basis": "Wave B RUN_CLOSED.json"}
-    from src import waveb_analysis as A
-    records, rep = A.load_calls(sorted(raw.glob("*__*__T*.jsonl")))
-    prog = A.run_progress(records, error_only=rep["error_only"], withdrawn=waveb.withdrawn_judges([raw]),
-                          overflow=rep["overflow"])["L"]
-    if prog["stop_point"] != "every step complete":
-        raise RuntimeError(f"Wave B Tier L is not finished (stop point {prog['stop_point']}); no Wave R laptop call")
-    return {"ok": True, "basis": "Wave B Tier L every step complete"}
+    st = waveb_tier_done(Path(waveb_raw), "L")
+    if not st["done"]:
+        raise RuntimeError(f"Wave B Tier L is not finished ({st['basis']}); no Wave R laptop call")
+    return {"ok": True, "basis": st["basis"]}
 
 
 # --------------------------------------------------------------------------- #
@@ -845,6 +843,19 @@ def dry_session(judge: str, *, url: Optional[str] = None, out_dir: Optional[Path
         assert_tier_l_done(kw.get("waveb_raw"))
     with waveb._Lock(waveb.server_lock_path(url), ".lock"):   # a clash raises here and records nothing
         pass
+    if waveb.run_closed([out_dir]) is not None:
+        raise RuntimeError("Wave R is closed (RUN_CLOSED.json); no DRY call")
+    if not _verdicts(judge, out_dir):
+        sid = session_id or waveb.PROCESS_SESSION
+        ap = out_dir / ATTEMPT_FILE
+        seen = {r["session_id"] for r in waveb._load_jsonl(ap) if r.get("judge") == judge} if ap.exists() else set()
+        if sid not in seen and len(seen) >= MAX_DRY_SESSIONS:
+            v = record_verdict(out_dir, judge, False, f"no DRY verdict after {MAX_DRY_SESSIONS} DRY sessions",
+                               {"sessions": sorted(seen)})
+            return {"judge": judge, "verdict": v, "admission": admission(judge, spec, out_dir)}
+        if sid not in seen:
+            waveb._append_jsonl({"judge": judge, "session_id": sid, "ts": datetime.now(timezone.utc).isoformat()},
+                                ap)
     try:
         return _dry_steps(judge, spec, url, out_dir, session_id, kw)
     except _UNREACHABLE + (RuntimeError,) as exc:
@@ -932,6 +943,7 @@ def merge_all_prior(out_dir: Path, prior_dirs: Iterable[Path], real: bool = Fals
     waveb._merge_ndjson(out_dir, prior, FIT_FILE, lambda r: (r.get("judge"), r.get("num_ctx"), r.get("ts")))
     waveb._merge_ndjson(out_dir, prior, VERDICT_FILE, lambda r: (r.get("judge"), r.get("ts")))
     waveb._merge_ndjson(out_dir, prior, HALT_FILE, lambda r: (r.get("judge"), r.get("session_id"), r.get("ts")))
+    waveb._merge_ndjson(out_dir, prior, ATTEMPT_FILE, lambda r: (r.get("judge"), r.get("session_id")))
     names = sorted({n for d in prior for n in _row_files(d)})
     return sum(waveb.merge_prior(out_dir / n, prior, real=real) for n in names)
 

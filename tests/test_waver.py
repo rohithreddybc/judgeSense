@@ -1028,3 +1028,15 @@ def test_fit_check_http_error_and_timeout_are_recorded_as_not_fitting(env, monke
 
 def test_analysis_prints_no_release_dates(result):
     assert "release_dates" not in result
+
+
+def test_dry_session_cap_gives_a_not_admitted_verdict(env, monkeypatch):
+    monkeypatch.setattr(waver, "preflight", lambda **k: {"commit": "c" * 40, "waver_in_commit": True})
+    monkeypatch.setattr(waver, "assert_prereg_tag", lambda *a, **k: waver.PREREG_TAG)
+    monkeypatch.setattr(waver, "assert_tier_l_done", lambda raw: {})
+    monkeypatch.setattr(waver, "_dry_steps", lambda *a, **k: {"judge": "lfm3-1.7b", "verdict": None})
+    for sid in ("s1", "s2", "s3"):
+        assert waver.dry_session("lfm3-1.7b", out_dir=env["dry"], session_id=sid)["verdict"] is None
+    out = waver.dry_session("lfm3-1.7b", out_dir=env["dry"], session_id="s4")
+    assert out["verdict"]["admitted"] is False and "3 DRY sessions" in out["verdict"]["basis"]
+    assert waver.admission("lfm3-1.7b", waver.judge_spec("lfm3-1.7b"), env["dry"])["has_dry_verdict"] is True
