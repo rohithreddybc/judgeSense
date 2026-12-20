@@ -202,7 +202,6 @@ def analyse(records: Sequence[dict], admitted: Dict[str, bool], items=None, grou
     inc07, list_t07 = t07_inclusion(cells, items, roster, t0_rep)
     out = {"role": ROLE, "coverage": coverage, "thinking_leaks_removed": n_leak,
            "admitted": {j: bool(v) for j, v in admitted.items()},
-           "release_dates": {j: s.get("released") for j, s in waver.all_judges().items()},
            "inference": {"unit": "source record clusters; judges fixed", "n_boot": n_boot, "seed": wa.SEED},
            "cells_T0": list_t0, "cells_T0.7": list_t07,
            "reading_T0": ("At temperature 0 the repeat ceiling measures serving nondeterminism only, so DeltaJSS "

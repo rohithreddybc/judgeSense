@@ -87,8 +87,8 @@ def _connection_lost(exc: BaseException) -> bool:
     if isinstance(exc, urllib.error.HTTPError):
         return False
     if isinstance(exc, urllib.error.URLError):
-        return not isinstance(exc.reason, (TimeoutError, OSError)) or isinstance(exc.reason, ConnectionError)
-    return isinstance(exc, (ConnectionError, http.client.RemoteDisconnected))
+        return not isinstance(exc.reason, TimeoutError)   # refused, reset, host unreachable
+    return isinstance(exc, (ConnectionError, http.client.RemoteDisconnected, http.client.IncompleteRead))
 
 
 # messages of the gate refusals that waveb.sampler_check can raise (waveb.assert_server, waveb._Lock)
@@ -334,40 +334,22 @@ def tier_k_need(projection_path: Path) -> float:
 
 def tier_k_priority(quota_left_h: Optional[float], tier_k_remaining_h: Optional[float], session_h: float,
                     tier_k_done: bool, now: Optional[float] = None) -> dict:
-    """Wave B Tier K has priority on the shared Kaggle quota (pre-registration section 4).
-    A Wave R Kaggle session, DRY included, may start only if Wave B Tier K is closed or
-    every Tier K step is complete, or if the weekly quota left, less this session's hours
-    and a margin of PRIORITY_MARGIN_H, still covers Tier K's projected remaining hours
-    plus setup. Tier K's priority ends when Wave B's stop instant (waveb.STOP_EPOCH) passes.
-    tier_k_remaining_h is tier_k_need(PROJECTION_K.ndjson of the latest Tier K output): the
-    largest cumulative_wall_hours over the steps of its last line; setup adds TIER_K_SESSION_OVERHEAD_H per
-    remaining Tier K session, counted as ceil(tier_k_remaining_h / TIER_K_SESSION_H). Both
-    Tier K's remaining work (stop instant 29 Dec 2026, 23:59 ET) and Wave R's first session
-    (26 Dec 2026 or later) fall in the Kaggle quota week of 26 Dec 00:00 UTC to 2 Jan 00:00
-    UTC, so quota_left_h is that week's quota left. The inputs are read by hand from the
-    Kaggle quota page and the latest Tier K output; the notebook enforces the result and
-    logs inputs and result in the session manifest."""
-    inputs = {"quota_left_h": quota_left_h, "tier_k_remaining_h": tier_k_remaining_h, "session_h": session_h,
-              "tier_k_done": tier_k_done, "margin_h": PRIORITY_MARGIN_H}
-    if tier_k_done:
-        return {"ok": True, "inputs": inputs, "reason": "Wave B Tier K is closed or complete"}
+    """Wave B Tier K goes first on the shared Kaggle quota (pre-registration section 4): a Wave R
+    Kaggle session, DRY included, starts only once Wave B Tier K is finished (waveb_tier_done:
+    every Tier K step complete, or Wave B closed) or Wave B's stop instant (waveb.STOP_EPOCH,
+    29 Dec 2026 23:59 ET) has passed, and only if this session's hours fit in the week's quota
+    left less a margin of PRIORITY_MARGIN_H. tier_k_remaining_h (tier_k_need of the latest
+    PROJECTION_K.ndjson) is logged only. The notebook enforces the result and logs it."""
     now = time.time() if now is None else now
-    if now >= waveb.STOP_EPOCH:
-        return {"ok": True, "inputs": inputs, "reason": "Wave B stop instant has passed"}
-    if tier_k_remaining_h is None or quota_left_h is None:
-        return {"ok": False, "inputs": inputs, "reason": "Tier K projection or quota left missing; Tier K is not done"}
-    need = float(tier_k_remaining_h) + TIER_K_SESSION_OVERHEAD_H * math.ceil(float(tier_k_remaining_h) / TIER_K_SESSION_H)
-    spare = float(quota_left_h) - float(session_h) - PRIORITY_MARGIN_H - need
-    # clock time too: no Wave B session starts while this one runs, so Tier K must still fit
-    # between this session's end and the Wave B stop instant
-    clock_spare = (waveb.STOP_EPOCH - now) / 3600 - float(session_h) - PRIORITY_MARGIN_H - need
-    inputs["clock_spare_hours"] = clock_spare
-    if clock_spare < 0:
-        return {"ok": False, "inputs": inputs, "tier_k_need_h": need, "spare_hours": spare,
-                "reason": "Tier K would not fit between this session's end and the Wave B stop instant"}
-    return {"ok": spare >= 0, "inputs": inputs, "tier_k_need_h": need, "spare_hours": spare,
-            "reason": ("quota left covers Tier K's projection, this session and the margin" if spare >= 0 else
-                       "Tier K's projected remaining hours would not fit after this session")}
+    inputs = {"quota_left_h": quota_left_h, "tier_k_remaining_h": tier_k_remaining_h, "session_h": session_h,
+              "tier_k_done": tier_k_done, "margin_h": PRIORITY_MARGIN_H, "now": now}
+    if not tier_k_done and now < waveb.STOP_EPOCH:
+        return {"ok": False, "inputs": inputs,
+                "reason": "Wave B Tier K is not finished and the Wave B stop instant has not passed"}
+    if quota_left_h is None or float(quota_left_h) - float(session_h) - PRIORITY_MARGIN_H < 0:
+        return {"ok": False, "inputs": inputs, "reason": "quota left does not cover this session and the margin"}
+    return {"ok": True, "inputs": inputs,
+            "reason": "Wave B Tier K is finished" if tier_k_done else "Wave B stop instant has passed"}
 
 
 def waveb_tier_done(waveb_raw: Optional[Path], tier: str) -> dict:

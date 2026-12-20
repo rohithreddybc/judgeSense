@@ -504,20 +504,19 @@ def test_assert_all_dry_done_needs_a_verdict_for_every_judge(env):
 # ---- 10. tier K priority -----------------------------------------------------------------------------------------
 
 def test_priority_done_ok():
-    assert waver.tier_k_priority(0, None, 3, True)["ok"] is True
+    assert waver.tier_k_priority(10, None, 3, True)["ok"] is True
+    assert waver.tier_k_priority(3.9, None, 3, True)["ok"] is False      # quota less session less margin
 
 
 def test_priority_missing_projection_not_ok():
     assert waver.tier_k_priority(100, None, 3, False)["ok"] is False
 
 
-def test_priority_margin_arithmetic():
-    # need = 6 + 0.5 * ceil(6 / 9.5) = 6.5; spare = 10.5 - 3 - 1 - 6.5 = 0
-    assert waver.tier_k_priority(10.5, 6, 3, False)["ok"] is True
-    assert waver.tier_k_priority(10.5, 6.01, 3, False)["ok"] is False
-    # 10 h remaining needs two Tier K sessions of setup: 11.0 h
-    assert waver.tier_k_priority(15.0, 10, 3, False)["tier_k_need_h"] == 11.0
-    assert waver.tier_k_priority(None, 6, 3, False)["ok"] is False
+def test_priority_waits_for_tier_k_whatever_the_quota():
+    now = waveb.STOP_EPOCH - 3600
+    assert waver.tier_k_priority(1000, 0, 3, False, now=now)["ok"] is False
+    assert waver.tier_k_priority(4.0, 0, 3, True, now=now)["ok"] is True
+    assert waver.tier_k_priority(None, 0, 3, True, now=now)["ok"] is False
 
 
 # ---- 11. merge_all_prior -----------------------------------------------------------------------------------------
@@ -851,8 +850,8 @@ def test_preflight_refuses_before_the_start_instant(env, monkeypatch):
 # ---- tier K inputs ---------------------------------------------------------------------------------------------------
 
 def test_priority_ok_after_the_wave_b_stop_instant():
-    assert waver.tier_k_priority(0, 100, 3, False, now=waveb.STOP_EPOCH + 1)["ok"] is True
-    assert waver.tier_k_priority(0, 100, 3, False, now=waveb.STOP_EPOCH - 1)["ok"] is False
+    assert waver.tier_k_priority(10, 100, 3, False, now=waveb.STOP_EPOCH + 1)["ok"] is True
+    assert waver.tier_k_priority(10, 100, 3, False, now=waveb.STOP_EPOCH - 1)["ok"] is False
 
 
 def test_tier_k_need_reads_the_last_line(tmp_path):
@@ -1027,7 +1026,5 @@ def test_fit_check_http_error_and_timeout_are_recorded_as_not_fitting(env, monke
         assert rec["fits"] is False and rec["error"]
 
 
-def test_priority_refuses_when_tier_k_would_miss_the_stop_instant():
-    now = waveb.STOP_EPOCH - 10 * 3600          # 10 h before the Wave B stop instant
-    r = waver.tier_k_priority(40, 4, 7.5, False, now=now)   # 4.5 + 7.5 + 1 = 13 h > 10 h
-    assert r["ok"] is False and "stop instant" in r["reason"]
+def test_analysis_prints_no_release_dates(result):
+    assert "release_dates" not in result

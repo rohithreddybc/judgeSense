@@ -299,7 +299,8 @@
    ],
    "hf_downloads_30d": 229980,
    "hf_likes": 758,
-   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU",
+   "smallest_builds_read_20dec": "594b-a17b, 396.84 GB (GGUF builds: 594b-a17b, 594b-a17b-gguf-nvfp4)"
   },
   {
    "family": "ripple-preview",
@@ -582,7 +583,8 @@
    ],
    "hf_downloads_30d": 2785330,
    "hf_likes": 251,
-   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU",
+   "smallest_builds_read_20dec": "2b-q2_0 0.91 GB, 4b-q2_0 1.58 GB, 9b-q2_0 3.18 GB, 27b-q2_0 8.26 GB (2-bit builds only)"
   },
   {
    "family": "beam",
@@ -886,7 +888,8 @@
    ],
    "hf_downloads_30d": 77133,
    "hf_likes": 153,
-   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU",
+   "smallest_builds_read_20dec": "120b-a12b-q4_K_M, 90.15 GB"
   },
   {
    "family": "mimo-v2.6-flash",
@@ -962,7 +965,8 @@
    ],
    "hf_downloads_30d": 268076,
    "hf_likes": 7527,
-   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU",
+   "smallest_builds_read_20dec": "125b-a6b-q4_K_M, 120.06 GB"
   },
   {
    "family": "glm-5.3-flash",
@@ -1373,7 +1377,8 @@
    ],
    "hf_downloads_30d": 17729,
    "hf_likes": 489,
-   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU",
+   "smallest_builds_read_20dec": "128b-q4_K_M, 80.24 GB"
   },
   {
    "family": "granite4.1",
@@ -1593,7 +1598,8 @@
    ],
    "hf_downloads_30d": 733969,
    "hf_likes": 431,
-   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU"
+   "fate": "ineligible: no 4-bit-or-more build that fits two T4s or the laptop GPU",
+   "smallest_builds_read_20dec": "120b-a12b-q4_K_M, 86.83 GB"
   },
   {
    "family": "qwen3.5",
@@ -1958,5 +1964,6 @@
    }
   ]
  },
- "fit_fields": "kaggle_fit and laptop_fit were assessed only for families of category chat; they are null for every other family"
+ "fit_fields": "kaggle_fit and laptop_fit were assessed only for families of category chat; they are null for every other family",
+ "smallest_builds_note": "smallest_builds_read_20dec: registry manifest totals (all layers) of the library tags, read 20 Dec 2026, for chat families that fail only on eligibility (ii)"
 }
