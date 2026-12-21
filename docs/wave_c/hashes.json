@@ -1,0 +1,7 @@
+{
+ "waveB_hashes_json": "51d17434ee3eb5ed0cc97911b60aa2a089b77addb5211e75f0e52016802fad2b",
+ "roster": "46f9b74cd337855992a9d13a40c08ff9337eeefcc5fdf32a49de0062cb62002f",
+ "code": {
+  "src/wavec.py": "4f9e42ea4de46b09d3a2cdade68cf16fd5502949d85d15db4d9ad4d08a88c045"
+ }
+}

@@ -60,3 +60,8 @@ models/
 # Logs
 *.log
 logs/
+
+# Wave C: written by hand after the owner's yes, holds the organization id
+data/results_waveC/OWNER_GATE.json
+data/results_waveC/HEARTBEAT.json
+data/results_waveC/wavec.lock

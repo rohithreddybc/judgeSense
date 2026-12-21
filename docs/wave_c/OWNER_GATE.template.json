@@ -1,0 +1,26 @@
+{
+ "note": "Copy to data/results_waveC/OWNER_GATE.json, which git ignores, and fill in after the owner's yes. Each run is \"approve\" or \"decline\".",
+ "api_credit_claimed": null,
+ "auto_reload_off": null,
+ "purchased_balance_usd": null,
+ "payment_method_on_file": null,
+ "organization_id": "",
+ "workspace_id": "",
+ "pilots": {
+  "claude-haiku-5-5": "",
+  "claude-sonnet-5-5": "",
+  "claude-opus-5-5": "",
+  "claude-fable-5-2": "",
+  "claude-sonnet-5-5.thinking": "",
+  "claude-opus-5-5.medium": ""
+ },
+ "benchmarks": {
+  "claude-haiku-5-5": "",
+  "claude-sonnet-5-5": "",
+  "claude-opus-5-5": "",
+  "claude-fable-5-2": "",
+  "claude-sonnet-5-5.thinking": "",
+  "claude-opus-5-5.medium": ""
+ },
+ "later_declines": []
+}
