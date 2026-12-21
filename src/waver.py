@@ -55,7 +55,7 @@ RESULTS_DIR = _REPO / "data" / "results_waveR"
 OUT_DIR = RESULTS_DIR / "raw"
 DRYRUN_DIR = RESULTS_DIR / "dryrun"
 CODE_FILES = ("src/waver.py", "src/waver_analysis.py")
-PREREG_TAG = "waveR-prereg"
+PREREG_TAG = "waveR-prereg-A1"               # amendment A1; the laptop tier ran under waveR-prereg
 TIERS = ("RK", "RL")                         # RK = Kaggle T4 x2, RL = this laptop
 PLACEMENTS = {"RK": ("one_gpu", "split"), "RL": ("local",)}
 ALLOWED_ARMS = ("T0", "T07")                 # subset of waveb.ARMS; no reasoning-only judge in Wave R

@@ -1,5 +1,5 @@
 {
- "_doc": "Wave R roster (docs/WAVE_R_PREREGISTRATION.md section 2). Pinned by its own sha256 in docs/wave_r/hashes.json. Never edited after the tag waveR-prereg. The selection rule and every screened candidate: docs/wave_r/candidates.json. start_instants: no call of that tier before it (Kaggle: the quota week that also holds the rest of Wave B Tier K). Admission is not a roster field: src/waver.py decides it mechanically from the judge's DRY output and freezes it as a verdict record (rules a to d of the Wave B pre-registration, section 2, adapted in the Wave R pre-registration, section 3), so no second tag is needed. tier: RK = Kaggle T4 x2, RL = this laptop (after Wave B Tier L). placement: one_gpu, split (layers over both T4s) or local. arms: registered arms of src/waveb.py ARMS that this judge runs (Wave R allows T0 and T07 only). manifest_bytes and model_layer_bytes: the sum of all layer sizes and the size of the model weights layer in that manifest, read 19 Dec 2026. digest: sha256 of the Ollama registry manifest of the tag, read 19 Dec 2026; assumed to equal the digest Ollama lists in /api/tags (checked on qwen3:8b only, against the Wave B roster). evidence: adoption figures read 19 Dec 2026 (Ollama library page download count for the whole model family; Hugging Face API downloads in the last 30 days, all-time downloads and likes of the repository in release_url).",
+ "_doc": "Wave R roster (docs/WAVE_R_PREREGISTRATION.md section 2). Pinned by its own sha256 in docs/wave_r/hashes.json. Never edited after the tag waveR-prereg, except stop_instants.RK, changed once by amendment A1 (tag waveR-prereg-A1). The selection rule and every screened candidate: docs/wave_r/candidates.json. start_instants: no call of that tier before it (Kaggle: the quota week that also holds the rest of Wave B Tier K). Admission is not a roster field: src/waver.py decides it mechanically from the judge's DRY output and freezes it as a verdict record (rules a to d of the Wave B pre-registration, section 2, adapted in the Wave R pre-registration, section 3), so no second tag is needed. tier: RK = Kaggle T4 x2, RL = this laptop (after Wave B Tier L). placement: one_gpu, split (layers over both T4s) or local. arms: registered arms of src/waveb.py ARMS that this judge runs (Wave R allows T0 and T07 only). manifest_bytes and model_layer_bytes: the sum of all layer sizes and the size of the model weights layer in that manifest, read 19 Dec 2026. digest: sha256 of the Ollama registry manifest of the tag, read 19 Dec 2026; assumed to equal the digest Ollama lists in /api/tags (checked on qwen3:8b only, against the Wave B roster). evidence: adoption figures read 19 Dec 2026 (Ollama library page download count for the whole model family; Hugging Face API downloads in the last 30 days, all-time downloads and likes of the repository in release_url).",
  "wave": "R",
  "ollama_version": "0.40.22",
  "wave_a_window_end": "2026-09-03T00:48:41Z",
@@ -8,7 +8,7 @@
   "RK": "2026-12-26T00:00:00+00:00"
  },
  "stop_instants": {
-  "RK": "2027-01-01T18:00:00-05:00",
+  "RK": "2027-01-04T23:59:00-05:00",
   "RL": "2026-12-29T23:59:00-05:00"
  },
  "judges": {

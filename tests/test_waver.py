@@ -74,7 +74,7 @@ def _patch(mp, tmp: Path, raw: Path, dry: Path) -> None:
     mp.setattr(waver, "git_state", lambda: {"commit": COMMIT, "waver_in_commit": True, "dirty": False})
     mp.setattr(waver, "STOP_EPOCH", {"RK": FAR, "RL": FAR})
     mp.setattr(waver, "START_EPOCH", {})
-    mp.setattr(waveb, "public_tag_commit", lambda tag: COMMIT if tag == "waveR-prereg" else None)
+    mp.setattr(waveb, "public_tag_commit", lambda tag: COMMIT if tag == "waveR-prereg-A1" else None)
     mp.setattr(waveb, "RETRY_SLEEP_S", 0)
     mp.setattr(waveb, "server_lock_path", lambda url=None: tmp / "server")
     mp.setattr(waveb, "_gpu_name", lambda: "test-gpu")
@@ -1090,3 +1090,47 @@ def test_no_estimate_reason_carries_the_verdict_basis(loaded):
     adm = dict(ADMITTED, **{"inkling-2-mini": False})
     res = waver_analysis.analyse(loaded, adm, n_boot=20, basis={"inkling-2-mini": "not run: licence"})
     assert any("not admitted: not run: licence" in x for x in res["T0"]["sentences"])
+
+
+# ---- amendment A1 (docs/WAVE_R_PREREGISTRATION.md, Amendments) ------------------------------------------------
+
+def _tagged(path):
+    import subprocess
+    r = subprocess.run(["git", "show", f"waveR-prereg:{path}"], cwd=str(waver._REPO), capture_output=True)
+    if r.returncode != 0:
+        pytest.skip("tag waveR-prereg is not in this clone")
+    return r.stdout.decode("utf-8").replace("\r\n", "\n")
+
+
+def test_a1_changes_only_the_kaggle_stop_instant_of_the_roster():
+    old, new = json.loads(_tagged("docs/wave_r/roster.json")), json.loads(
+        waver.ROSTER_PATH.read_text(encoding="utf-8"))
+    assert old["stop_instants"].pop("RK") == "2027-01-01T18:00:00-05:00"
+    assert new["stop_instants"].pop("RK") == "2027-01-04T23:59:00-05:00"
+    old.pop("_doc"), new.pop("_doc")
+    assert old == new
+
+
+def test_a1_changes_only_the_tag_line_of_the_runner():
+    old = _tagged("src/waver.py").splitlines()
+    new = (waver._REPO / "src/waver.py").read_text(encoding="utf-8").splitlines()
+    diff = [(a, b) for a, b in zip(old, new) if a != b]
+    assert len(old) == len(new) and len(diff) == 1
+    assert diff[0][0] == 'PREREG_TAG = "waveR-prereg"' and waver.PREREG_TAG == "waveR-prereg-A1"
+    assert _tagged("src/waver_analysis.py").splitlines() == (
+        waver._REPO / "src/waver_analysis.py").read_text(encoding="utf-8").splitlines()
+
+
+@pytest.mark.parametrize("admitted, basis", [
+    (True, "DRY complete"), (False, "DRY complete; rules c/d, sampler check or single digest failed")])
+def test_a1_a_verdict_already_written_is_not_replaced_by_a_merge(tmp_path, admitted, basis):
+    waver.record_verdict(tmp_path, "lfm3-1.7b", admitted, basis, {"note": "written by the code of waveR-prereg"})
+    waver.merge_dry_outputs(tmp_path, [])
+    a = waver.admission("lfm3-1.7b", None, tmp_path)
+    assert a["admitted"] is admitted and a["basis"] == basis and a["has_dry_verdict"]
+    assert len(waver._verdicts("lfm3-1.7b", tmp_path)) == 1
+
+
+def test_a1_the_laptop_tier_is_complete_when_its_only_judge_is_not_admitted(tmp_path):
+    waver.record_verdict(tmp_path, "lfm3-1.7b", False, "DRY complete; rules c/d failed", None)
+    assert waver.tier_complete("RL", tmp_path, tmp_path)["complete"] is True
