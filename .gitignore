@@ -65,3 +65,6 @@ logs/
 data/results_waveC/OWNER_GATE.json
 data/results_waveC/HEARTBEAT.json
 data/results_waveC/wavec.lock
+data/results_waveC2/OWNER_GATE.json
+data/results_waveC2/HEARTBEAT.json
+data/results_waveC2/wavec.lock

@@ -1,0 +1,23 @@
+{
+ "_doc": "Wave C2 runs, in order (docs/WAVE_C2_PREREGISTRATION.md section 2), and the price table of Wave C. Pinned by its sha256 in docs/wave_c2/hashes.json. DRAFT until the public tag waveC2-prereg; never edited after it. Prices are USD per 1M tokens at standard rates for prompts up to 100,000 tokens; Message Batches bills 50 percent of them.",
+ "wave": "C2",
+ "screen_date": "2026-12-21",
+ "stop_instant": "2027-01-04T18:00:00-05:00",
+ "runs": {
+  "claude-haiku-5-5.default": {"order": 1, "arm": "secondary", "model": "claude-haiku-5-5", "thinking": {"type": "adaptive"}, "think_label": "medium", "effort": "medium", "max_tokens": 8192, "chunk_calls": 96},
+  "claude-sonnet-5-5.default": {"order": 2, "arm": "secondary", "model": "claude-sonnet-5-5", "thinking": {"type": "adaptive"}, "think_label": "high", "effort": "high", "max_tokens": 8192, "chunk_calls": 96},
+  "claude-fable-5-2.default": {"order": 3, "arm": "secondary", "model": "claude-fable-5-2", "thinking": null, "think_label": "high", "effort": "high", "max_tokens": 8192, "chunk_calls": 96}
+ },
+ "prices": {
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "date_read": "2026-12-20",
+  "batch_multiplier": 0.5,
+  "us_inference_multiplier": 1.1,
+  "usd_per_million_tokens": {
+   "claude-haiku-5-5": {"input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_read": 0.01},
+   "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_write_5m": 2.50, "cache_read": 0.10},
+   "claude-opus-5-5": {"input": 4.00, "output": 20.00, "cache_write_5m": 5.00, "cache_read": 0.20},
+   "claude-fable-5-2": {"input": 8.00, "output": 40.00, "cache_write_5m": 10.00, "cache_read": 0.20}
+  }
+ }
+}
