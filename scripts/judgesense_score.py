@@ -80,6 +80,7 @@ def score(pred_path: Path, only_task: Optional[str] = None,
 
     per_task: Dict[str, List[dict]] = defaultdict(list)
     unknown = 0
+    duplicates = 0
     seen = set()
     for line in pred_path.open(encoding="utf-8"):
         line = line.strip()
@@ -92,6 +93,7 @@ def score(pred_path: Path, only_task: Optional[str] = None,
             unknown += 1
             continue
         if pid in seen:
+            duplicates += 1
             continue                        # last-write-wins would need a rule; be strict
         seen.add(pid)
         task = row["_task"]
@@ -110,7 +112,11 @@ def score(pred_path: Path, only_task: Optional[str] = None,
             rec["decision_b_repeat"] = _norm(p.get("decision_b_repeat"), task)
         per_task[task].append(rec)
 
-    out: Dict[str, dict] = {"tasks": {}, "unknown_pair_ids": unknown}
+    out: Dict[str, dict] = {
+        "tasks": {},
+        "unknown_pair_ids": unknown,
+        "duplicate_pair_ids": duplicates,
+    }
     for task, recs in sorted(per_task.items()):
         expected = sum(1 for r in bench.values() if r["_task"] == task)
         para = cluster_bootstrap_ci(recs, jss, "item", n_bootstrap=n_bootstrap)
@@ -184,6 +190,9 @@ def main() -> int:
     if result["unknown_pair_ids"]:
         print(f"\n  {result['unknown_pair_ids']} prediction(s) had a pair_id not in "
               f"the benchmark and were ignored.")
+    if result["duplicate_pair_ids"]:
+        print(f"\n  {result['duplicate_pair_ids']} duplicate prediction(s) had a "
+              f"pair_id already seen and were ignored.")
     missing = [t for t, e in result["tasks"].items() if e.get("delta_jss") is None]
     if missing:
         print(f"\n  No repeat arms for: {', '.join(missing)}.")
