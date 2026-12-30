@@ -129,6 +129,10 @@ def _predictions(pred_path: Path):
                     )
                 raise SystemExit("CSV requires pair_id, decision_a and decision_b headers")
             for row in rows:
+                if None in row:
+                    raise SystemExit(
+                        f"CSV row on line {rows.line_num} has more values than the header"
+                    )
                 for field in ("decision_a_repeat", "decision_b_repeat"):
                     if not (row.get(field) or "").strip():
                         row.pop(field, None)

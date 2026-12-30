@@ -173,5 +173,15 @@
     "github": "santhil-cyber",
     "what": "Community tool prints its version",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/111"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "suggest prints the model list as JSON",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/110"
+  },
+  {
+    "github": "AnirudhC745",
+    "what": "Scorer stops on a CSV row with too many columns",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/116"
   }
 ]

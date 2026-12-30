@@ -42,3 +42,16 @@ def test_csv_semicolon_header_explains_delimiter(tmp_path):
         "CSV file uses semicolons instead of commas; "
         "save it with commas and try again"
     )
+
+
+def test_csv_rejects_row_with_extra_columns(tmp_path):
+    ids = [pid for pid, row in scorer._load_benchmark().items() if row["_task"] == "factuality"]
+    sheet = tmp_path / "predictions.csv"
+    sheet.write_text(
+        f"pair_id,decision_a,decision_b\n"
+        f"{ids[0]},YES,YES\n"
+        f"{ids[1]},YES,YES,oops\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(SystemExit, match=r"CSV row on line 3 has more values than the header"):
+        scorer.score(sheet, n_bootstrap=50)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -41,6 +42,7 @@ def parser() -> argparse.ArgumentParser:
         r.add_argument("--yes", action="store_true", help="do not ask for confirmation")
         r.add_argument("--no-submit", action="store_true")
     suggestions = sp.add_parser("suggest", help="list models nobody has run yet, smallest first")
+    suggestions.add_argument("--json", action="store_true", help="print suggestions as JSON")
     suggestions.add_argument("--max-gb", type=float, help="maximum model size in GB, inclusive")
     q = sp.add_parser("prompts", help="write the paste-ready prompts of all 10 shares")
     q.add_argument("--root", default=str(core.REPO_ROOT), help="default: this repository")
@@ -154,9 +156,12 @@ def main(argv=None) -> int:
             models = suggest.suggest()
             if a.max_gb is not None:
                 models = [m for m in models if m["size_gb"] <= a.max_gb]
-                if not models:
-                    print(f"No suggestions of {a.max_gb:g} GB or less.")
-                    return 0
+            if a.json:
+                print(json.dumps(models))
+                return 0
+            if a.max_gb is not None and not models:
+                print(f"No suggestions of {a.max_gb:g} GB or less.")
+                return 0
             for m in models:
                 print(f"{m['model']}  {m['size_gb']} GB  {m.get('fits', '')}")
             if not models:
