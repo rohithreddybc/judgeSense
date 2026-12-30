@@ -144,6 +144,8 @@ def main(argv=None) -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
     a = parser().parse_args(argv)
     try:
+        if a.command in ("board", "prompts") and not Path(a.root).exists():
+            raise ValueError(f"Root folder does not exist: {a.root}")
         if a.command in ("go", "run"):
             return go(a, a.command == "go")
         if a.command == "suggest":
@@ -174,8 +176,6 @@ def main(argv=None) -> int:
             for task, s in core.score(rows, replies, core.SET_TASKS[sub["set"]]).items():
                 print(task, {k: round(v, 4) if isinstance(v, float) else v for k, v in s.items()})
         elif a.command == "board":
-            if not Path(a.root).exists():
-                raise ValueError(f"Root folder does not exist: {a.root}")
             data = board.build(a.root)
             print(f"{len(data['runs'])} community run(s). Wrote {(Path(a.root) / 'community').as_posix()}/")
         elif a.command == "submit":

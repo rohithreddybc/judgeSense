@@ -316,9 +316,10 @@ def test_pooled_board_deterministic_and_escaped(tmp_path):
     assert suggest.done_models(tmp_path) == {"fake:1b"}
 
 
-def test_board_rejects_missing_root(tmp_path, capsys):
+@pytest.mark.parametrize("command", ["board", "prompts"])
+def test_rejects_missing_root(command, tmp_path, capsys):
     root = tmp_path / "missing"
-    assert cli.main(["board", "--root", str(root)]) == 1
+    assert cli.main([command, "--root", str(root)]) == 1
     assert f"Root folder does not exist: {root}" in capsys.readouterr().err
     assert not root.exists()
 
