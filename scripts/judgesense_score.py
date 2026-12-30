@@ -45,10 +45,18 @@ from typing import Dict, List, Optional
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "src"))
 
-from metrics_v2 import cluster_bootstrap_ci, jss  # noqa: E402
-from multiplicity import (  # noqa: E402
-    bootstrap_p_value, minimum_detectable_effect, practically_meaningful,
-)
+try:
+    from metrics_v2 import cluster_bootstrap_ci, jss  # noqa: E402
+    from multiplicity import (  # noqa: E402
+        bootstrap_p_value, minimum_detectable_effect, practically_meaningful,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "numpy":
+        raise
+    raise SystemExit(
+        "ERROR: this command needs numpy. Install it with: "
+        "python -m pip install numpy"
+    ) from None
 from structural_variants import LABEL_SETS, UNCLEAR  # noqa: E402
 
 TASKS = ("factuality", "coherence", "relevance", "preference")
@@ -266,6 +274,8 @@ def main() -> int:
         raise SystemExit(f"expected a file, got a directory: {args.predictions}")
     if args.json is not None and args.json.is_dir():
         raise SystemExit(f"--json expects a file, got a directory: {args.json}")
+    if args.json is not None and args.json.exists() and args.json.samefile(args.predictions):
+        raise SystemExit("--json must point to a different file from the predictions")
     unknown_examples = []
     result = score(args.predictions, args.task, args.bootstrap,
                    unknown_examples=unknown_examples)
@@ -343,6 +353,7 @@ def main() -> int:
         print("  once more, unchanged, and supply decision_a_repeat/_b_repeat.")
 
     if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(f"\n  wrote {args.json}")
     return 0

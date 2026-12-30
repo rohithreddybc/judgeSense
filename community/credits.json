@@ -148,5 +148,25 @@
     "github": "crypto09killer",
     "what": "Script that turns an Inspect log into a community run",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/63"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "Scorer won't overwrite the predictions file",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/106"
+  },
+  {
+    "github": "crick137",
+    "what": "Scorer says how to install numpy when it's missing",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/108"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "Scorer creates missing folders for the JSON report",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/107"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "suggest can skip models that are too big",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/109"
   }
 ]

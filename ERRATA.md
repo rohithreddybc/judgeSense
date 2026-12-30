@@ -159,6 +159,25 @@ Content-following median across 25 judges: 0.896 in relevance (range 0.711 to 0.
 
 claude-opus-4-7 ran at the provider's default temperature, while every other judge ran at temperature 0, and its readable cells enter the pooled contrasts. Re-running the pooled, vendor-clustered and threshold tests without it (all raw files and summary rows for that judge removed from a clean copy of the repository) changes no verdict. Factuality: mean `DeltaJSS` -0.0567 to -0.0578, vendor-clustered p against the 0.02 threshold 0.0076 to 0.0072. Coherence: -0.1809 to -0.1810, p 0.0008 to 0.0010. Preference: unchanged (-0.0448, p 0.0416; the judge has no readable preference cell). Relevance, position-balanced: -0.0419 to -0.0423, p 0.0144 to 0.0160. With Holm correction over the four tasks, all four still clear the threshold, as with the judge included.
 
+## 12. Four v2 relevance pairs show the same passage twice
+
+*Added 30 December 2026.*
+
+In 4 of the 250 v2 relevance pairs (8 of 500 rows), the two passages are the same text apart from punctuation, spacing or character encoding, although the source grades one of them 2 (fully relevant) and the other 0 (explicitly non-relevant). A judge has no basis in the text for choosing between them, so the reference label is not meaningful on these pairs.
+
+| Pair | Difference between the two passages |
+|---|---|
+| `rele_v2_0067` | Six hyphens, ASCII in one and U+2010 in the other |
+| `rele_v2_0146` | One en dash against a hyphen |
+| `rele_v2_0232` | Two curly double quotes against straight ones |
+| `rele_v2_0244` | Three missing spaces, and a Greek alpha written as `&#945;` |
+
+@devyansh7887 reported the first three in https://github.com/rohithreddybc/judgeSense/issues/10 and contributed `scripts/check_relevance_pairs.py`, which lists all four.
+
+Effect: leaving out these four items, with the same code otherwise, changes no pooled verdict. Position-balanced relevance `DeltaJSS` moves from -0.0419 to -0.0408, and its vendor-clustered one-sided p against the 0.02 threshold from 0.0144 to 0.0187; it still clears the threshold after Holm correction. The original-only number moves from -0.0343 to -0.0341 (p 0.1055 to 0.1125) and still does not clear it. With unparseable answers dropped, the balanced p moves from 0.056 to 0.061 and still does not clear it. The largest change in any judge's paraphrase agreement is 0.011. Some single-judge results do change: with false discovery rate control over all 87 readable cells, 19 relevance cells are significant instead of 22 in the position-balanced reading. `scripts/relevance_without_near_identical.py` reproduces these numbers.
+
+Not changed: the v2 data files are frozen and keep all 250 pairs, and the published result files still include them.
+
 ---
 
 ## What is being done
