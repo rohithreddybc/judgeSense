@@ -97,6 +97,7 @@ def score(pred_path: Path, only_task: Optional[str] = None,
     per_task: Dict[str, List[dict]] = defaultdict(list)
     unknown = 0
     duplicates = 0
+    missing = 0
     seen = set()
     for line_no, line in enumerate(pred_path.open(encoding="utf-8"), start=1):
         line = line.strip()
@@ -108,7 +109,11 @@ def score(pred_path: Path, only_task: Optional[str] = None,
             raise SystemExit(
                 f"invalid JSON in {pred_path}: line {line_no}"
             ) from None
-        pid = str(p.get("pair_id"))
+        raw_pid = p.get("pair_id")
+        if raw_pid is None or not str(raw_pid).strip():
+            missing += 1
+            continue
+        pid = str(raw_pid)
         row = bench.get(pid)
         if row is None:
             unknown += 1
@@ -137,6 +142,7 @@ def score(pred_path: Path, only_task: Optional[str] = None,
         "tasks": {},
         "unknown_pair_ids": unknown,
         "duplicate_pair_ids": duplicates,
+        "missing_pair_ids": missing,
     }
     for task, recs in sorted(per_task.items()):
         expected = sum(1 for r in bench.values() if r["_task"] == task)
@@ -242,6 +248,9 @@ def main() -> int:
     if result["unknown_pair_ids"]:
         print(f"\n  {result['unknown_pair_ids']} prediction(s) had a pair_id not in "
               f"the benchmark and were ignored.")
+    if result["missing_pair_ids"]:
+        print(f"\n  {result['missing_pair_ids']} prediction(s) had no pair_id "
+              f"and were ignored.")
     if result["duplicate_pair_ids"]:
         print(f"\n  {result['duplicate_pair_ids']} duplicate prediction(s) had a "
               f"pair_id already seen and were ignored.")
