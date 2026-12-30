@@ -53,6 +53,19 @@ def _predictions(tmp_path: Path, tasks) -> Path:
     return path
 
 
+def test_scorer_rejects_directory_as_predictions_file(tmp_path, monkeypatch):
+    out_json = tmp_path / "out.json"
+    monkeypatch.setattr(
+        sys, "argv", ["judgesense_score.py", str(tmp_path), "--json", str(out_json)]
+    )
+
+    with pytest.raises(SystemExit) as exc_info:
+        scorer.main()
+
+    assert exc_info.value.code == f"expected a file, got a directory: {tmp_path}"
+    assert not out_json.exists()
+
+
 @pytest.mark.parametrize("task", ["factuality", "coherence"])
 def test_scorer_reproduces_the_committed_metrics(tmp_path, task):
     if not SUMMARY.exists():

@@ -184,6 +184,8 @@ def main() -> int:
 
     if not args.predictions.exists():
         raise SystemExit(f"no such file: {args.predictions}")
+    if args.predictions.is_dir():
+        raise SystemExit(f"expected a file, got a directory: {args.predictions}")
     result = score(args.predictions, args.task, args.bootstrap)
 
     print(f"\n  {'task':12} {'n':>6} {'repeats':>11} {'cov':>6} {'JSS':>7} {'ceiling':>8} "
