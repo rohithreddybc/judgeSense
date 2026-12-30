@@ -388,6 +388,27 @@ def test_hostile(tmp_path, name):
     assert errors and all(isinstance(e, str) for e in errors)
 
 
+def test_missing_folder_message(tmp_path):
+    missing = tmp_path / "some-typo"
+    assert validate.validate_dir(missing) == [f"folder does not exist: {missing}"]
+    regular = tmp_path / "regular-file"
+    regular.touch()
+    assert validate.validate_dir(regular) == ["not a folder (links are not allowed)"]
+
+
+def test_folder_links_are_still_refused(tmp_path):
+    target = tmp_path / "target"
+    target.mkdir()
+    link = tmp_path / "link"
+    try:
+        link.symlink_to(target, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("directory symlinks are unavailable")
+    assert validate.validate_dir(link) == ["not a folder (links are not allowed)"]
+    target.rmdir()
+    assert validate.validate_dir(link) == ["not a folder (links are not allowed)"]
+
+
 def test_wrong_author_copy_unparseable(tmp_path):
     a = make(tmp_path, "alice", seed=1)
     assert validate.validate_dir(a, "mallory")

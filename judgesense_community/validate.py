@@ -289,7 +289,11 @@ def validate_dir(path, author: str | None = None, existing_root=None, allow_smok
     """Return a list of problems; an empty list means the folder is acceptable."""
     try:
         path = Path(path)
-        if _is_link(path) or not path.is_dir():
+        if _is_link(path):
+            return ["not a folder (links are not allowed)"]
+        if not path.exists():
+            return [f"folder does not exist: {path}"]
+        if not path.is_dir():
             return ["not a folder (links are not allowed)"]
         path = path.resolve()
         names = []
