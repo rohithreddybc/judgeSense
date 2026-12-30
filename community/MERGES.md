@@ -4,7 +4,7 @@ Everything merged from people other than the maintainer. This page updates itsel
 
 | Merged | People | Runs | Code or docs |
 |---|---|---|---|
-| 37 | 23 | 5 | 32 |
+| 38 | 23 | 5 | 33 |
 
 | # | Date (UTC) | Person | Kind | What | Link |
 |---|---|---|---|---|---|
@@ -45,5 +45,6 @@ Everything merged from people other than the maintainer. This page updates itsel
 | 35 | 2026-12-30 | [crick137](https://github.com/crick137) | code or docs | fix(scorer): print install hint when numpy is missing | [#108](https://github.com/rohithreddybc/judgeSense/pull/108) |
 | 36 | 2026-12-30 | [santhil-cyber](https://github.com/santhil-cyber) | code or docs | Create missing folders for scorer JSON output | [#107](https://github.com/rohithreddybc/judgeSense/pull/107) |
 | 37 | 2026-12-30 | [santhil-cyber](https://github.com/santhil-cyber) | code or docs | Filter suggested models by size | [#109](https://github.com/rohithreddybc/judgeSense/pull/109) |
+| 38 | 2026-12-30 | [santhil-cyber](https://github.com/santhil-cyber) | code or docs | Print the community package version with &#96;--version&#96; | [#111](https://github.com/rohithreddybc/judgeSense/pull/111) |
 
 Want to be next? [Add a run](../CONTRIBUTE_WITH_AI.md) or pick a [starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue).

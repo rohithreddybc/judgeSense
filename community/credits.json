@@ -168,5 +168,10 @@
     "github": "santhil-cyber",
     "what": "suggest can skip models that are too big",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/109"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "Community tool prints its version",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/111"
   }
 ]

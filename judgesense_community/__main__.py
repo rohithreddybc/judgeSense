@@ -9,12 +9,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import apps, board, core, onepaste, run, submit, suggest, validate
+from . import __version__, apps, board, core, onepaste, run, submit, suggest, validate
 
 
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m judgesense_community",
                                 description="Run a judge on JudgeSense and share the result. No API keys.")
+    p.add_argument("--version", action="version", version=__version__)
     sp = p.add_subparsers(dest="command", required=True)
     for name, text in (("go", "guided: pick an engine, run a share, check it, submit it"),
                        ("run", "the same as go, without submitting")):
