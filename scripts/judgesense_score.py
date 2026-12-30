@@ -205,6 +205,8 @@ def main() -> int:
     ap.add_argument("--json", type=Path, default=None, help="also write JSON here")
     args = ap.parse_args()
 
+    if args.bootstrap < 1:
+        raise SystemExit("--bootstrap must be at least 1")
     if not args.predictions.exists():
         raise SystemExit(f"no such file: {args.predictions}")
     if args.predictions.is_dir():
