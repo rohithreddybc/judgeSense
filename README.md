@@ -17,11 +17,12 @@ If your AI says it can't open links, open [this text](community/ask/s1w2.txt), p
 
 ### Contributors
 
-**18 people have joined so far.**
+**19 people have joined so far.**
 
 | | Person | University or company | Added |
 |---|---|---|---|
-| <img src="https://github.com/devyansh7887.png?size=64" width="32" alt=""> | [devyansh7887](https://github.com/devyansh7887) |  | [code or docs #94](https://github.com/rohithreddybc/judgeSense/pull/94), [code or docs #98](https://github.com/rohithreddybc/judgeSense/pull/98), [run #100](https://github.com/rohithreddybc/judgeSense/pull/100) |
+| <img src="https://github.com/Sinan2114.png?size=64" width="32" alt=""> | [Sinan2114](https://github.com/Sinan2114) |  | [code or docs #103](https://github.com/rohithreddybc/judgeSense/pull/103) |
+| <img src="https://github.com/devyansh7887.png?size=64" width="32" alt=""> | [devyansh7887](https://github.com/devyansh7887) |  | [code or docs #94](https://github.com/rohithreddybc/judgeSense/pull/94), [code or docs #98](https://github.com/rohithreddybc/judgeSense/pull/98), [run #100](https://github.com/rohithreddybc/judgeSense/pull/100), [code or docs #101](https://github.com/rohithreddybc/judgeSense/pull/101) |
 | <img src="https://github.com/Prjhage.png?size=64" width="32" alt=""> | [Prjhage](https://github.com/Prjhage) |  | [code or docs #71](https://github.com/rohithreddybc/judgeSense/pull/71), [code or docs #95](https://github.com/rohithreddybc/judgeSense/pull/95) |
 | <img src="https://github.com/ame-ml-ai.png?size=64" width="32" alt=""> | [ame-ml-ai](https://github.com/ame-ml-ai) |  | [code or docs #62](https://github.com/rohithreddybc/judgeSense/pull/62) |
 | <img src="https://github.com/dkren821.png?size=64" width="32" alt=""> | [dkren821](https://github.com/dkren821) |  | [code or docs #90](https://github.com/rohithreddybc/judgeSense/pull/90) |

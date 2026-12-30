@@ -106,7 +106,8 @@ def _pair_outcomes(recs: list[dict]) -> dict[str, int]:
 
 
 def score(pred_path: Path, only_task: Optional[str] = None,
-          n_bootstrap: int = 2000) -> dict:
+          n_bootstrap: int = 2000, *,
+          unknown_examples: Optional[List[tuple[int, str]]] = None) -> dict:
     dataset_hashes: Dict[str, str] = {}
     bench = _load_benchmark(dataset_hashes)
     if not bench:
@@ -136,6 +137,8 @@ def score(pred_path: Path, only_task: Optional[str] = None,
         row = bench.get(pid)
         if row is None:
             unknown += 1
+            if unknown_examples is not None and len(unknown_examples) < 3:
+                unknown_examples.append((line_no, pid))
             continue
         if pid in seen:
             duplicates += 1
@@ -245,7 +248,9 @@ def main() -> int:
         raise SystemExit(f"expected a file, got a directory: {args.predictions}")
     if args.json is not None and args.json.is_dir():
         raise SystemExit(f"--json expects a file, got a directory: {args.json}")
-    result = score(args.predictions, args.task, args.bootstrap)
+    unknown_examples = []
+    result = score(args.predictions, args.task, args.bootstrap,
+                   unknown_examples=unknown_examples)
     if not result["tasks"]:
         scope = f" for task {args.task}" if args.task else ""
         raise SystemExit(
@@ -300,6 +305,8 @@ def main() -> int:
     if result["unknown_pair_ids"]:
         print(f"\n  {result['unknown_pair_ids']} prediction(s) had a pair_id not in "
               f"the benchmark and were ignored.")
+        for line_no, pid in unknown_examples:
+            print(f"    line {line_no}: {pid!r}")
     if result["missing_pair_ids"]:
         print(f"\n  {result['missing_pair_ids']} prediction(s) had no pair_id "
               f"and were ignored.")
