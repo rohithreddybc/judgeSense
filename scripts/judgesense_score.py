@@ -23,6 +23,7 @@ charged as disagreement, matching the paper. Nothing is coerced to a label.
 
     python scripts/judgesense_score.py preds.jsonl
     python scripts/judgesense_score.py preds.jsonl --task factuality --json out.json
+    python scripts/judgesense_score.py preds.jsonl --markdown
 """
 from __future__ import annotations
 
@@ -203,6 +204,8 @@ def main() -> int:
     ap.add_argument("--task", choices=TASKS, default=None)
     ap.add_argument("--bootstrap", type=int, default=2000)
     ap.add_argument("--json", type=Path, default=None, help="also write JSON here")
+    ap.add_argument("--markdown", action="store_true",
+                    help="print the results table as Markdown")
     args = ap.parse_args()
 
     if args.bootstrap < 1:
@@ -220,18 +223,29 @@ def main() -> int:
             "(for example, fact_v2_0001)."
         )
 
-    print(f"\n  {'task':12} {'n':>6} {'repeats':>11} {'cov':>6} {'JSS':>7} {'ceiling':>8} "
-          f"{'dJSS':>8}  {'95% CI':>18}  {'malformed':>9}")
-    print("  " + "-" * 96)
+    if args.markdown:
+        print("\n| task | n | repeats | cov | JSS | ceiling | dJSS | 95% CI | malformed |")
+        print("| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |")
+    else:
+        print(f"\n  {'task':12} {'n':>6} {'repeats':>11} {'cov':>6} {'JSS':>7} {'ceiling':>8} "
+              f"{'dJSS':>8}  {'95% CI':>18}  {'malformed':>9}")
+        print("  " + "-" * 96)
     for task, e in result["tasks"].items():
         d = e.get("delta_jss")
-        d_txt = f"{d:+.4f}" if d is not None else "    --  "
-        ceil = f"{e['jss_repeat']:.4f}" if "jss_repeat" in e else "   --   "
+        d_txt = f"{d:+.4f}" if d is not None else "--"
+        ceil = f"{e['jss_repeat']:.4f}" if "jss_repeat" in e else "--"
         ci = f"[{e['jss_ci'][0]:.3f}, {e['jss_ci'][1]:.3f}]"
         repeat_txt = f"{e['n_repeat_rows']}/{e['n_rows']}"
-        print(f"  {task:12} {e['n_rows']:>6} {repeat_txt:>11} {e['coverage'] or 0:>6.2f} "
-              f"{e['jss']:>7.4f} {ceil:>8} {d_txt:>8}  {ci:>18}  "
-              f"{e['malformed_rate']:>9.3f}")
+        if args.markdown:
+            print(f"| {task} | {e['n_rows']} | {repeat_txt} | {e['coverage'] or 0:.2f} "
+                  f"| {e['jss']:.4f} | {ceil} | {d_txt} | {ci} "
+                  f"| {e['malformed_rate']:.3f} |")
+        else:
+            d_plain = d_txt if d is not None else "    --  "
+            ceil_plain = ceil if "jss_repeat" in e else "   --   "
+            print(f"  {task:12} {e['n_rows']:>6} {repeat_txt:>11} {e['coverage'] or 0:>6.2f} "
+                  f"{e['jss']:>7.4f} {ceil_plain:>8} {d_plain:>8}  {ci:>18}  "
+                  f"{e['malformed_rate']:>9.3f}")
 
     if result["tasks"]:
         print("\n  Pair outcomes:")
