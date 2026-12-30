@@ -343,6 +343,7 @@ def main() -> int:
         print("  once more, unchanged, and supply decision_a_repeat/_b_repeat.")
 
     if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(f"\n  wrote {args.json}")
     return 0
