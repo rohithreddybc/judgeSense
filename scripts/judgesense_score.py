@@ -174,6 +174,10 @@ def score(pred_path: Path, only_task: Optional[str] = None,
 
 
 def main() -> int:
+    # Redirected output on Windows may use a code page without Δ.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(
         description="Score a judge on JudgeSense from a predictions file.")
     ap.add_argument("predictions", type=Path)
