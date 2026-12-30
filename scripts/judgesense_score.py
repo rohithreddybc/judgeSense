@@ -99,6 +99,11 @@ def _norm(value, task: str) -> str:
     return UNCLEAR
 
 
+def _is_missing_decision(value) -> bool:
+    """Return True for absent, null, empty, or whitespace-only decisions."""
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
 def _pair_outcomes(recs: list[dict]) -> dict[str, int]:
     """Count normalized prompt pairs, excluding repeat arms."""
     counts = {"same": 0, "different": 0, "one_unreadable": 0, "both_unreadable": 0}
@@ -177,7 +182,8 @@ def score(pred_path: Path, only_task: Optional[str] = None,
         task = row["_task"]
         if only_task and task != only_task:
             continue
-        if "decision_a" not in p or "decision_b" not in p:
+        if (_is_missing_decision(p.get("decision_a"))
+                or _is_missing_decision(p.get("decision_b"))):
             missing_decisions += 1
         rec = {
             "pair_id": pid,
