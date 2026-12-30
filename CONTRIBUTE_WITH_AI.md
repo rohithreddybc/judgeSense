@@ -17,11 +17,11 @@ LLMs are often used to grade other LLMs. JudgeSense tests whether the grade chan
 
 ## What it uses
 
-A share is 50 short items. A chat app does a quarter of a share in one message, and the page joins your answers with other people's. Claude Code, Codex, Antigravity CLI and local models do a whole share. Any model counts, including one that's already on the leaderboard. A second person running the same model shows whether the result holds up.
+A share is 50 short items. A chat app does a quarter of a share in one message, and the page joins your answers with other people's. Claude Code, Codex, Antigravity CLI, OpenCode and local models do a whole share. Any model counts, including one that's already on the leaderboard. A second person running the same model shows whether the result holds up.
 
 | Way to run it | What it uses |
 |---|---|
-| Your assistant app (Claude Code, Codex or Antigravity CLI) | 4 messages from your normal plan |
+| Your assistant app (Claude Code, Codex, Antigravity CLI or OpenCode) | 4 messages from your normal plan. OpenCode uses the provider you set up in it |
 | A free model on your computer with [Ollama](https://ollama.com) or LM Studio | About 200 short local calls, no account |
 | Any chat app | 1 message |
 

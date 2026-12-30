@@ -137,7 +137,7 @@ def test_pair_outcomes_in_text_and_json(tmp_path, monkeypatch, capsys):
         ("coherence", 3, "3"),
     ]
     bench = {str(i): {"_task": task} for i, (task, _, _) in enumerate(pairs)}
-    monkeypatch.setattr(scorer, "_load_benchmark", lambda: bench)
+    monkeypatch.setattr(scorer, "_load_benchmark", lambda *_: bench)
     rows = [
         {"pair_id": str(i), "decision_a": a, "decision_b": b, "decision_a_repeat": a}
         for i, (_, a, b) in enumerate(pairs)

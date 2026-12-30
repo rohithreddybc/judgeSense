@@ -4,7 +4,7 @@ Everything merged from people other than the maintainer. This page updates itsel
 
 | Merged | People | Runs | Code or docs |
 |---|---|---|---|
-| 24 | 18 | 4 | 20 |
+| 30 | 20 | 5 | 25 |
 
 | # | Date (UTC) | Person | Kind | What | Link |
 |---|---|---|---|---|---|
@@ -32,5 +32,11 @@ Everything merged from people other than the maintainer. This page updates itsel
 | 22 | 2026-12-30 | [devyansh7887](https://github.com/devyansh7887) | code or docs | Trim prediction pair IDs before lookup and duplicate detection | [#94](https://github.com/rohithreddybc/judgeSense/pull/94) |
 | 23 | 2026-12-30 | [ame-ml-ai](https://github.com/ame-ml-ai) | code or docs | Keep redirected scorer output readable on cp1252 streams | [#62](https://github.com/rohithreddybc/judgeSense/pull/62) |
 | 24 | 2026-12-30 | [Prjhage](https://github.com/Prjhage) | code or docs | Accept whole decimal scores for coherence without rounding | [#95](https://github.com/rohithreddybc/judgeSense/pull/95) |
+| 25 | 2026-12-30 | [devyansh7887](https://github.com/devyansh7887) | code or docs | Run JudgeSense shares through OpenCode | [#98](https://github.com/rohithreddybc/judgeSense/pull/98) |
+| 26 | 2026-12-30 | [devyansh7887](https://github.com/devyansh7887) | run | Community run: local-qwen2.5-coder-7b-instruct-q4&#95;k&#95;m--devyansh7887--s6 | [#100](https://github.com/rohithreddybc/judgeSense/pull/100) |
+| 27 | 2026-12-30 | [devyansh7887](https://github.com/devyansh7887) | code or docs | Flag near-identical passages in v2 relevance pairs | [#101](https://github.com/rohithreddybc/judgeSense/pull/101) |
+| 28 | 2026-12-30 | [Sinan2114](https://github.com/Sinan2114) | code or docs | Report input lines for the first three unknown pair IDs | [#103](https://github.com/rohithreddybc/judgeSense/pull/103) |
+| 29 | 2026-12-30 | [todos125m](https://github.com/todos125m) | code or docs | Record normalized dataset hashes in scorer JSON | [#102](https://github.com/rohithreddybc/judgeSense/pull/102) |
+| 30 | 2026-12-30 | [Sinan2114](https://github.com/Sinan2114) | code or docs | Score CSV predictions alongside JSON Lines | [#104](https://github.com/rohithreddybc/judgeSense/pull/104) |
 
 Want to be next? [Add a run](../CONTRIBUTE_WITH_AI.md) or pick a [starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue).

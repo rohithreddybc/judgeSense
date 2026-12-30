@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "local-qwen2.5-coder-7b-instruct-q4_k_m--devyansh7887--s6",
+  "set": "share",
+  "share": 6,
+  "github": "devyansh7887",
+  "university": "",
+  "company": "",
+  "mode": "app",
+  "app": "opencode",
+  "model": "local/qwen2.5-coder-7b-instruct-q4_k_m",
+  "model_revision": "unknown",
+  "quantization": "",
+  "server": "",
+  "server_version": "",
+  "hardware": "",
+  "temperature": null,
+  "seed": null,
+  "max_tokens": null,
+  "thinking": "app-default",
+  "system_prompt_sha256": "25972df1c2c4ce992a59450de9ce48b5b7d1b40af671375aec1565cea33024a3",
+  "data_sha256": {
+    "factuality": "ea9af731371288b65a9fa0fe0a9a89582063925c7863d8024ddb50d3d6a95cbc",
+    "coherence": "71652eec3ab2de3b34bf5b9589596059c45144d237a93f5a5e0db9ac4dd49281"
+  },
+  "harness_version": "0.1.0",
+  "started_at": "2026-12-30T10:57:13Z",
+  "finished_at": "2026-12-30T11:00:31Z",
+  "ai_assistance": "full",
+  "vendor_tie": false,
+  "notes": "",
+  "found_via": "not_said",
+  "calls": [
+    {
+      "ms": 68754,
+      "input_tokens": 4223,
+      "output_tokens": 751,
+      "model_reported": null,
+      "reply_sha256": "1f866d27803f6bb2ccea5b9c5e2c132a48ec30297422f678dae71b3781f3c8c5"
+    },
+    {
+      "ms": 42545,
+      "input_tokens": 4276,
+      "output_tokens": 751,
+      "model_reported": null,
+      "reply_sha256": "de1073d0ee62aa10db418176a8a3bad8b703e6cec8ee0829c0b1adaf9119db3b"
+    },
+    {
+      "ms": 42401,
+      "input_tokens": 4223,
+      "output_tokens": 751,
+      "model_reported": null,
+      "reply_sha256": "bcc081edf1df0f4b1f7e4f2f20e8585f4f9a753f378d177cf4d6de0c3be7d6f3"
+    },
+    {
+      "ms": 43675,
+      "input_tokens": 4274,
+      "output_tokens": 751,
+      "model_reported": null,
+      "reply_sha256": "15aa7435cf1c818bfd7424ed60c5c8f4f0e57a3959b0684197159398e5421fd9"
+    }
+  ]
+}

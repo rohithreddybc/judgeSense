@@ -101,3 +101,27 @@ def test_missing_decisions_reported_once_per_scored_row(tmp_path, monkeypatch, c
     assert complete["missing_decision_rows"] == 0
     assert "missing decision_a or decision_b" not in capsys.readouterr().out
     assert payload["tasks"] == complete["tasks"]
+
+
+def test_unknown_examples_use_physical_lines_and_leave_scores_unchanged(tmp_path, monkeypatch, capsys):
+    pid = next(iter(scorer._load_benchmark()))
+    valid = json.dumps({"pair_id": pid, "decision_a": "YES", "decision_b": "NO"})
+    preds = tmp_path / "preds.jsonl"
+    output = tmp_path / "scores.json"
+    monkeypatch.setattr(sys, "argv", ["judgesense_score.py", str(preds), "--bootstrap",
+                                     "50", "--json", str(output)])
+    preds.write_text(valid, encoding="utf-8")
+    assert scorer.main() == 0
+    baseline = json.loads(output.read_text(encoding="utf-8"))
+    capsys.readouterr()
+
+    bad = [json.dumps({"pair_id": f"unknown-{i}"}) for i in range(4)]
+    preds.write_text("\n".join([bad[0], "", valid, *bad[1:]]), encoding="utf-8")
+    assert scorer.main() == 0
+    message = capsys.readouterr().out
+    for i, line in enumerate((1, 4, 5)):
+        assert f"line {line}: 'unknown-{i}'" in message
+    assert "unknown-3" not in message
+    result = json.loads(output.read_text(encoding="utf-8"))
+    assert result["unknown_pair_ids"] == 4
+    assert result["tasks"] == baseline["tasks"]

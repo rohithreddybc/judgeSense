@@ -5,7 +5,8 @@ on their own judge. This takes a predictions file and returns JSS, the repeat
 ceiling, and ΔJSS with a clustered interval -- no API keys, no provider clients,
 no dependency on how the predictions were produced.
 
-INPUT: JSON Lines, one object per benchmark row.
+INPUT: JSON Lines, one object per benchmark row, or .csv with the same
+field names as headers. Leave optional repeat cells blank when unavailable.
 
     {"pair_id": "fact_v2_0001",
      "decision_a": "YES", "decision_b": "NO",
@@ -21,6 +22,10 @@ INPUT: JSON Lines, one object per benchmark row.
 Anything the task's label set does not contain is treated as malformed and
 charged as disagreement, matching the paper. Nothing is coerced to a label.
 
+JSON output includes dataset_hashes for all available benchmark files loaded,
+even when --task filters the scored rows. The SHA-256 digest normalizes only
+CRLF to LF; the keys are paths relative to the repository.
+
     python scripts/judgesense_score.py preds.jsonl
     python scripts/judgesense_score.py preds.jsonl --task factuality --json out.json
     python scripts/judgesense_score.py preds.jsonl --markdown
@@ -28,6 +33,9 @@ charged as disagreement, matching the paper. Nothing is coerced to a label.
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
+import io
 import json
 import sys
 from collections import defaultdict
@@ -47,13 +55,19 @@ TASKS = ("factuality", "coherence", "relevance", "preference")
 DATA = REPO / "data" / "v2"
 
 
-def _load_benchmark() -> Dict[str, dict]:
+def _load_benchmark(dataset_hashes: Optional[Dict[str, str]] = None) -> Dict[str, dict]:
+    """Load all available task files, optionally recording their normalized hashes."""
     index: Dict[str, dict] = {}
     for task in TASKS:
         path = DATA / f"{task}.jsonl"
         if not path.exists():
             continue
-        for line in path.open(encoding="utf-8"):
+        raw = path.read_bytes()
+        if dataset_hashes is not None:
+            dataset_hashes[f"data/v2/{path.name}"] = hashlib.sha256(
+                raw.replace(b"\r\n", b"\n")).hexdigest()
+        # Parse the same bytes we hashed, preserving universal-newline behavior.
+        for line in io.StringIO(raw.decode("utf-8"), newline=None):
             line = line.strip()
             if line:
                 row = json.loads(line)
@@ -99,9 +113,36 @@ def _has_nonblank_prediction_rows(pred_path: Path) -> bool:
         return any(line.strip() for line in handle)
 
 
+def _predictions(pred_path: Path):
+    with pred_path.open(encoding="utf-8-sig", newline="") as stream:
+        if pred_path.suffix.lower() == ".csv":
+            rows = csv.DictReader(stream)
+            required = {"pair_id", "decision_a", "decision_b"}
+            if not required.issubset(rows.fieldnames or []):
+                raise SystemExit("CSV requires pair_id, decision_a and decision_b headers")
+            for row in rows:
+                for field in ("decision_a_repeat", "decision_b_repeat"):
+                    if not (row.get(field) or "").strip():
+                        row.pop(field, None)
+                yield rows.line_num, row
+            return
+
+        for line_no, line in enumerate(stream, start=1):
+            if not line.strip():
+                continue
+            try:
+                yield line_no, json.loads(line)
+            except json.JSONDecodeError:
+                raise SystemExit(
+                    f"invalid JSON in {pred_path}: line {line_no}"
+                ) from None
+
+
 def score(pred_path: Path, only_task: Optional[str] = None,
-          n_bootstrap: int = 2000) -> dict:
-    bench = _load_benchmark()
+          n_bootstrap: int = 2000, *,
+          unknown_examples: Optional[List[tuple[int, str]]] = None) -> dict:
+    dataset_hashes: Dict[str, str] = {}
+    bench = _load_benchmark(dataset_hashes)
     if not bench:
         raise SystemExit("no benchmark data found under data/v2/")
 
@@ -111,16 +152,7 @@ def score(pred_path: Path, only_task: Optional[str] = None,
     missing = 0
     missing_decisions = 0
     seen = set()
-    for line_no, line in enumerate(pred_path.open(encoding="utf-8-sig"), start=1):
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            p = json.loads(line)
-        except json.JSONDecodeError:
-            raise SystemExit(
-                f"invalid JSON in {pred_path}: line {line_no}"
-            ) from None
+    for line_no, p in _predictions(pred_path):
         raw_pid = p.get("pair_id")
         pid = "" if raw_pid is None else str(raw_pid).strip()
         if not pid:
@@ -129,6 +161,8 @@ def score(pred_path: Path, only_task: Optional[str] = None,
         row = bench.get(pid)
         if row is None:
             unknown += 1
+            if unknown_examples is not None and len(unknown_examples) < 3:
+                unknown_examples.append((line_no, pid))
             continue
         if pid in seen:
             duplicates += 1
@@ -154,6 +188,7 @@ def score(pred_path: Path, only_task: Optional[str] = None,
 
     out: Dict[str, dict] = {
         "tasks": {},
+        "dataset_hashes": dataset_hashes,
         "unknown_pair_ids": unknown,
         "duplicate_pair_ids": duplicates,
         "missing_pair_ids": missing,
@@ -239,9 +274,11 @@ def main() -> int:
         raise SystemExit(f"--json expects a file, got a directory: {args.json}")
     if not _has_nonblank_prediction_rows(args.predictions):
         raise SystemExit(
-            f"predictions file is empty (no nonblank JSONL rows): {args.predictions}"
+            f"predictions file is empty (no nonblank rows): {args.predictions}"
         )
-    result = score(args.predictions, args.task, args.bootstrap)
+    unknown_examples = []
+    result = score(args.predictions, args.task, args.bootstrap,
+                   unknown_examples=unknown_examples)
     if not result["tasks"]:
         scope = f" for task {args.task}" if args.task else ""
         raise SystemExit(
@@ -296,6 +333,8 @@ def main() -> int:
     if result["unknown_pair_ids"]:
         print(f"\n  {result['unknown_pair_ids']} prediction(s) had a pair_id not in "
               f"the benchmark and were ignored.")
+        for line_no, pid in unknown_examples:
+            print(f"    line {line_no}: {pid!r}")
     if result["missing_pair_ids"]:
         print(f"\n  {result['missing_pair_ids']} prediction(s) had no pair_id "
               f"and were ignored.")

@@ -17,13 +17,15 @@ If your AI says it can't open links, open [this text](community/ask/s1w2.txt), p
 
 ### Contributors
 
-**18 people have joined so far.**
+**20 people have joined so far.**
 
 | | Person | University or company | Added |
 |---|---|---|---|
+| <img src="https://github.com/Sinan2114.png?size=64" width="32" alt=""> | [Sinan2114](https://github.com/Sinan2114) |  | [code or docs #103](https://github.com/rohithreddybc/judgeSense/pull/103), [code or docs #104](https://github.com/rohithreddybc/judgeSense/pull/104) |
+| <img src="https://github.com/todos125m.png?size=64" width="32" alt=""> | [todos125m](https://github.com/todos125m) |  | [code or docs #102](https://github.com/rohithreddybc/judgeSense/pull/102) |
+| <img src="https://github.com/devyansh7887.png?size=64" width="32" alt=""> | [devyansh7887](https://github.com/devyansh7887) |  | [code or docs #94](https://github.com/rohithreddybc/judgeSense/pull/94), [code or docs #98](https://github.com/rohithreddybc/judgeSense/pull/98), [run #100](https://github.com/rohithreddybc/judgeSense/pull/100), [code or docs #101](https://github.com/rohithreddybc/judgeSense/pull/101) |
 | <img src="https://github.com/Prjhage.png?size=64" width="32" alt=""> | [Prjhage](https://github.com/Prjhage) |  | [code or docs #71](https://github.com/rohithreddybc/judgeSense/pull/71), [code or docs #95](https://github.com/rohithreddybc/judgeSense/pull/95) |
 | <img src="https://github.com/ame-ml-ai.png?size=64" width="32" alt=""> | [ame-ml-ai](https://github.com/ame-ml-ai) |  | [code or docs #62](https://github.com/rohithreddybc/judgeSense/pull/62) |
-| <img src="https://github.com/devyansh7887.png?size=64" width="32" alt=""> | [devyansh7887](https://github.com/devyansh7887) |  | [code or docs #94](https://github.com/rohithreddybc/judgeSense/pull/94) |
 | <img src="https://github.com/dkren821.png?size=64" width="32" alt=""> | [dkren821](https://github.com/dkren821) |  | [code or docs #90](https://github.com/rohithreddybc/judgeSense/pull/90) |
 | <img src="https://github.com/Enrilefty.png?size=64" width="32" alt=""> | [Enrilefty](https://github.com/Enrilefty) |  | [code or docs #86](https://github.com/rohithreddybc/judgeSense/pull/86), [code or docs #91](https://github.com/rohithreddybc/judgeSense/pull/91), [run #92](https://github.com/rohithreddybc/judgeSense/pull/92) |
 | <img src="https://github.com/Aaryandaksh007.png?size=64" width="32" alt=""> | [Aaryandaksh007](https://github.com/Aaryandaksh007) |  | [code or docs #65](https://github.com/rohithreddybc/judgeSense/pull/65), [run #85](https://github.com/rohithreddybc/judgeSense/pull/85) |
@@ -49,6 +51,7 @@ A model gets its score once 4 different shares are in. Every run counts, and rep
 |---|---|---|---|
 | antigravity-default (antigravity) | 1 of 10 | 3 | Enrilefty |
 | haiku (claude) | 1 of 10 | 3 | rohithreddybc |
+| local/qwen2.5-coder-7b-instruct-q4&#95;k&#95;m (opencode) | 1 of 10 | 3 | devyansh7887 |
 | muse-spark-1.3 (manual) | 1 of 10 | 3 | Aaryandaksh007 |
 | qwen3:8b | 1 of 10 | 3 | beartester34 |
 | gpt-6.3-astra (Codex, one paste) | 0 of 10 | 15 one-paste answers | neilangelomartinez |

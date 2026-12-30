@@ -219,6 +219,10 @@ def test_checker_accepts_every_adapter(app, tmp_path, monkeypatch):
     monkeypatch.setitem(apps.ADAPTERS, app, fake)
     folder = run.run("app", "", "Alice", share=2, app=app, root=tmp_path, progress=quiet)
     assert validate.validate_dir(folder, "alice", folder.parent) == []
+    sub, _ = read(folder)
+    for bad in ("nope", ["claude"], {"claude": 1}, None):
+        errors = validate.check_submission({**sub, "app": bad}, folder.name, "alice", False)
+        assert any("app must be one of" in e for e in errors)
 
 
 def test_parse_tolerant_and_by_id():

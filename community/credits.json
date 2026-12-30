@@ -108,5 +108,30 @@
     "github": "Prjhage",
     "what": "Scorer reads 4.0 as the score 4",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/95"
+  },
+  {
+    "github": "devyansh7887",
+    "what": "OpenCode adapter",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/98"
+  },
+  {
+    "github": "devyansh7887",
+    "what": "Check for near-identical v2 relevance passages",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/101"
+  },
+  {
+    "github": "Sinan2114",
+    "what": "Scorer shows lines of unknown pair ids",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/103"
+  },
+  {
+    "github": "todos125m",
+    "what": "Dataset hashes in the scorer's JSON report",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/102"
+  },
+  {
+    "github": "Sinan2114",
+    "what": "Scorer accepts CSV files",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/104"
   }
 ]
