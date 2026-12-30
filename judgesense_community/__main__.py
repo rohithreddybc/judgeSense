@@ -39,7 +39,8 @@ def parser() -> argparse.ArgumentParser:
                        help="how you came to the project (public)")
         r.add_argument("--yes", action="store_true", help="do not ask for confirmation")
         r.add_argument("--no-submit", action="store_true")
-    sp.add_parser("suggest", help="list models nobody has run yet, smallest first")
+    suggestions = sp.add_parser("suggest", help="list models nobody has run yet, smallest first")
+    suggestions.add_argument("--max-gb", type=float, help="maximum model size in GB, inclusive")
     q = sp.add_parser("prompts", help="write the paste-ready prompts of all 10 shares")
     q.add_argument("--root", default=str(core.REPO_ROOT), help="default: this repository")
     v = sp.add_parser("validate", help="check a run folder")
@@ -150,6 +151,11 @@ def main(argv=None) -> int:
             return go(a, a.command == "go")
         if a.command == "suggest":
             models = suggest.suggest()
+            if a.max_gb is not None:
+                models = [m for m in models if m["size_gb"] <= a.max_gb]
+                if not models:
+                    print(f"No suggestions of {a.max_gb:g} GB or less.")
+                    return 0
             for m in models:
                 print(f"{m['model']}  {m['size_gb']} GB  {m.get('fits', '')}")
             if not models:
