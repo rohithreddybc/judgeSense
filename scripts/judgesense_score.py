@@ -266,6 +266,8 @@ def main() -> int:
         raise SystemExit(f"expected a file, got a directory: {args.predictions}")
     if args.json is not None and args.json.is_dir():
         raise SystemExit(f"--json expects a file, got a directory: {args.json}")
+    if args.json is not None and args.json.exists() and args.json.samefile(args.predictions):
+        raise SystemExit("--json must point to a different file from the predictions")
     unknown_examples = []
     result = score(args.predictions, args.task, args.bootstrap,
                    unknown_examples=unknown_examples)
