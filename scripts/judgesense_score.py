@@ -121,6 +121,12 @@ def _predictions(pred_path: Path):
             rows = csv.DictReader(stream)
             required = {"pair_id", "decision_a", "decision_b"}
             if not required.issubset(rows.fieldnames or []):
+                fieldnames = rows.fieldnames or []
+                if len(fieldnames) == 1 and ";" in fieldnames[0]:
+                    raise SystemExit(
+                        "CSV file uses semicolons instead of commas; "
+                        "save it with commas and try again"
+                    )
                 raise SystemExit("CSV requires pair_id, decision_a and decision_b headers")
             for row in rows:
                 for field in ("decision_a_repeat", "decision_b_repeat"):
