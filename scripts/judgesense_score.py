@@ -107,6 +107,12 @@ def _pair_outcomes(recs: list[dict]) -> dict[str, int]:
     return counts
 
 
+def _has_nonblank_prediction_rows(pred_path: Path) -> bool:
+    """Return whether the JSONL input contains at least one nonblank row."""
+    with pred_path.open(encoding="utf-8-sig") as handle:
+        return any(line.strip() for line in handle)
+
+
 def _predictions(pred_path: Path):
     with pred_path.open(encoding="utf-8-sig", newline="") as stream:
         if pred_path.suffix.lower() == ".csv":
@@ -266,6 +272,10 @@ def main() -> int:
         raise SystemExit(f"expected a file, got a directory: {args.predictions}")
     if args.json is not None and args.json.is_dir():
         raise SystemExit(f"--json expects a file, got a directory: {args.json}")
+    if not _has_nonblank_prediction_rows(args.predictions):
+        raise SystemExit(
+            f"predictions file is empty (no nonblank rows): {args.predictions}"
+        )
     unknown_examples = []
     result = score(args.predictions, args.task, args.bootstrap,
                    unknown_examples=unknown_examples)

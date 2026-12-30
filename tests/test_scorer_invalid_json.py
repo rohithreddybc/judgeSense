@@ -82,7 +82,7 @@ def test_benchmark_json_decode_error_is_not_converted_to_system_exit(
     (data_dir / "factuality.jsonl").write_text("{not valid json\n", encoding="utf-8")
 
     preds = tmp_path / "preds.jsonl"
-    preds.write_text("", encoding="utf-8")
+    preds.write_text('{"pair_id": "x"}\n', encoding="utf-8")
 
     monkeypatch.setattr(scorer, "DATA", data_dir)
     monkeypatch.setattr(sys, "argv", ["judgesense_score.py", str(preds)])

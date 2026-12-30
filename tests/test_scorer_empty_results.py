@@ -1,4 +1,5 @@
 """The public scorer must fail rather than report success with no matched rows."""
+
 from __future__ import annotations
 
 import json
@@ -29,9 +30,12 @@ class TestScorerEmptyResults(unittest.TestCase):
         self.output = self.root / "report.json"
 
     def run_scorer(self, rows, *args):
-        self.preds.write_text(
-            "\n".join(json.dumps(row) for row in rows), encoding="utf-8"
+        content = (
+            rows
+            if isinstance(rows, str)
+            else "\n".join(json.dumps(row) for row in rows)
         )
+        self.preds.write_text(content, encoding="utf-8")
         # Override only the data directory; execute the real CLI entry point.
         code = (
             "import runpy, sys; from pathlib import Path; "
@@ -40,10 +44,31 @@ class TestScorerEmptyResults(unittest.TestCase):
             "raise SystemExit(ns['main']())"
         )
         return subprocess.run(
-            [sys.executable, "-c", code, str(SCORER), str(self.data),
-             str(self.preds), "--bootstrap", "10", "--json", str(self.output), *args],
-            capture_output=True, text=True, encoding="utf-8", check=False,
+            [
+                sys.executable,
+                "-c",
+                code,
+                str(SCORER),
+                str(self.data),
+                str(self.preds),
+                "--bootstrap",
+                "10",
+                "--json",
+                str(self.output),
+                *args,
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
         )
+
+    def assert_empty_predictions(self, result):
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("predictions file is empty", result.stderr.lower())
+        self.assertNotIn("no predictions matched", result.stderr.lower())
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertFalse(self.output.exists())
 
     def assert_no_matches(self, result):
         self.assertNotEqual(result.returncode, 0)
@@ -54,7 +79,10 @@ class TestScorerEmptyResults(unittest.TestCase):
         self.assertFalse(self.output.exists())
 
     def test_empty_file(self):
-        self.assert_no_matches(self.run_scorer([]))
+        self.assert_empty_predictions(self.run_scorer([]))
+
+    def test_blank_lines_only_file(self):
+        self.assert_empty_predictions(self.run_scorer("\n  \t\n\n"))
 
     def test_unknown_pair_id(self):
         self.assert_no_matches(self.run_scorer([{"pair_id": "unknown"}]))
