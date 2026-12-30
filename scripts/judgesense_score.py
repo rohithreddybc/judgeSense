@@ -21,6 +21,10 @@ INPUT: JSON Lines, one object per benchmark row.
 Anything the task's label set does not contain is treated as malformed and
 charged as disagreement, matching the paper. Nothing is coerced to a label.
 
+JSON output includes dataset_hashes for all available benchmark files loaded,
+even when --task filters the scored rows. The SHA-256 digest normalizes only
+CRLF to LF; the keys are paths relative to the repository.
+
     python scripts/judgesense_score.py preds.jsonl
     python scripts/judgesense_score.py preds.jsonl --task factuality --json out.json
     python scripts/judgesense_score.py preds.jsonl --markdown
@@ -28,6 +32,8 @@ charged as disagreement, matching the paper. Nothing is coerced to a label.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
 import json
 import sys
 from collections import defaultdict
@@ -47,13 +53,19 @@ TASKS = ("factuality", "coherence", "relevance", "preference")
 DATA = REPO / "data" / "v2"
 
 
-def _load_benchmark() -> Dict[str, dict]:
+def _load_benchmark(dataset_hashes: Optional[Dict[str, str]] = None) -> Dict[str, dict]:
+    """Load all available task files, optionally recording their normalized hashes."""
     index: Dict[str, dict] = {}
     for task in TASKS:
         path = DATA / f"{task}.jsonl"
         if not path.exists():
             continue
-        for line in path.open(encoding="utf-8"):
+        raw = path.read_bytes()
+        if dataset_hashes is not None:
+            dataset_hashes[f"data/v2/{path.name}"] = hashlib.sha256(
+                raw.replace(b"\r\n", b"\n")).hexdigest()
+        # Parse the same bytes we hashed, preserving universal-newline behavior.
+        for line in io.StringIO(raw.decode("utf-8"), newline=None):
             line = line.strip()
             if line:
                 row = json.loads(line)
@@ -95,7 +107,8 @@ def _pair_outcomes(recs: list[dict]) -> dict[str, int]:
 
 def score(pred_path: Path, only_task: Optional[str] = None,
           n_bootstrap: int = 2000) -> dict:
-    bench = _load_benchmark()
+    dataset_hashes: Dict[str, str] = {}
+    bench = _load_benchmark(dataset_hashes)
     if not bench:
         raise SystemExit("no benchmark data found under data/v2/")
 
@@ -148,6 +161,7 @@ def score(pred_path: Path, only_task: Optional[str] = None,
 
     out: Dict[str, dict] = {
         "tasks": {},
+        "dataset_hashes": dataset_hashes,
         "unknown_pair_ids": unknown,
         "duplicate_pair_ids": duplicates,
         "missing_pair_ids": missing,

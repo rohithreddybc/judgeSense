@@ -27,7 +27,7 @@ def test_invalid_json_line_exits_with_file_and_line_number(tmp_path, monkeypatch
             "_task": "factuality",
         }
     }
-    monkeypatch.setattr(scorer, "_load_benchmark", lambda: bench)
+    monkeypatch.setattr(scorer, "_load_benchmark", lambda *_: bench)
 
     preds = tmp_path / "preds.jsonl"
     out_json = tmp_path / "out.json"
