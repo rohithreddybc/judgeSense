@@ -350,6 +350,25 @@ def test_empty_board_and_suggest(tmp_path):
     assert [m["model"] for m in suggest.suggest(tmp_path, models)] == ["small", "big"]
 
 
+def test_score_prints_aligned_table(tmp_path, monkeypatch, capsys):
+    folder = make(tmp_path)
+    scores = {
+        "factuality": dict(jss=0.987654, ceiling=1.0, delta=-0.012346, ci_low=-0.1, ci_high=0.0,
+                           n_rows=25, unparseable_rate=0.0, accuracy=0.82, content_following=None, passes_floor=True),
+        "coherence": dict(jss=0.5, ceiling=0.75, delta=-0.25, ci_low=-0.5, ci_high=-0.1,
+                          n_rows=9, unparseable_rate=0.25, accuracy=None, content_following=None, passes_floor=False),
+    }
+    monkeypatch.setattr(core, "score", lambda rows, replies, tasks: scores)
+
+    assert cli.main(["score", str(folder)]) == 0
+    assert capsys.readouterr().out == (
+        "Task           JSS  Ceiling    Delta  CI low  CI high  Rows  Unparsed  Accuracy  Following   Pass\n"
+        "----------  ------  -------  -------  ------  -------  ----  --------  --------  ---------  -----\n"
+        "factuality  0.9877      1.0  -0.0123    -0.1      0.0    25       0.0      0.82       None   True\n"
+        "coherence      0.5     0.75    -0.25    -0.5     -0.1     9      0.25      None       None  False\n"
+    )
+
+
 def test_constant_judge():
     rows = {r["pair_id"]: r for r in core.load_rows("full")}
     replies = {p: {k: CONSTANT[r["task_type"]] for k in core.REPLY_KEYS} for p, r in rows.items()}

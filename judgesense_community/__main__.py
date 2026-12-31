@@ -142,6 +142,27 @@ def go(a, submit_after: bool, ask=input, root: Path = core.REPO_ROOT) -> int:
     return 0
 
 
+def _print_scores(scores: dict) -> None:
+    if not scores:
+        return
+    labels = {
+        "jss": "JSS", "ceiling": "Ceiling", "delta": "Delta", "ci_low": "CI low", "ci_high": "CI high",
+        "n_rows": "Rows", "unparseable_rate": "Unparsed", "accuracy": "Accuracy",
+        "content_following": "Following", "passes_floor": "Pass",
+    }
+    rows = [["Task", *labels.values()]]
+    for task, metrics in scores.items():
+        values = (metrics[key] for key in labels)
+        rows.append([task] + [str(round(v, 4) if isinstance(v, float) else v) for v in values])
+
+    widths = [max(map(len, column)) for column in zip(*rows)]
+    rows.insert(1, ["-" * width for width in widths])
+    for row in rows:
+        cells = [cell.rjust(width) for cell, width in zip(row, widths)]
+        cells[0] = row[0].ljust(widths[0])
+        print("  ".join(cells))
+
+
 def main(argv=None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
@@ -188,8 +209,7 @@ def main(argv=None) -> int:
             sub = validate.load_submission(a.path)
             rows = {r["pair_id"]: r for r in core.load_rows(sub["set"], sub["share"])}
             replies = {r["pair_id"]: r for r in validate.load_replies(a.path)}
-            for task, s in core.score(rows, replies, core.SET_TASKS[sub["set"]]).items():
-                print(task, {k: round(v, 4) if isinstance(v, float) else v for k, v in s.items()})
+            _print_scores(core.score(rows, replies, core.SET_TASKS[sub["set"]]))
         elif a.command == "board":
             data = board.build(a.root)
             print(f"{len(data['runs'])} community run(s). Wrote {(Path(a.root) / 'community').as_posix()}/")
