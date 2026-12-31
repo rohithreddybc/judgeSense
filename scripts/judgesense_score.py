@@ -142,11 +142,16 @@ def _predictions(pred_path: Path):
             if not line.strip():
                 continue
             try:
-                yield line_no, json.loads(line)
+                row = json.loads(line)
             except json.JSONDecodeError:
                 raise SystemExit(
                     f"invalid JSON in {pred_path}: line {line_no}"
                 ) from None
+            if not isinstance(row, dict):
+                raise SystemExit(
+                    f"expected a JSON object in {pred_path}: line {line_no}"
+                )
+            yield line_no, row
 
 
 def score(pred_path: Path, only_task: Optional[str] = None,

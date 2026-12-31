@@ -74,6 +74,32 @@ def test_invalid_json_line_exits_with_file_and_line_number(tmp_path, monkeypatch
     assert not out_json.exists()
 
 
+@pytest.mark.parametrize("line", ['["PAYLOAD_MARKER", 2]', '"PAYLOAD_MARKER"', "3", "null"])
+def test_line_that_is_not_an_object_exits_with_file_and_line_number(
+    tmp_path, monkeypatch, line
+):
+    preds = tmp_path / "preds.jsonl"
+    out_json = tmp_path / "out.json"
+    preds.write_text(
+        '{"pair_id": "fact_v2_0001", "decision_a": "YES", "decision_b": "YES"}\n\n'
+        + line + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        sys, "argv", ["judgesense_score.py", str(preds), "--json", str(out_json)]
+    )
+
+    with pytest.raises(SystemExit) as exc_info:
+        scorer.main()
+
+    msg = str(exc_info.value)
+    assert "expected a JSON object" in msg
+    assert preds.name in msg
+    assert "line 3" in msg
+    assert "PAYLOAD_MARKER" not in msg
+    assert not out_json.exists()
+
+
 def test_benchmark_json_decode_error_is_not_converted_to_system_exit(
     tmp_path, monkeypatch
 ):
