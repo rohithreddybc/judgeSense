@@ -93,6 +93,9 @@ def _load_rows(csv_path: Path) -> List[dict]:
                 raise SystemExit(
                     "CSV requires item_id, decision_a and decision_b headers"
                 )
+            for name, count in Counter(rows.fieldnames).items():
+                if count > 1 and name in required | {"decision_a_repeat", "decision_b_repeat"}:
+                    raise SystemExit(f"duplicate CSV header: {name}")
             parsed: List[dict] = []
             for row in rows:
                 if None in row:
