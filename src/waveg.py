@@ -14,7 +14,8 @@ Money rules, all enforced here:
   * A chunk is submitted only if the actual cost of everything collected in the
     credit window, plus the worst case of everything in flight, plus the worst case
     of the chunk, stays within the effective cap, which is fixed at the first live command from the
-    credit then left and is at most CAP_USD. There is one credit window, pinned in the roster.
+    credit then left and is at most CAP_USD, less the reserve for other active keys of the organization
+    (amendment A1). There is one credit window, pinned in the roster.
   * The estimated prompt tokens of the chunks of one model that are in flight stay within
     QUEUE_SHARE of that model's batch queue limit; a chunk that does not fit waits for a collection.
   * No chunk is submitted within MARGIN_H of the window's expiry or after the stop instant.
@@ -67,7 +68,7 @@ DOCS_DIR = _REPO / "docs" / "wave_g"
 ROSTER_PATH = DOCS_DIR / "roster.json"
 HASHES_PATH = DOCS_DIR / "hashes.json"
 RESULTS_DIR = _REPO / "data" / "results_waveG"
-PREREG_TAG = "waveG-prereg"
+PREREG_TAG = "waveG-prereg-A1"
 CODE_FILES = ("src/waveg.py",)
 
 BENCH_DESIGN = "S120"
@@ -377,6 +378,14 @@ class Ledger:
 
     def cap(self) -> Optional[float]:
         return next((e["effective_cap"] for e in _load(self.path) if e["event"] == "cap"), None)
+
+    def cap_credit(self) -> Optional[float]:
+        """The remaining credit stored with the cap at the first live command."""
+        return next((e["credit_remaining_usd"] for e in _load(self.path) if e["event"] == "cap"), None)
+
+    def reserve(self) -> float:
+        """The largest reserve for other active keys ever stored (amendment A1); it is never lowered."""
+        return max((e["reserve_usd"] for e in _load(self.path) if e["event"] == "key_reserve"), default=0.0)
 
     def add(self, event: str, chunk_id: str, **kw) -> None:
         _append([dict(event=event, chunk_id=chunk_id, ts=_now(), **kw)], self.path)
@@ -1507,7 +1516,43 @@ def git_state() -> dict:
 
 
 GATE_FACTS = {"api_credit_claimed": True, "auto_reload_off": True, "purchased_balance_usd": 0,
-              "payment_method_on_file": False, "data_sharing_off": True, "waveg_key_only_active_key": True}
+              "payment_method_on_file": False, "data_sharing_off": True}
+
+
+def key_months() -> int:
+    """Amendment A1: the calendar months (UTC) from the start of the credit window to the later of its
+    expiry and the end of LOST_AFTER_STOP_S after the stop instant. Each other active key may spend
+    its monthly limit once in each of them."""
+    a = datetime.fromtimestamp(_epoch(ROSTER["window_start"]), timezone.utc)
+    b = datetime.fromtimestamp(max(_epoch(ROSTER["window_expires"]),
+                                   _epoch(ROSTER["stop_instant"]) + LOST_AFTER_STOP_S), timezone.utc)
+    return (b.year - a.year) * 12 + b.month - a.month + 1
+
+
+def key_reserve(g: dict) -> float:
+    """Amendment A1. Either the Wave G key is the only active API key of the organization and no other key
+    is listed, or it is not and `other_active_keys` lists every other active key with its name and the hard
+    monthly limit set on it; the reserve is the sum of those limits times key_months()."""
+    only, others = g.get("waveg_key_only_active_key"), g.get("other_active_keys")
+    if not isinstance(only, bool):
+        raise Refused("the owner gate does not say whether the Wave G key is the only active API key")
+    if only:
+        if others not in (None, []):
+            raise Refused("the owner gate lists other active keys although the Wave G key is the only one")
+        return 0.0
+    if not isinstance(others, list) or not others:
+        raise Refused("the owner gate says other API keys are active but does not list them in other_active_keys")
+    names, total = set(), 0.0
+    for k in others:
+        lim = k.get("hard_limit_usd_per_month") if isinstance(k, dict) else None
+        name = k.get("name") if isinstance(k, dict) else None
+        if not isinstance(name, str) or not name.strip() or name in names:
+            raise Refused("each entry of other_active_keys needs its own non-empty name")
+        if isinstance(lim, bool) or not isinstance(lim, (int, float)) or not math.isfinite(lim) or lim <= 0:
+            raise Refused(f"the other active key {name!r} needs a positive hard_limit_usd_per_month")
+        names.add(name)
+        total += lim
+    return round(total * key_months(), 6)
 
 
 def read_gate(root: Path) -> dict:
@@ -1535,6 +1580,7 @@ def assert_owner_gate(root: Path, pilot: bool) -> Tuple[dict, List[str]]:
     left = g.get("credit_remaining_usd")
     if isinstance(left, bool) or not isinstance(left, (int, float)) or not math.isfinite(left):
         raise Refused("the owner gate gives no number for credit_remaining_usd")
+    key_reserve(g)
     for k in ("organization_id", "project_id"):
         if not g.get(k):
             raise Refused(f"the owner gate names no {k}")
@@ -1557,16 +1603,25 @@ def assert_owner_gate(root: Path, pilot: bool) -> Tuple[dict, List[str]]:
 
 
 def effective_cap(ledger: Ledger, gate: dict, store: bool = True) -> float:
-    """The cap of the wave: fixed at the first live command from the credit then left, and never changed."""
-    cap = ledger.cap()
+    """The cap of the wave: fixed at the first live command from the credit then left, and never raised.
+    Amendment A1: each command lowers it further, to that credit less CREDIT_HEADROOM less the largest
+    reserve for other active keys ever stored or now given by the gate."""
+    cap, credit = ledger.cap(), ledger.cap_credit()
     if cap is None:
-        cap = round(min(CAP_USD, gate["credit_remaining_usd"] - CREDIT_HEADROOM), 6)
+        credit = gate["credit_remaining_usd"]
+        cap = round(min(CAP_USD, credit - CREDIT_HEADROOM), 6)
         if cap <= 0:
-            raise Refused(f"{gate['credit_remaining_usd']} USD of credit leave no cap above {CREDIT_HEADROOM} USD")
+            raise Refused(f"{credit} USD of credit leave no cap above {CREDIT_HEADROOM} USD")
         if store:
-            _append([{"event": "cap", "effective_cap": cap, "credit_remaining_usd": gate["credit_remaining_usd"],
-                      "ts": _now()}], ledger.path)
-    return cap
+            _append([{"event": "cap", "effective_cap": cap, "credit_remaining_usd": credit, "ts": _now()}],
+                    ledger.path)
+    now, stored = key_reserve(gate), ledger.reserve()
+    if store and now > stored:
+        _append([{"event": "key_reserve", "reserve_usd": now, "ts": _now()}], ledger.path)
+    out = round(min(cap, credit - CREDIT_HEADROOM - max(now, stored)), 6)
+    if out <= 0:
+        raise Refused(f"the reserve of {max(now, stored)} USD for other active keys leaves no cap")
+    return out
 
 
 def pilot_costs(ledger: Ledger) -> Tuple[float, float, int]:

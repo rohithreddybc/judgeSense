@@ -1,11 +1,12 @@
 {
- "note": "Copy to data/results_waveG/OWNER_GATE.json, which git ignores, and fill in after the owner's yes. Each run is \"approve\" or \"decline\". organization_id is the exact value of the openai-organization response header (it may start with user-), project_id that of openai-project; both are compared exactly. credit_remaining_usd is the number on the billing page at the first live command.",
+ "note": "Copy to data/results_waveG/OWNER_GATE.json, which git ignores, and fill in after the owner's yes. Each run is \"approve\" or \"decline\". organization_id is the exact value of the openai-organization response header (it may start with user-), project_id that of openai-project; both are compared exactly. credit_remaining_usd is the number on the billing page at the first live command. Amendment A1: if waveg_key_only_active_key is false, other_active_keys lists every other active API key of the organization as {\"name\", \"hard_limit_usd_per_month\"}; if it is true, the list stays empty.",
  "api_credit_claimed": null,
  "auto_reload_off": null,
  "purchased_balance_usd": null,
  "payment_method_on_file": null,
  "data_sharing_off": null,
  "waveg_key_only_active_key": null,
+ "other_active_keys": [],
  "credit_remaining_usd": null,
  "pilot_cost_check": {"result": "", "openai_usd": null, "runner_usd": null, "date": ""},
  "organization_id": "",

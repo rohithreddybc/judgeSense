@@ -946,7 +946,7 @@ def live(tmp_path, srv, monkeypatch):
     """Every gate open for the Haiku pilot; no client may be built unless a test allows it."""
     monkeypatch.setattr(waveg, "assert_frozen", lambda: None)
     monkeypatch.setattr(waveg, "git_state", lambda: {"commit": COMMIT, "dirty": False})
-    monkeypatch.setattr(waveb, "public_tag_commit", lambda tag: COMMIT if tag == "waveG-prereg" else None)
+    monkeypatch.setattr(waveb, "public_tag_commit", lambda tag: COMMIT if tag == "waveG-prereg-A1" else None)
     monkeypatch.setattr(waveg, "DOCS_DIR", tmp_path)
     monkeypatch.setattr(waveg, "RESULTS_DIR", tmp_path)
     monkeypatch.setattr(waveg.time, "sleep", srv.clock.sleep)
@@ -1064,6 +1064,32 @@ def test_live_run_needs_a_clean_tree(live, capsys):
                                     {"data_sharing_off": False}, {"data_sharing_off": None},
                                     {"data_sharing_off": 1}, {"data_sharing_off": "true"},
                                     {"waveg_key_only_active_key": False}, {"waveg_key_only_active_key": None},
+                                    {"waveg_key_only_active_key": "false"},
+                                    {"waveg_key_only_active_key": False, "other_active_keys": []},
+                                    {"waveg_key_only_active_key": False, "other_active_keys": [{"name": "p"}]},
+                                    {"waveg_key_only_active_key": False,
+                                     "other_active_keys": [{"name": "p", "hard_limit_usd_per_month": 0}]},
+                                    {"waveg_key_only_active_key": False,
+                                     "other_active_keys": [{"name": "p", "hard_limit_usd_per_month": True}]},
+                                    {"waveg_key_only_active_key": False,
+                                     "other_active_keys": [{"name": "", "hard_limit_usd_per_month": 5}]},
+                                    {"waveg_key_only_active_key": False,
+                                     "other_active_keys": [{"name": "p", "hard_limit_usd_per_month": 5},
+                                                           {"name": "p", "hard_limit_usd_per_month": 5}]},
+                                    {"waveg_key_only_active_key": False, "other_active_keys": {"p": 5}},
+                                    {"waveg_key_only_active_key": False, "other_active_keys": ["p"]},
+                                    {"waveg_key_only_active_key": False,
+                                     "other_active_keys": [{"name": "p", "hard_limit_usd_per_month": float("nan")}]},
+                                    {"waveg_key_only_active_key": False,
+                                     "other_active_keys": [{"name": "p", "hard_limit_usd_per_month": float("inf")}]},
+                                    {"waveg_key_only_active_key": False,
+                                     "other_active_keys": [{"name": "p", "hard_limit_usd_per_month": -5}]},
+                                    {"waveg_key_only_active_key": False,
+                                     "other_active_keys": [{"name": "p", "hard_limit_usd_per_month": "5"}]},
+                                    {"waveg_key_only_active_key": False,
+                                     "other_active_keys": [{"name": 7, "hard_limit_usd_per_month": 5}]},
+                                    {"waveg_key_only_active_key": True,
+                                     "other_active_keys": [{"name": "p", "hard_limit_usd_per_month": 5}]},
                                     {"credit_remaining_usd": None}, {"credit_remaining_usd": "65"},
                                     {"credit_remaining_usd": True}, {"credit_remaining_usd": 3.68}])
 def test_live_run_needs_the_owner_gate(live, change):
@@ -2507,3 +2533,74 @@ def test_a_malformed_batch_list_is_a_failed_read(tmp_path, clock, page):
         t.list_since(0)
     stop = waveg.stop_for(e.value, window(), waveg.Ledger(tmp_path))
     assert stop.reason == "service"
+
+
+# ---- amendment A1: other active keys with a hard monthly limit --------------------------
+
+
+def test_key_months_of_the_registered_roster():
+    assert waveg.key_months() == 2                    # December 2026 and January 2027
+
+
+def test_other_keys_lower_the_cap_and_the_reserve_is_never_lowered(live, srv, tmp_path):
+    argv, gate, save, mp = live
+    seen = []
+    mp.setattr(waveg, "HttpTransport", lambda org, project: srv)
+    mp.setattr(waveg, "run_batches", lambda runs, *, window, **kw: seen.append(window.cap) or {})
+    mp.setattr(waveg, "pilot_verdict", lambda r, root: None)
+    assert waveg.main(argv + ["--yes"]) == 0                                       # only key: 62
+    five = dict(gate, waveg_key_only_active_key=False,
+                other_active_keys=[{"name": "paper21", "hard_limit_usd_per_month": 5}])
+    save(five)
+    assert waveg.main(argv + ["--yes"]) == 0
+    m = waveg.key_months()
+    save(gate)                                                                     # revoked later: reserve kept
+    assert waveg.main(argv + ["--yes"]) == 0
+    save(dict(five, other_active_keys=[{"name": "a", "hard_limit_usd_per_month": 5},
+                                       {"name": "b", "hard_limit_usd_per_month": 2.5}]))
+    assert waveg.main(argv + ["--yes"]) == 0
+    want = [62.0, 62.0 - 5 * m, 62.0 - 5 * m, 62.0 - 7.5 * m]
+    assert seen == [pytest.approx(x) for x in want]
+    assert waveg.Ledger(tmp_path).cap() == pytest.approx(62.0)
+    assert waveg.Ledger(tmp_path).reserve() == pytest.approx(7.5 * m)
+
+
+def test_the_reserve_counts_from_the_stored_credit(live, srv, tmp_path):
+    argv, gate, save, mp = live
+    seen = []
+    mp.setattr(waveg, "HttpTransport", lambda org, project: srv)
+    mp.setattr(waveg, "run_batches", lambda runs, *, window, **kw: seen.append(window.cap) or {})
+    mp.setattr(waveg, "pilot_verdict", lambda r, root: None)
+    save(dict(gate, credit_remaining_usd=200))
+    assert waveg.main(argv + ["--yes"]) == 0
+    save(dict(gate, credit_remaining_usd=500, waveg_key_only_active_key=False,
+              other_active_keys=[{"name": "p", "hard_limit_usd_per_month": 80}]))
+    assert waveg.main(argv + ["--yes"]) == 0
+    m = waveg.key_months()
+    assert seen == [pytest.approx(62.0), pytest.approx(min(62.0, 200 - 3.68 - 80 * m))]
+
+
+def test_a_reserve_that_leaves_no_cap_refuses(live, srv, tmp_path, capsys):
+    argv, gate, save, mp = live
+    mp.setattr(waveg, "HttpTransport", lambda org, project: srv)
+    save(dict(gate, waveg_key_only_active_key=False,
+              other_active_keys=[{"name": "p", "hard_limit_usd_per_month": 62}]))
+    assert waveg.main(argv + ["--yes"]) == waveg.EXIT_REFUSED and "leaves no cap" in capsys.readouterr().err
+    assert srv.created == []
+
+
+def test_the_registered_case_after_the_pilots(live, srv, tmp_path):
+    """A cap stored at the first live command (62 from 65.68), then the A1 gate with one key of 5 USD a month:
+    the registered roster gives 2 months and a cap of 52, whatever credit the gate now gives."""
+    argv, gate, save, mp = live
+    seen = []
+    mp.setattr(waveg, "HttpTransport", lambda org, project: srv)
+    mp.setattr(waveg, "run_batches", lambda runs, *, window, **kw: seen.append(window.cap) or {})
+    mp.setattr(waveg, "pilot_verdict", lambda r, root: None)
+    mp.setattr(waveg, "key_months", lambda: 2)
+    assert waveg.main(argv + ["--yes"]) == 0
+    save(dict(gate, credit_remaining_usd=60.0, waveg_key_only_active_key=False,
+              other_active_keys=[{"name": "paper21", "hard_limit_usd_per_month": 5}]))
+    assert waveg.main(argv + ["--yes"]) == 0
+    assert seen == [pytest.approx(62.0), pytest.approx(52.0)]
+    assert [e["event"] for e in waveg._load(waveg.Ledger(tmp_path).path)].count("key_reserve") == 1
