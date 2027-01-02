@@ -30,6 +30,20 @@ def test_csv_requires_decision_headers(tmp_path):
         scorer.score(sheet)
 
 
+def test_csv_semicolon_header_explains_delimiter(tmp_path):
+    sheet = tmp_path / "predictions.csv"
+    sheet.write_text(
+        "pair_id;decision_a;decision_b\nfact_v2_0001;YES;YES\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(SystemExit) as excinfo:
+        scorer.score(sheet)
+    assert str(excinfo.value) == (
+        "CSV file uses semicolons instead of commas; "
+        "save it with commas and try again"
+    )
+
+
 def test_csv_rejects_row_with_extra_columns(tmp_path):
     ids = [pid for pid, row in scorer._load_benchmark().items() if row["_task"] == "factuality"]
     sheet = tmp_path / "predictions.csv"
