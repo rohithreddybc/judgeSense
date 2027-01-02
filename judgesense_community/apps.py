@@ -25,7 +25,7 @@ TIMEOUT = 600
 MAX_MISSING = 0.1  # more than 5 of 50 missing answers is too many
 MAX_REPLY_CHARS = 6000
 DROP_ENV = ("CLAUDECODE", "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY")
-DEFAULT_MODEL = {"claude": "haiku", "codex": "", "antigravity": "", "opencode": ""}
+DEFAULT_MODEL = {"claude": "haiku", "codex": "", "antigravity": "", "opencode": "", "copilot": ""}
 ANTIGRAVITY_CLI = "agy"
 
 
@@ -152,7 +152,18 @@ def opencode(model: str, prompt: str, workdir: str) -> dict:
         raise AppError("opencode did not return the expected result") from None
 
 
-ADAPTERS = {"claude": claude, "codex": codex, "antigravity": antigravity, "opencode": opencode}
+def copilot(model: str, prompt: str, workdir: str) -> dict:
+    args = ["copilot", "--silent", "--available-tools", "--deny-tool=read", "--disable-builtin-mcps",
+            "--no-custom-instructions", "--prompt", prompt]
+    if model:
+        args.extend(["--model", model])
+    output, ms = _exec(args, "", workdir)
+    if not output.strip():
+        raise AppError("copilot returned an empty reply")
+    return _result(output.strip(), ms)
+
+
+ADAPTERS = {"copilot": copilot, "claude": claude, "codex": codex, "antigravity": antigravity, "opencode": opencode}
 
 
 def safe(text, limit: int) -> str:
