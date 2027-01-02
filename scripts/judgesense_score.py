@@ -125,6 +125,11 @@ def _read_predictions(pred_path: Path):
     with pred_path.open(encoding="utf-8-sig", newline="") as stream:
         if pred_path.suffix.lower() == ".csv":
             rows = csv.DictReader(stream)
+            if rows.fieldnames:
+                rows.fieldnames = [
+                    name.strip() if isinstance(name, str) else name
+                    for name in rows.fieldnames
+                ]
             required = {"pair_id", "decision_a", "decision_b"}
             if not required.issubset(rows.fieldnames or []):
                 raise SystemExit("CSV requires pair_id, decision_a and decision_b headers")

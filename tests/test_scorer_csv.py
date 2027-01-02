@@ -23,6 +23,25 @@ def test_csv_matches_jsonl(tmp_path):
     assert scorer.score(sheet, n_bootstrap=50) == scorer.score(source, n_bootstrap=50)
 
 
+def test_csv_header_with_spaces_after_commas(tmp_path):
+    ids = [pid for pid, row in scorer._load_benchmark().items() if row["_task"] == "factuality"]
+    rows = [
+        dict(pair_id=ids[0], decision_a="YES", decision_b="NO"),
+        dict(pair_id=ids[1], decision_a="NO", decision_b="NO",
+             decision_a_repeat="YES", decision_b_repeat="NO"),
+    ]
+    source = tmp_path / "predictions.jsonl"
+    source.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    sheet = tmp_path / "predictions.csv"
+    sheet.write_text(
+        "pair_id, decision_a, decision_b, decision_a_repeat, decision_b_repeat\n"
+        f"{ids[0]},YES,NO,,\n"
+        f"{ids[1]},NO,NO,YES,NO\n",
+        encoding="utf-8",
+    )
+    assert scorer.score(sheet, n_bootstrap=50) == scorer.score(source, n_bootstrap=50)
+
+
 def test_csv_requires_decision_headers(tmp_path):
     sheet = tmp_path / "predictions.csv"
     sheet.write_text("pair_id,decision_a\n", encoding="utf-8")
