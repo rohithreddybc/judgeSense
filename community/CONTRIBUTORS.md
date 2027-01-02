@@ -3,7 +3,7 @@
 | Contributor | University | Company | Runs | Reproductions | Links |
 |---|---|---|---|---|---|
 | [Aaryandaksh007](https://github.com/Aaryandaksh007) | not given |  | 1 | 0 | [muse-spark-1.3--aaryandaksh007--s2](results/muse-spark-1.3--aaryandaksh007--s2/), [Community tool says how to install numpy](https://github.com/rohithreddybc/judgeSense/pull/65) |
-| [abhisheksingh063](https://github.com/abhisheksingh063) |  |  | 0 | 0 | [Scorer says when a file is not UTF-8](https://github.com/rohithreddybc/judgeSense/pull/75) |
+| [abhisheksingh063](https://github.com/abhisheksingh063) |  |  | 0 | 0 | [Scorer says when a file is not UTF-8](https://github.com/rohithreddybc/judgeSense/pull/75), [Script that turns promptfoo results into a judge check CSV](https://github.com/rohithreddybc/judgeSense/pull/139) |
 | [Alberto7131](https://github.com/Alberto7131) |  |  | 0 | 0 | [Judge check says when the CSV is not UTF-8](https://github.com/rohithreddybc/judgeSense/pull/132), [Script that turns Inspect logs into a judge check CSV](https://github.com/rohithreddybc/judgeSense/pull/138) |
 | [ame-ml-ai](https://github.com/ame-ml-ai) |  |  | 0 | 0 | [Scorer output readable when saved to a file on Windows](https://github.com/rohithreddybc/judgeSense/pull/62) |
 | [AnirudhC745](https://github.com/AnirudhC745) |  |  | 0 | 0 | [Scorer stops on a CSV row with too many columns](https://github.com/rohithreddybc/judgeSense/pull/116), [check&#95;my&#95;judge.py: check your own judge prompt from a CSV](https://github.com/rohithreddybc/judgeSense/pull/120) |

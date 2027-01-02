@@ -238,5 +238,10 @@
     "github": "Alberto7131",
     "what": "Script that turns Inspect logs into a judge check CSV",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/138"
+  },
+  {
+    "github": "abhisheksingh063",
+    "what": "Script that turns promptfoo results into a judge check CSV",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/139"
   }
 ]

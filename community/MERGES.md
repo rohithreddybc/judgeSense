@@ -4,7 +4,7 @@ Everything merged from people other than the maintainer. This page updates itsel
 
 | Merged | People | Runs | Code or docs |
 |---|---|---|---|
-| 52 | 32 | 6 | 46 |
+| 53 | 32 | 6 | 47 |
 
 | # | Date (UTC) | Person | Kind | What | Link |
 |---|---|---|---|---|---|
@@ -60,5 +60,6 @@ Everything merged from people other than the maintainer. This page updates itsel
 | 50 | 2027-01-01 | [xuks124](https://github.com/xuks124) | code or docs | docs(i18n): add Simplified Chinese translation of CONTRIBUTE&#95;WITH&#95;AI.md | [#141](https://github.com/rohithreddybc/judgeSense/pull/141) |
 | 51 | 2027-01-01 | [Alberto7131](https://github.com/Alberto7131) | code or docs | feat: convert Inspect logs to check&#95;my&#95;judge CSV | [#138](https://github.com/rohithreddybc/judgeSense/pull/138) |
 | 52 | 2027-01-02 | [Mayank21222](https://github.com/Mayank21222) | run | Community run: gemma3-4b--mayank21222--s1 | [#146](https://github.com/rohithreddybc/judgeSense/pull/146) |
+| 53 | 2027-01-02 | [abhisheksingh063](https://github.com/abhisheksingh063) | code or docs | Check a judge from your promptfoo results | [#139](https://github.com/rohithreddybc/judgeSense/pull/139) |
 
 Want to be next? [Add a run](../CONTRIBUTE_WITH_AI.md) or pick a [starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue).
