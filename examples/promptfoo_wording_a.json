@@ -1,0 +1,85 @@
+{
+  "evalId": "eval-0K1-2027-01-01T05:14:44",
+  "results": {
+    "version": 3,
+    "timestamp": "2027-01-01T05:14:44.521Z",
+    "results": [
+      {
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "prompt": {
+          "raw": "Grade this answer. Reply pass or fail: A clear, correct answer.",
+          "label": "Grade this answer. Reply pass or fail: {{answer}}",
+          "config": {}
+        },
+        "vars": {
+          "answer": "A clear, correct answer."
+        },
+        "testCase": {
+          "description": "essay-1",
+          "vars": {
+            "answer": "A clear, correct answer."
+          },
+          "assert": [
+            {
+              "type": "contains",
+              "value": "pass"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "response": {
+          "output": "Grade this answer. Reply pass or fail: A clear, correct answer."
+        },
+        "success": true,
+        "score": 1,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed"
+        }
+      },
+      {
+        "provider": {
+          "id": "echo",
+          "label": ""
+        },
+        "prompt": {
+          "raw": "Grade this answer. Reply pass or fail: Off topic.",
+          "label": "Grade this answer. Reply pass or fail: {{answer}}",
+          "config": {}
+        },
+        "vars": {
+          "answer": "Off topic."
+        },
+        "testCase": {
+          "description": "essay-2",
+          "vars": {
+            "answer": "Off topic."
+          },
+          "assert": [
+            {
+              "type": "contains",
+              "value": "pass"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "response": {
+          "output": "Grade this answer. Reply pass or fail: Off topic."
+        },
+        "success": true,
+        "score": 1,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed"
+        }
+      }
+    ]
+  }
+}
